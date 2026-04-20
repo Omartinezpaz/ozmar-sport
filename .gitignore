@@ -1,0 +1,125 @@
+﻿# ==========================================
+# .gitignore — OZMAR-SPORT-DEPORTES
+# Stack: FastAPI + Next.js + PostgreSQL + Docker + AI
+# ==========================================
+
+# --- Python / Backend ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+venv/
+ENV/
+env/
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.alembic/
+alembic.ini
+
+# --- Node.js / Frontend ---
+node_modules/
+.npm/
+.pnpm/
+.next/
+out/
+build/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnp.*
+tsconfig.tsbuildinfo
+
+# --- Docker ---
+docker-compose.override.yml
+*.log
+.docker/
+
+# --- Environment Variables (SENSIBLE) ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+secrets/
+credentials.json
+
+# --- IDE / Editor ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+*.sublime-project
+*.sublime-workspace
+
+# --- OS / System ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+@eaDir/
+
+# --- AI Engine ---
+ai_engine/notebooks/*.ipynb_checkpoints/
+ai_engine/models/*.pkl
+ai_engine/models/*.joblib
+*.onnx
+*.pt
+*.pth
+
+# --- Logs & Reports ---
+logs/
+*.log
+reports/
+coverage/
+test-results/
+
+# --- Database (local dev only) ---
+*.sqlite
+*.sqlite3
+dump.rdb
+appendonly.aof
+
+# --- Telegram Bot ---
+telegram_bot/__pycache__/
+telegram_bot/.pytest_cache/
+
+# --- Documentation ---
+*.pdf
+*.docx
+!.gitkeep
+
+# --- Secrets & Keys (NUNCA subir) ---
+# Stripe keys, API tokens, DB passwords, etc.
+# Siempre usar variables de entorno
+
+# --- Allow specific files in ignored folders ---
+!frontend/src/app/.gitkeep
+!backend/app/models/.gitkeep
