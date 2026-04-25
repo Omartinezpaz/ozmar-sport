@@ -3,7 +3,7 @@ import os
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import create_async_engine
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+asyncpg://ozmar:ozmar_password@127.0.0.1:5432/ozmar_sport")
+DATABASE_URL = os.getenv("DATABASE_URL", "postgresql+asyncpg://ozmar:ozmar_password@postgres:5432/ozmar_sport")
 
 async def column_exists(conn, table, column):
     query = text(f"""
