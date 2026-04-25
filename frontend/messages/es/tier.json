@@ -1,0 +1,14 @@
+{
+  "free": "Gratis",
+  "pro": "Pro",
+  "elite": "Elite",
+  "upgrade_title": "Desbloquea OZMAR {tier}",
+  "upgrade_benefits": [
+    "Picks +EV ilimitados",
+    "Explicaciones IA detalladas",
+    "Estadísticas xG avanzadas",
+    "Alertas push en tiempo real"
+  ],
+  "activate_tier": "Activar {tier} ahora",
+  "cancel_anytime": "Cancela cuando quieras · Sin compromiso"
+}

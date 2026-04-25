@@ -1,0 +1,14 @@
+{
+  "title": "AI Picks",
+  "subtitle": "+EV signals verified with xG analysis and Kelly Criterion",
+  "free_limit": "You have {used}/{limit} picks available today",
+  "upgrade_cta": "Unlock unlimited picks",
+  "confidence": {
+    "alta": "High confidence",
+    "media": "Medium confidence", 
+    "valor": "Value Bet"
+  },
+  "ev_label": "Expected value",
+  "odds_label": "Odds",
+  "view_analysis": "View full analysis"
+}

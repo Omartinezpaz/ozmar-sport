@@ -1,4 +1,4 @@
-﻿version: '3.8'
+version: '3.8'
 
 services:
   # ==========================================
@@ -49,6 +49,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile.dev
+    image: ozmar-sport-backend:latest
     container_name: ozmar-backend
     restart: unless-stopped
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
@@ -78,9 +79,7 @@ services:
   # CELERY WORKERS
   # ==========================================
   celery_worker:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile.dev
+    image: ozmar-sport-backend:latest
     container_name: ozmar-celery-worker
     restart: unless-stopped
     command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=2
@@ -99,9 +98,7 @@ services:
       - ozmar-network
 
   celery_beat:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile.dev
+    image: ozmar-sport-backend:latest
     container_name: ozmar-celery-beat
     restart: unless-stopped
     command: celery -A app.workers.celery_app beat --loglevel=info
@@ -128,12 +125,15 @@ services:
     volumes:
       - ollama_models:/root/.ollama
     ports:
-      - "11434:11434"
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - capabilities: [gpu]  # Opcional: requiere Docker + NVIDIA runtime
+      - "11435:11434"
+    # Removiendo reserva de GPU para compatibilidad CPU-only en WSL
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]  # Opcional: requiere Docker + NVIDIA runtime
     networks:
       - ozmar-network
 
@@ -170,7 +170,7 @@ services:
       - ./telegram_bot:/app
     environment:
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
-      - API_BASE_URL=http://backend:8000
+      - API_BASE_URL=http://backend:8000/api
       - REDIS_URL=redis://redis:6379/0
     depends_on:
       - backend
@@ -190,10 +190,9 @@ services:
     command: npm run dev
     volumes:
       - ./frontend:/app
-      - /app/node_modules
-      - /app/.next
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:8000
+      - NEXT_PUBLIC_API_URL=http://localhost/api/v1
+      - BACKEND_INTERNAL_URL=http://backend:8000
       - NEXT_PUBLIC_SITE_URL=http://localhost:3000
       - NEXT_PUBLIC_ADSENSE_ID=${NEXT_PUBLIC_ADSENSE_ID:-}
     ports:
@@ -219,6 +218,24 @@ services:
     depends_on:
       - frontend
       - backend
+    networks:
+      - ozmar-network
+
+  # ==========================================
+  # NOTIFICATION WORKER (Redis Pub/Sub listener)
+  # ==========================================
+  notification_worker:
+    image: ozmar-sport-backend:latest
+    container_name: ozmar-notification-worker
+    restart: unless-stopped
+    command: python -c "from app.services.notification_service import start_notification_worker; import asyncio; asyncio.run(start_notification_worker())"
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-ozmar}:${POSTGRES_PASSWORD:-change_me_in_prod}@postgres:5432/${POSTGRES_DB:-ozmar_sport}
+      - REDIS_URL=redis://redis:6379/0
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+    depends_on:
+      - redis
+      - postgres
     networks:
       - ozmar-network
 

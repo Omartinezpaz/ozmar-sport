@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OZMAR Sports</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+        }
+
+        .wrapper {
+            width: 100%;
+            table-layout: fixed;
+            background-color: #020617;
+            padding-bottom: 40px;
+        }
+
+        .main {
+            background-color: #0f172a;
+            margin: 0 auto;
+            width: 100%;
+            max-width: 600px;
+            border-spacing: 0;
+            font-family: sans-serif;
+            color: #f8fafc;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+            margin-top: 40px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 20px;
+            color: #ffffff;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0 0 20px;
+            color: #94a3b8;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .button {
+            background-color: #10b981;
+            color: #ffffff !important;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .footer {
+            padding: 30px;
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #1e293b;
+            margin: 30px 0;
+        }
+
+        .accent {
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .card-inner {
+            background-color: #1e293b;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #334155;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <table class="main">
+            <tr>
+                <td class="header">
+                    <img src="{{ frontend_url }}/logo-white.png" alt="OZMAR Sports" width="180" style="display: block; margin: 0 auto;">
+                </td>
+            </tr>
+            <tr>
+                <td class="content">
+                    {% block content %}{% endblock %}
+                </td>
+            </tr>
+            <tr>
+                <td class="footer">
+                    <p style="font-size: 12px; margin-bottom: 10px;">
+                        © {{ year }} OZMAR Sports. Todos los derechos reservados.
+                    </p>
+                    <p style="font-size: 12px;">
+                        <a href="{{ unsub_url }}" style="color: #10b981; text-decoration: none;">Preferencias de Notificaciones</a> • 
+                        <a href="{{ frontend_url }}/privacy" style="color: #64748b; text-decoration: none;">Privacidad</a>
+                    </p>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

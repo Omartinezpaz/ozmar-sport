@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>🧾 Recibo de Pago</h1>
+<p>Hola <span class="accent">{{ name }}</span>, gracias por confiar en la inteligencia de OZMAR Sports. Tu suscripción se ha procesado con éxito.</p>
+
+<div class="card-inner">
+    <table width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+            <td style="padding-bottom: 10px; color: #94a3b8;">Producto:</td>
+            <td align="right" style="padding-bottom: 10px; color: #ffffff; font-weight: 600;">{{ plan }}</td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 10px; color: #94a3b8;">Fecha:</td>
+            <td align="right" style="padding-bottom: 10px; color: #ffffff;">{{ date }}</td>
+        </tr>
+        <tr>
+            <td style="padding-top: 10px; border-top: 1px solid #334155; font-size: 18px; color: #ffffff;">Total:</td>
+            <td align="right" style="padding-top: 10px; border-top: 1px solid #334155; font-size: 24px; font-weight: 700; color: #10b981;">{{ amount }}</td>
+        </tr>
+    </table>
+</div>
+
+<p>Ya tienes acceso ilimitado a todos los picks premium, análisis detallados de IA y beneficios exclusivos de tu nivel.</p>
+
+<div class="button-container">
+    <a href="{{ link }}" class="button">Ver mi Dashboard →</a>
+</div>
+
+<div class="divider"></div>
+
+<p style="font-size: 14px; text-align: center;">Facturación gestionada de forma segura a través de <strong>Stripe</strong>.</p>
+{% endblock %}

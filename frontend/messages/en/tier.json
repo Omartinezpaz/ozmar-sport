@@ -1,0 +1,14 @@
+{
+  "free": "Free",
+  "pro": "Pro",
+  "elite": "Elite",
+  "upgrade_title": "Unlock OZMAR {tier}",
+  "upgrade_benefits": [
+    "Unlimited +EV picks",
+    "Detailed AI explanations",
+    "Advanced xG statistics",
+    "Real-time push alerts"
+  ],
+  "activate_tier": "Activate {tier} now",
+  "cancel_anytime": "Cancel anytime · No commitment"
+}

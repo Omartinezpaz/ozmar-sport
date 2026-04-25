@@ -1,0 +1,26 @@
+{
+  "page_title": "AI Insights",
+  "page_description": "Advanced analytics and performance tracking for Ozmar Pro users.",
+  "chart_roi_title": "Cumulative ROI",
+  "chart_ev_title": "Expected Value Trend",
+  "chart_winrate_title": "Win Rate Accuracy",
+  "chart_baseline": "Market Baseline",
+  "view_details": "View Details",
+  "get_tips": "Get Tips",
+  "keep_going": "Keep Going",
+  "no_insights_yet": "No insights yet",
+  "no_insights_desc": "Keep making predictions to unlock personalized AI analysis.",
+  "insight_roi_above": "Outperforming the Market",
+  "insight_roi_above_desc": "Your ROI of {user_roi}% is significantly higher than the platform average ({benchmark}%).",
+  "insight_roi_below": "Value Search Needed",
+  "insight_roi_below_desc": "Your current ROI is {user_roi}%. Check our Value Bet alerts to improve.",
+  "insight_best_league": "League Master",
+  "insight_best_league_desc": "You are crushing it in {league} with a {roi}% ROI.",
+  "insight_streak": "On Fire",
+  "insight_streak_desc": "You have a {streak} wins hot streak. Precision at its peak!",
+  "periods": {
+    "week": "Last 7 Days",
+    "month": "Last 30 Days",
+    "quarter": "Last 90 Days"
+  }
+}

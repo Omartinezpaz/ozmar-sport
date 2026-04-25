@@ -1,0 +1,14 @@
+{
+  "title": "Predicciones IA",
+  "subtitle": "Señales +EV verificadas con análisis xG y Kelly Criterion",
+  "free_limit": "Tienes {used}/{limit} picks disponibles hoy",
+  "upgrade_cta": "Desbloquea picks ilimitados",
+  "confidence": {
+    "alta": "Alta confianza",
+    "media": "Confianza media",
+    "valor": "Value Bet"
+  },
+  "ev_label": "Valor esperado",
+  "odds_label": "Cuota",
+  "view_analysis": "Ver análisis completo"
+}

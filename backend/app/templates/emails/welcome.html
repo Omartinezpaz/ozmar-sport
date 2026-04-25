@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>¡Bienvenido a la Élite, {{ name }}! 🎯</h1>
+<p>Es un placer saludarte. Te has unido a la comunidad de analistas deportivos con mayor ventaja tecnológica en LATAM.</p>
+
+<p>Desde este momento, tienes el poder de nuestro motor de IA a tu disposición para transformar datos en decisiones inteligentes.</p>
+
+<div class="card-inner">
+    <p style="margin-bottom: 10px; color: #ffffff; font-weight: 600;">Tus próximos pasos:</p>
+    <table width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+            <td width="30" valign="top" style="padding-bottom: 15px; color: #10b981;">🚀</td>
+            <td style="padding-bottom: 15px; color: #94a3b8;"><strong>Explora los Picks:</strong> Revisa las oportunidades con mayor valor esperado (+EV) del día.</td>
+        </tr>
+        <tr>
+            <td width="30" valign="top" style="padding-bottom: 15px; color: #10b981;">🏆</td>
+            <td style="padding-bottom: 15px; color: #94a3b8;"><strong>Únete a la Quiniela:</strong> Demuestra tus conocimientos y compite por premios en la tabla global.</td>
+        </tr>
+        <tr>
+            <td width="30" valign="top" style="color: #10b981;">🤖</td>
+            <td style="color: #94a3b8;"><strong>Vincula Telegram:</strong> Recibe alertas instantáneas configurando tu bot oficial.</td>
+        </tr>
+    </table>
+</div>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/dashboard" class="button">Entrar al Dashboard →</a>
+</div>
+
+<div class="divider"></div>
+
+<p style="font-size: 14px;">Si tienes alguna duda, nuestro equipo de soporte está listo para ayudarte en cualquier momento.</p>
+{% endblock %}

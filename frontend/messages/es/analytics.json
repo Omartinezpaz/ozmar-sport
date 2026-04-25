@@ -1,0 +1,26 @@
+{
+  "page_title": "AI Insights",
+  "page_description": "Análisis avanzado y seguimiento de rendimiento para usuarios Ozmar Pro.",
+  "chart_roi_title": "ROI Acumulado",
+  "chart_ev_title": "Tendencia de Valor Esperado (EV)",
+  "chart_winrate_title": "Precisión de Win Rate",
+  "chart_baseline": "Promedio del Mercado",
+  "view_details": "Ver Detalles",
+  "get_tips": "Ver Consejos",
+  "keep_going": "Sigue así",
+  "no_insights_yet": "Sin insights todavía",
+  "no_insights_desc": "Sigue haciendo predicciones para desbloquear análisis de IA personalizados.",
+  "insight_roi_above": "Superando al Mercado",
+  "insight_roi_above_desc": "Tu ROI de {user_roi}% es significativamente mayor que el promedio de la plataforma ({benchmark}%).",
+  "insight_roi_below": "Búsqueda de Valor",
+  "insight_roi_below_desc": "Tu ROI actual es {user_roi}%. Revisa nuestras alertas de Value Bet para mejorar.",
+  "insight_best_league": "Maestro de Liga",
+  "insight_best_league_desc": "La estás rompiendo en {league} con un ROI de {roi}%.",
+  "insight_streak": "En Racha",
+  "insight_streak_desc": "Llevas una racha de {streak} aciertos. ¡Precisión máxima!",
+  "periods": {
+    "week": "Últimos 7 Días",
+    "month": "Últimos 30 Días",
+    "quarter": "Últimos 90 Días"
+  }
+}

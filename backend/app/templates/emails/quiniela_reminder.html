@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 style="color: #f59e0b;">⏰ ¡Último Llamado para la Quiniela!</h1>
+<p>Hola <span class="accent">{{ name }}</span>, el tiempo se agota para participar en la <span class="accent">{{ quiniela_name }}</span>.</p>
+
+<div class="card-inner" style="border-left: 4px solid #f59e0b;">
+    <p style="margin-bottom: 20px; color: #ffffff;">No dejes que otros se lleven el premio. Asegura tu lugar en el ranking global hoy mismo.</p>
+    
+    <table width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+            <td style="padding-bottom: 10px; color: #94a3b8;">Bolsa Acumulada:</td>
+            <td align="right" style="padding-bottom: 10px; color: #f59e0b; font-weight: 700; font-size: 18px;">{{ prize_pool }}</td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 10px; color: #94a3b8;">Cierre de Registro:</td>
+            <td align="right" style="padding-bottom: 10px; color: #ffffff; font-weight: 600;">{{ deadline }}</td>
+        </tr>
+    </table>
+</div>
+
+<p>Recuerda que puedes usar las predicciones de nuestra IA para aumentar tus probabilidades de éxito al completar tus picks.</p>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/dashboard/quinielas" class="button" style="background-color: #f59e0b; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);">Completar mi Quiniela →</a>
+</div>
+
+<div class="divider"></div>
+
+<p style="font-size: 14px; text-align: center; color: #64748b;">¿Serás el próximo líder del ranking?</p>
+{% endblock %}

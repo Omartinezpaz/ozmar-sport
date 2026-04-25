@@ -1,0 +1,11 @@
+{
+  "title": "Quinielas OZMAR",
+  "subtitle": "Gana premios demostrando tu conocimiento en ligas internacionales",
+  "active_games": "Juegos activos",
+  "my_entries": "Mis participaciones",
+  "create_entry": "Crear quiniela",
+  "leaderboard": "Clasificación general",
+  "rules": "Reglas del juego",
+  "prizes": "Premios",
+  "deadline": "Cierra en: {time}"
+}

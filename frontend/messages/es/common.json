@@ -1,0 +1,14 @@
+{
+  "app": {
+    "name": "OZMAR Sports",
+    "tagline": "Predicciones deportivas con inteligencia artificial"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Ha ocurrido un error",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "back": "Volver"
+  }
+}

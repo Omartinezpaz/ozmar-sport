@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1 style="color: #3b82f6;">🚨 Alerta de Valor Detectada (+EV)</h1>
+<p>Hola <span class="accent">{{ name }}</span>, nuestro motor de IA ha identificado una oportunidad con ventaja estadística en el mercado.</p>
+
+<div class="card-inner" style="border-left: 4px solid #3b82f6;">
+    <p style="margin-bottom: 5px; font-size: 14px; color: #94a3b8;">Encuentro:</p>
+    <p style="margin-bottom: 15px; font-size: 20px; font-weight: 700; color: #ffffff;">{{ match }}</p>
+    
+    <table width="100%" cellpadding="0" cellspacing="0">
+        <tr>
+            <td style="padding-bottom: 10px; color: #94a3b8;">Predicción:</td>
+            <td align="right" style="padding-bottom: 10px; color: #3b82f6; font-weight: 700;">{{ prediction }}</td>
+        </tr>
+        <tr>
+            <td style="padding-bottom: 10px; color: #94a3b8;">Cuota:</td>
+            <td align="right" style="padding-bottom: 10px; color: #ffffff; font-weight: 600;">{{ odds }}</td>
+        </tr>
+        {% if probability %}
+        <tr>
+            <td style="padding-bottom: 10px; color: #94a3b8;">Probabilidad IA:</td>
+            <td align="right" style="padding-bottom: 10px; color: #ffffff;">{{ probability }}%</td>
+        </tr>
+        {% endif %}
+    </table>
+</div>
+
+<p>Este pick ha sido filtrado bajo estrictos criterios de rentabilidad y forma parte de nuestra estrategia de crecimiento a largo plazo.</p>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/dashboard/picks" class="button" style="background-color: #3b82f6; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);">Ver Análisis Detallado →</a>
+</div>
+
+<div class="divider"></div>
+
+<p style="font-size: 14px; text-align: center; color: #64748b;">Recuerda gestionar tu bankroll con responsabilidad.</p>
+{% endblock %}
