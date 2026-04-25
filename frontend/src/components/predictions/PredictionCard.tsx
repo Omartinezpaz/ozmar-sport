@@ -1,6 +1,6 @@
 "use client";
 
-import { Prediction } from "@/lib/types";
+import { Prediction } from "@/types/predictions";
 import { Brain, TrendingUp, Shield, Lock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MatchCard } from "@/components/matches/MatchCard";

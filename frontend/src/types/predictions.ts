@@ -52,3 +52,21 @@ export interface Pick {
   ev_plus?: number;
   explainability?: any;
 }
+
+export interface Match {
+  id: number;
+  home_team: { name: string, elo_rating: number };
+  away_team: { name: string, elo_rating: number };
+}
+
+export interface Prediction {
+  id: number;
+  match?: Match;
+  home_win_prob: number;
+  draw_prob: number;
+  away_win_prob: number;
+  confidence_score: number;
+  ai_reasoning?: string;
+  predicted_score_home: number;
+  predicted_score_away: number;
+}

@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { authApi } from "@/lib/api";
-import { User } from "@/lib/types";
+export interface User { id?: number; email?: string; username?: string; first_name?: string; last_name?: string; role?: string; current_plan?: string; }
 import Cookies from "js-cookie";
 
 interface AuthState {

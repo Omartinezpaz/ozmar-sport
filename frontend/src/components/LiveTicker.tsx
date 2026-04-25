@@ -27,9 +27,9 @@ export const LiveTicker: React.FC = () => {
         console.error("Error fetching live matches for ticker", err);
         // Mock data if failed
         setMatches([
-          { id: 1, home_team: "MCI", away_team: "ARS", home_score: 2, away_score: 1, minute: 67 },
-          { id: 2, home_team: "RMA", away_team: "BAR", home_score: 0, away_score: 0, minute: 12 },
-          { id: 3, home_team: "LIV", away_team: "CHE", home_score: 1, away_score: 1, minute: 89 },
+          { id: 1, home_team: { name: "MCI" }, away_team: { name: "ARS" }, score_home: 2, score_away: 1, minute: 67 },
+          { id: 2, home_team: { name: "RMA" }, away_team: { name: "BAR" }, score_home: 0, score_away: 0, minute: 12 },
+          { id: 3, home_team: { name: "LIV" }, away_team: { name: "CHE" }, score_home: 1, score_away: 1, minute: 89 },
         ]);
       }
     };
