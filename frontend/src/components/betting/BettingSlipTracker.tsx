@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useBettingSlip } from '@/hooks/useBettingSlip';
 import { useAuthStore } from '@/hooks/useAuth';
+import { useLocale, useT } from '@/hooks/useTranslations';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -20,6 +21,8 @@ import { toast } from 'sonner';
 
 export default function BettingSlipTracker() {
   const user = useAuthStore((state) => state.user);
+  const t = useT('dashboard');
+  const { locale } = useLocale();
   const { localPicks, syncedSlips, syncToBackend, fetchSyncedSlips, removePick } = useBettingSlip();
   const [isSyncing, setIsSyncing] = useState(false);
 
@@ -31,15 +34,15 @@ export default function BettingSlipTracker() {
 
   const handleSync = async () => {
     if (!user) {
-      toast.error('Debes iniciar sesión para sincronizar');
+      toast.error(t('betting_slip.toast_login'));
       return;
     }
     setIsSyncing(true);
     try {
-      await syncToBackend(user.id);
-      toast.success('Quiniela sincronizada con éxito');
+      await syncToBackend(user.id, locale);
+      toast.success(t('betting_slip.toast_success'));
     } catch (error) {
-      toast.error('Error al sincronizar');
+      toast.error(t('betting_slip.toast_error'));
     } finally {
       setIsSyncing(false);
     }
@@ -52,9 +55,9 @@ export default function BettingSlipTracker() {
         <Card className="border-amber-500/30 bg-amber-500/5 backdrop-blur-xl">
           <CardHeader className="flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="text-xl font-black font-bebas text-white uppercase tracking-tight">Picks Pendientes de Sincronización</CardTitle>
+              <CardTitle className="text-xl font-black font-bebas text-white uppercase tracking-tight">{t('betting_slip.pending_title')}</CardTitle>
               <CardDescription className="text-amber-500/70 font-bold uppercase tracking-widest text-[9px]">
-                Estos picks solo están en tu dispositivo local
+                {t('betting_slip.pending_sub')}
               </CardDescription>
             </div>
             <Button 
@@ -63,7 +66,7 @@ export default function BettingSlipTracker() {
               className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-black font-bebas text-lg px-6 rounded-xl"
             >
               {isSyncing ? <RefreshCcw className="animate-spin mr-2" size={18}/> : <RefreshCcw className="mr-2" size={18}/>}
-              SINCRONIZAR AHORA
+              {t('betting_slip.sync_button')}
             </Button>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -94,9 +97,9 @@ export default function BettingSlipTracker() {
             <div className="w-20 h-20 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6 border border-white/10">
                <Plus className="text-slate-700" size={32} />
             </div>
-            <h3 className="text-2xl font-black font-bebas text-white uppercase tracking-tight">Tu Quiniela está vacía</h3>
+            <h3 className="text-2xl font-black font-bebas text-white uppercase tracking-tight">{t('betting_slip.empty_title')}</h3>
             <p className="text-slate-500 text-[10px] font-bold uppercase tracking-widest mt-2 max-w-xs mx-auto">
-               Añade picks desde los partidos del día para empezar a rastrear tu ROI.
+               {t('betting_slip.empty_sub')}
             </p>
           </div>
         ) : (
@@ -105,7 +108,7 @@ export default function BettingSlipTracker() {
                <CardHeader className="pb-4">
                   <div className="flex justify-between items-start mb-2">
                      <Badge variant="outline" className="text-[8px] font-black uppercase tracking-widest border-white/10 text-slate-500">
-                        BOLETO #{slip.id}
+                        {t('betting_slip.slip_prefix')}{slip.id}
                      </Badge>
                      <Button variant="ghost" size="icon" className="h-8 w-8 text-slate-500 hover:text-white">
                         <Share2 size={14} />
@@ -115,7 +118,7 @@ export default function BettingSlipTracker() {
                      {slip.name}
                   </CardTitle>
                   <CardDescription className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">
-                     {new Date(slip.created_at).toLocaleDateString()} • {slip.picks.length} picks
+                     {new Date(slip.created_at).toLocaleDateString(locale, { day: '2-digit', month: 'short', year: 'numeric' })} • {slip.picks.length} picks
                   </CardDescription>
                </CardHeader>
                <CardContent className="space-y-3">
@@ -128,7 +131,7 @@ export default function BettingSlipTracker() {
                        <div>
                           {pick.status === 'won' && <CheckCircle className="text-emerald-500" size={14} />}
                           {pick.status === 'lost' && <XCircle className="text-red-500" size={14} />}
-                          {pick.status === 'pending' && <Badge variant="secondary" className="text-[8px] h-5 px-1 bg-slate-800 text-slate-400">WAITING</Badge>}
+                          {pick.status === 'pending' && <Badge variant="secondary" className="text-[8px] h-5 px-1 bg-slate-800 text-slate-400">{t('betting_slip.status_waiting')}</Badge>}
                        </div>
                     </div>
                   ))}

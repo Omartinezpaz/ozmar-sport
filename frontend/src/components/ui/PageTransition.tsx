@@ -61,7 +61,7 @@ export default function PageTransition({
 export function useRevealAnimation(delay = 0) {
   return {
     initial: { opacity: 0, y: 16 },
-    animate: { opacity: 1, y: 0, transition: { delay, duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
+    animate: { opacity: 1, y: 0, transition: { delay, duration: 0.4, ease: [0.16, 1, 0.3, 1] as any } },
     whileHover: { y: -2, transition: { duration: 0.15 } },
     whileTap: { scale: 0.98 }
   };

@@ -2,6 +2,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 
 interface ConfidenceGaugeProps {
   confidence: number;
@@ -9,16 +10,19 @@ interface ConfidenceGaugeProps {
 }
 
 export const ConfidenceGauge = ({ confidence, outcome }: ConfidenceGaugeProps) => {
+  const t = useTranslations('dashboard.ai_modal');
   const radius = 40;
   const circumference = 2 * Math.PI * radius;
   const progress = circumference * (1 - confidence);
   
   // Mapeo de outcome a texto amigable
-  const outcomeLabel = {
-    'home_win': 'Local',
-    'draw': 'Empate',
-    'away_win': 'Visitante'
-  }[outcome] || outcome;
+  const outcomeKey = {
+    'home_win': 'home',
+    'draw': 'draw',
+    'away_win': 'away'
+  }[outcome];
+
+  const outcomeLabel = outcomeKey ? t(`outcomes.${outcomeKey}` as any) : outcome;
 
   return (
     <div className="relative w-40 h-40 mx-auto">

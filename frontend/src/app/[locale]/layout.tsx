@@ -33,11 +33,39 @@ export async function generateMetadata({params: {locale}}: Props): Promise<Metad
       template: `%s | ${t('app.name')}`
     },
     description: t('app.tagline'),
+    keywords: ['apuestas deportivas', 'IA', 'pronósticos de fútbol', 'ozmar sport', 'value bets', 'inteligencia artificial'],
+    authors: [{ name: 'Ozmar Sport Team' }],
+    metadataBase: new URL('https://ozmar-sports.com'),
     alternates: {
       languages: Object.fromEntries(
         locales.map(loc => [loc, `/${loc}`])
       )
-    }
+    },
+    openGraph: {
+      title: t('app.name'),
+      description: t('app.tagline'),
+      url: 'https://ozmar-sports.com',
+      siteName: t('app.name'),
+      locale: locale,
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: t('app.name'),
+      description: t('app.tagline'),
+      creator: '@ozmarsport',
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
   };
 }
 
@@ -65,7 +93,7 @@ export default async function LocaleLayout({children, params: {locale}}: Props) 
         {hreflangTags}
         <link rel="alternate" hrefLang="x-default" href="https://ozmar-sports.com" />
       </head>
-      <body className="bg-white text-slate-900 antialiased" suppressHydrationWarning>
+      <body className="bg-background text-foreground antialiased transition-colors duration-300" suppressHydrationWarning>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Providers>
           <PerformanceProvider>

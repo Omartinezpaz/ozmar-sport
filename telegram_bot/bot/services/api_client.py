@@ -99,6 +99,38 @@ class BackendAPIClient:
             logger.error(f"❌ Error en get_track_record_summary: {e}")
             return None
 
+    async def get_telegram_prefs(self, telegram_id: int) -> Optional[Dict]:
+        """Obtiene las preferencias de notificación del usuario"""
+        try:
+            response = await self._client.get(f"/v1/notifications/telegram-prefs/{telegram_id}")
+            response.raise_for_status()
+            res_data = response.json()
+            return res_data.get("data")
+        except Exception as e:
+            logger.error(f"❌ Error en get_telegram_prefs: {e}")
+            return None
+
+    async def update_telegram_prefs(self, telegram_id: int, prefs: Dict) -> bool:
+        """Actualiza las preferencias de notificación del usuario"""
+        try:
+            response = await self._client.patch(f"/v1/notifications/telegram-prefs/{telegram_id}", json=prefs)
+            response.raise_for_status()
+            return True
+        except Exception as e:
+            logger.error(f"❌ Error en update_telegram_prefs: {e}")
+            return False
+
+    async def get_notification_catalog(self) -> Dict:
+        """Obtiene el catálogo de países y copas disponibles"""
+        try:
+            response = await self._client.get("/v1/notifications/catalog")
+            response.raise_for_status()
+            res_data = response.json()
+            return res_data.get("data", {"countries": [], "cups": []})
+        except Exception as e:
+            logger.error(f"❌ Error en get_notification_catalog: {e}")
+            return {"countries": [], "cups": []}
+
     async def aclose(self):
         await self._client.aclose()
 

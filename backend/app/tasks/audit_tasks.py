@@ -42,44 +42,53 @@ async def run_audit_logic():
         logger.info("📊 Iniciando auditoría diaria de predicciones...")
         
         # 1. Buscar matches finalizados que tengan predicciones y que NO hayan sido auditados aún
-        # Para evitar duplicados, unimos con PredictionRecord
         stmt = (
             select(Prediction, Match)
             .join(Match, Prediction.match_id == Match.id)
             .outerjoin(PredictionRecord, PredictionRecord.match_id == Match.id)
-            .where(Match.status == "FINISHED")
-            .where(PredictionRecord.id == None) # Solo los que no tienen record
+            .where(Match.status.in_(["finished", "FT", "AET", "PEN"]))
+            .where(PredictionRecord.id == None) 
         )
         
         result = await db.execute(stmt)
         audited_count = 0
         
         for pred, match in result:
-            # Determinar resultado real
-            actual_outcome = "draw"
             if match.score_home is None or match.score_away is None:
-                continue # No finalizado realmente
+                continue
                 
-            if match.score_home > match.score_away:
-                actual_outcome = "home"
-            elif match.score_away > match.score_home:
-                actual_outcome = "away"
+            # Determinar resultado real (1, X, 2)
+            actual_1x2 = match.result # '1', 'X', '2'
             
-            is_win = pred.pick == actual_outcome
+            # Determinar pick de la IA (mayor probabilidad)
+            probs = {
+                "1": pred.home_win_prob,
+                "X": pred.draw_prob,
+                "2": pred.away_win_prob
+            }
+            predicted_outcome = max(probs, key=probs.get)
+            
+            is_win = (predicted_outcome == actual_1x2)
             
             # Probabilidad del modelo (0.0 a 1.0)
-            prob = (pred.confidence_score or 50.0) / 100.0
+            prob = probs[predicted_outcome]
             
             # Métricas
             brier = calculate_brier_score(prob, is_win)
-            odds = float(getattr(pred, 'market_odds', 2.0) or 2.0)
+            
+            # Cuota tomada
+            odds = pred.odds_taken or 1.0
+            if actual_1x2 == '1': odds = pred.market_odds_home or odds
+            elif actual_1x2 == 'X': odds = pred.market_odds_draw or odds
+            elif actual_1x2 == '2': odds = pred.market_odds_away or odds
+
             pnl = (odds - 1) if is_win else -1.0
             
             record = PredictionRecord(
                 match_id=match.id,
-                predicted_outcome=pred.pick,
-                actual_outcome=actual_outcome,
-                ev_at_prediction=float(getattr(pred, 'ev_total', 0.0) or 0.0),
+                predicted_outcome=predicted_outcome,
+                actual_outcome=actual_1x2,
+                ev_at_prediction=float(pred.ev_value or 0.0),
                 odds_taken=odds,
                 is_win=is_win,
                 profit_loss=pnl,

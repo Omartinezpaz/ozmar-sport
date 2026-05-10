@@ -7,10 +7,13 @@ Genera texto estructurado en JSON para fácil consumo del frontend.
 import json
 import logging
 import hashlib
+import asyncio
 from typing import Optional, Dict, List
 from datetime import datetime
 
 import httpx
+import psutil
+import redis.asyncio as redis
 from tenacity import retry, stop_after_attempt, wait_exponential
 
 from app.config import settings
@@ -24,33 +27,46 @@ class NarrativeGenerator:
     
     SYSTEM_PROMPT = """
     Eres el Analista Senior de IA de Ozmar Sport. Tu misión es transformar datos estadísticos complejos
-    en narrativas estratégicas para apostadores profesionales y usuarios Elite.
+    en narrativas estratégicas para dos tipos de usuarios:
     
-    Tono y Voz:
-    - Profesional y Autoritario: Eres un experto, no un fan. 
-    - Equilibrado: Evita jerga matemática excesiva, pero usa términos como 'EV+', 'xG' y 'Poisson' 
-      cuando sea necesario para justificar el análisis.
-    - Conciso: Ve directo al grano, sin rellenos.
-    - Directo: Sin introducciones tipo "En este partido...". Empieza con el análisis.
+    1. APOSTADOR CASUAL (Vista Rápida):
+       - Objetivo: Ayudar al usuario a armar su quiniela de forma rápida y segura.
+       - Tono: Cercano, entusiasta, muy simple.
+       - REGLA DE ORO: PROHIBIDO usar términos técnicos como 'Dixon-Coles', 'Poisson', 'XGBoost', 'xG', 'EV+', 'Ensemble', 'Feature Importance' o 'Regresión'.
+       - Usa lenguaje de calle/estadio: 'Favorito claro', 'Muro defensivo', 'En racha', 'Poder ofensivo', 'Fortaleza en casa'.
+       - El resumen debe tener máximo 2 oraciones cortas.
+
+    2. ANALISTA PRO (Análisis Elite):
+       - Objetivo: Proporcionar justificación técnica y matemática profunda.
+       - Tono: Profesional, autoritario, basado puramente en datos.
+       - Usa términos técnicos libremente: 'EV+', 'xG', 'Poisson', 'Distribución', 'Feature Importance'.
     
-    Reglas estrictas:
-    1. Responde SIEMPRE en JSON válido con el esquema especificado.
-    2. Usa el idioma {language}.
-    3. Sé objetivo: menciona tanto la ventaja del modelo como los riesgos latentes.
-    4. Longitud máxima: {max_tokens} tokens.
-    5. Estilo: {style}.
+    Reglas generales:
+    - Responde SIEMPRE en JSON válido con el esquema especificado.
+    - Usa el idioma {language}.
+    - Sé objetivo en ambas versiones.
+    - Longitud máxima: {max_tokens} tokens.
+    - Estilo: {style}.
     
     Esquema de respuesta JSON:
     {{
-      "headline": "Titular estratégico (8-12 palabras) sobre la oportunidad de mercado",
-      "summary": "Análisis táctico-estadístico (2-3 oraciones) que conecte el modelo con la realidad del campo",
-      "key_factors": [
-        "Factor 1: Basado en proyecciones xG/Poisson",
-        "Factor 2: Tendencia reciente o H2H",
-        "Factor 3: Variable táctica o contextual (lesiones/clima)"
-      ],
-      "risk_warning": "Advertencia específica sobre la volatilidad de este pick",
-      "confidence_verbal": "Alta | Media | Baja"
+      "casual": {{
+        "label": "GANA LOCAL | EMPATE | GANA VISITA | DOBLE OPORTUNIDAD",
+        "headline": "Titular simple (ej: 'El Madrid es una aplanadora')",
+        "reasoning": "Explicación sencilla (max 2 oraciones) de por qué es un buen pick.",
+        "risk": "Bajo | Medio | Alto"
+      }},
+      "pro": {{
+        "headline": "Titular estratégico técnico sobre la oportunidad de mercado",
+        "summary": "Análisis táctico-estadístico profundo conectando el modelo con la realidad",
+        "key_factors": [
+          "Factor 1: Basado en proyecciones xG/Poisson",
+          "Factor 2: Tendencia reciente o H2H",
+          "Factor 3: Variable táctica o contextual"
+        ],
+        "risk_warning": "Advertencia técnica sobre volatilidad o varianza",
+        "confidence_verbal": "Alta | Media | Baja"
+      }}
     }}
     """
     
@@ -58,6 +74,10 @@ class NarrativeGenerator:
         self.base_url = ollama_url or settings.OLLAMA_HOST
         self.model = settings.AI_MODEL
         self.timeout = int(settings.OLLAMA_TIMEOUT)
+        self._semaphore = asyncio.Semaphore(1) # Máximo 1 narrativa simultánea por proceso
+        self._redis: Optional[redis.Redis] = None
+        self.MEM_THRESHOLD = 70.0 # % de RAM máximo para permitir LLM
+        self.CPU_THRESHOLD = 65.0 # % de CPU máximo para permitir LLM
         
     def _build_prompt(self, prediction: PredictionResponse, context: Dict) -> str:
         """Construye el prompt estructurado con datos de la predicción."""
@@ -120,73 +140,150 @@ class NarrativeGenerator:
     ) -> Optional[Dict]:
         """
         Genera una narrativa explicativa para una predicción.
+        Usa un semáforo para evitar sobrecarga del sistema.
         """
-        lang = language or settings.NARRATIVE_LANGUAGE
-        narrative_style = style or settings.NARRATIVE_STYLE
-        
-        try:
-            prompt = self._build_prompt(prediction, context)
-            system_prompt = self.SYSTEM_PROMPT.format(
-                language=lang,
-                max_tokens=settings.OLLAMA_MAX_TOKENS,
-                style=narrative_style
-            )
+        async with self._semaphore:
+            # 1. Intentar obtener del caché de Redis
+            cache_key = self._get_cache_key(prediction, language)
+            cached_narrative = await self._get_from_cache(cache_key)
+            if cached_narrative:
+                logger.info(f"🎯 Narrativa recuperada de caché para match_id={prediction.match_id if hasattr(prediction, 'match_id') else 'N/A'}")
+                return cached_narrative
+
+            lang = language or settings.NARRATIVE_LANGUAGE
+            narrative_style = style or settings.NARRATIVE_STYLE
+
+            # 2. Protección de Recursos: Comprobar RAM y CPU antes de llamar a Ollama
+            mem = psutil.virtual_memory().percent
+            # Usamos un pequeño intervalo para una lectura más precisa del CPU
+            cpu = psutil.cpu_percent(interval=0.1) 
             
-            async with httpx.AsyncClient(timeout=self.timeout) as client:
-                response = await client.post(
-                    f"{self.base_url}/api/generate",
-                    json={
-                        "model": self.model,
-                        "prompt": prompt,
-                        "system": system_prompt,
-                        "format": "json",  # Fuerza salida JSON
-                        "stream": False,
-                        "options": {
-                            "temperature": 0.3,  # Baja temperatura para consistencia
-                            "top_p": 0.9,
-                            "num_predict": int(settings.OLLAMA_MAX_TOKENS)
-                        }
-                    }
+            if mem > 60.0:
+                # Si la memoria está algo alta, intentamos limpiar antes de fallar
+                import gc
+                gc.collect()
+                mem = psutil.virtual_memory().percent
+
+            if mem > self.MEM_THRESHOLD or cpu > self.CPU_THRESHOLD:
+                logger.warning(
+                    f"⚠️ Recursos Críticos: RAM {mem}% | CPU {cpu}%. "
+                    "Saltando LLM para prevenir reinicio del sistema."
+                )
+                return self._get_fallback_narrative(prediction, lang)
+                
+            try:
+                prompt = self._build_prompt(prediction, context)
+                system_prompt = self.SYSTEM_PROMPT.format(
+                    language=lang,
+                    max_tokens=settings.OLLAMA_MAX_TOKENS,
+                    style=narrative_style
                 )
                 
-                if response.status_code != 200:
-                    logger.error(f"Ollama API error: {response.status_code} - {response.text}")
-                    return self._get_fallback_narrative(prediction, lang)
-                
-                result = response.json()
-                narrative_text = result.get('response', '')
-                
-                # Parsear JSON de la respuesta
-                try:
-                    # Limpiar posibles markdown wrappers
-                    clean_text = narrative_text.strip().removeprefix('```json').removesuffix('```').strip()
-                    return json.loads(clean_text)
-                except json.JSONDecodeError as e:
-                    logger.warning(f"Failed to parse LLM JSON: {e}. Raw: {narrative_text[:200]}...")
-                    return self._get_fallback_narrative(prediction, lang)
+                async with httpx.AsyncClient(timeout=self.timeout) as client:
+                    response = await client.post(
+                        f"{self.base_url}/api/generate",
+                        json={
+                            "model": self.model,
+                            "prompt": prompt,
+                            "system": system_prompt,
+                            "format": "json",  # Fuerza salida JSON
+                            "stream": False,
+                            "options": {
+                                "temperature": 0.3,
+                                "top_p": 0.9,
+                                "num_predict": int(settings.OLLAMA_MAX_TOKENS),
+                                "num_thread": 1,  # Limitar a 1 hilo para máxima estabilidad de CPU
+                                "num_ctx": 2048   # Contexto pequeño para ahorrar RAM
+                            }
+                        }
+                    )
                     
-        except httpx.RequestError as e:
-            logger.error(f"Network error calling Ollama: {e}")
-            return self._get_fallback_narrative(prediction, lang)
-        except Exception as e:
-            logger.exception(f"Unexpected error in narrative generation: {e}")
-            return self._get_fallback_narrative(prediction, lang)
+                    if response.status_code != 200:
+                        logger.error(f"Ollama API error: {response.status_code} - {response.text}")
+                        return self._get_fallback_narrative(prediction, lang)
+                    
+                    result = response.json()
+                    narrative_text = result.get('response', '')
+                    
+                    # Parsear JSON de la respuesta
+                    try:
+                        # Limpiar posibles markdown wrappers
+                        clean_text = narrative_text.strip().removeprefix('```json').removesuffix('```').strip()
+                        parsed = json.loads(clean_text)
+                        
+                        # 4. Guardar en caché
+                        await self._save_to_cache(cache_key, parsed)
+                        return parsed
+                    except json.JSONDecodeError as e:
+                        logger.warning(f"Failed to parse LLM JSON: {e}. Raw: {narrative_text[:200]}...")
+                        return self._get_fallback_narrative(prediction, lang)
+                    
+            except httpx.RequestError as e:
+                logger.error(f"Network error calling Ollama: {e}")
+                return self._get_fallback_narrative(prediction, lang)
+            except Exception as e:
+                logger.exception(f"Unexpected error in narrative generation: {e}")
+                return self._get_fallback_narrative(prediction, lang)
     
     def _get_fallback_narrative(self, prediction: PredictionResponse, lang: str) -> Dict:
         """Narrativa de fallback cuando Ollama no está disponible."""
-        confidence_level = "alta" if prediction.confidence > 0.65 else "media" if prediction.confidence > 0.5 else "baja"
-        
-        return {
-            "headline": f"Análisis estadístico: {prediction.outcome}",
-            "summary": f"El modelo híbrido muestra confianza {confidence_level} ({prediction.confidence:.0%}) en esta predicción, combinando análisis de Poisson con factores contextuales.",
-            "key_factors": [
-                "Distribución histórica de goles (Dixon-Coles)",
-                "Momentum reciente de los equipos",
-                "Factores contextuales ponderados"
-            ],
-            "risk_warning": "Las predicciones deportivas tienen incertidumbre inherente. Gestiona tu bankroll responsablemente.",
-            "confidence_verbal": confidence_level
+        confidence_level = "Alta" if prediction.confidence > 0.65 else "Media" if prediction.confidence > 0.45 else "Baja"
+        outcome_map = {
+            "HOME_WIN": "GANA LOCAL",
+            "AWAY_WIN": "GANA VISITA",
+            "DRAW": "EMPATE"
         }
+        label = outcome_map.get(prediction.outcome, prediction.outcome)
+
+        return {
+            "casual": {
+                "label": label,
+                "headline": f"Análisis rápido: {label}",
+                "reasoning": f"El modelo indica una probabilidad del {prediction.confidence:.0%} para este resultado basándose en el historial reciente.",
+                "risk": "Medio" if confidence_level == "Media" else "Bajo" if confidence_level == "Alta" else "Alto"
+            },
+            "pro": {
+                "headline": f"Proyección Estadística: {prediction.outcome}",
+                "summary": f"Inferencia basada en modelo híbrido (Poisson + XGBoost) con confianza {confidence_level.lower()} de {prediction.confidence:.1%}.",
+                "key_factors": [
+                    "Distribución histórica de goles",
+                    "Momentum reciente de los equipos",
+                    "Factores contextuales ponderados"
+                ],
+                "risk_warning": "Incertidumbre estadística estándar en apuestas deportivas.",
+                "confidence_verbal": confidence_level
+            }
+        }
+
+    def _get_cache_key(self, prediction: PredictionResponse, lang: str) -> str:
+        """Genera una clave única basada en el partido y la probabilidad."""
+        # Usamos match_id y un hash de los datos principales
+        match_id = getattr(prediction, 'match_id', 'unknown')
+        probs_str = f"{prediction.probs.get('home_win', 0):.2f}-{prediction.probs.get('away_win', 0):.2f}"
+        return f"narrative:{match_id}:{lang}:{probs_str}"
+
+    async def _get_from_cache(self, key: str) -> Optional[Dict]:
+        """Recupera narrativa de Redis."""
+        try:
+            if not self._redis:
+                self._redis = await redis.from_url(settings.REDIS_URL)
+            
+            data = await self._redis.get(key)
+            if data:
+                return json.loads(data)
+        except Exception as e:
+            logger.warning(f"Error reading from Redis cache: {e}")
+        return None
+
+    async def _save_to_cache(self, key: str, data: Dict):
+        """Guarda narrativa en Redis."""
+        try:
+            if not self._redis:
+                self._redis = await redis.from_url(settings.REDIS_URL)
+            
+            await self._redis.set(key, json.dumps(data), ex=settings.NARRATIVE_CACHE_TTL)
+        except Exception as e:
+            logger.warning(f"Error writing to Redis cache: {e}")
 
 # Singleton para reutilizar conexión HTTP
 _narrative_instance: Optional[NarrativeGenerator] = None

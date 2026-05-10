@@ -1,4 +1,4 @@
-from sqlalchemy import select, func, text, and_
+from sqlalchemy import select, func, text, and_, case
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.user import User
 from app.models.betting import BettingPick, BettingSlip
@@ -16,9 +16,9 @@ async def get_user_metrics(db: AsyncSession, user_id: int) -> PerformanceMetrics
     query = (
         select(
             func.count(BettingPick.id).label("total_picks"),
-            func.sum(func.case((BettingPick.status == "won", 1), else_=0)).label("won_picks"),
+            func.sum(case((BettingPick.status == "won", 1), else_=0)).label("won_picks"),
             func.sum(
-                func.case(
+                case(
                     (BettingPick.status == "won", (BettingPick.actual_odds - 1) * BettingPick.suggested_stake), 
                     (BettingPick.status == "lost", -BettingPick.suggested_stake), 
                     else_=0

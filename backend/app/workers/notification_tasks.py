@@ -1,4 +1,4 @@
-from app.workers.celery_app import celery_app
+from celery import shared_task
 from app.services.notification_service import NotificationService
 from app.database import async_session_maker
 from sqlalchemy import select
@@ -8,34 +8,22 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-@celery_app.task(name="notify_user_pick_settlement")
+@shared_task(name="notify_user_pick_settlement")
 def notify_user_pick_settlement(user_id: int, match_name: str, result: str, pnl: float):
     """Tarea asíncrona para notificar liquidación de picks."""
     asyncio.run(NotificationService.notify_pick_settled(user_id, match_name, result, pnl))
 
-@celery_app.task(name="broadcast_vip_prediction")
-def broadcast_vip_prediction(match_name: str, pick: str, confidence: str):
-    """Tarea masiva para notificar nuevas predicciones VIP."""
-    
-    async def _run():
-        async with async_session_maker() as db:
-            # Obtener usuarios Pro/Elite con notificaciones activas
-            result = await db.execute(
-                select(User).where(
-                    User.role.in_(['pro', 'elite']),
-                    User.telegram_id.is_not(None)
-                )
-            )
-            users = result.scalars().all()
-            
-            msg = await NotificationService.notify_vip_prediction(match_name, pick, confidence)
-            
-            for user in users:
-                await NotificationService.send_telegram_notification(user.id, msg)
-                
-    asyncio.run(_run())
+@shared_task(name="broadcast_vip_prediction")
+def broadcast_vip_prediction(bet_data: dict):
+    """Tarea masiva para notificar nuevas predicciones VIP con filtrado por preferencias."""
+    asyncio.run(NotificationService.send_value_bet_alert(bet_data))
 
-@celery_app.task(name="send_bulk_notification")
+@shared_task(name="send_value_bet_notification")
+def send_value_bet_notification(bet_data: dict):
+    """Tarea para enviar una alerta de Value Bet usando el servicio centralizado."""
+    asyncio.run(NotificationService.send_value_bet_alert(bet_data))
+
+@shared_task(name="send_bulk_notification")
 def send_bulk_notification(task_id: int, user_ids: list[int], event_type: str, message: str):
     """Tarea para procesar envíos masivos con seguimiento de progreso."""
     

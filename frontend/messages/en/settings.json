@@ -1,0 +1,120 @@
+{
+  "title": "ADVANCED",
+  "advanced": "SETTINGS",
+  "subtitle": "OZMAR_IDENTITY_AND_SYSTEM_SECURITY_MANAGEMENT",
+  "tabs": {
+    "profile": "PROFILE",
+    "notifications": "ALERTS",
+    "billing": "BILLING",
+    "bankroll": "BANKROLL"
+  },
+  "profile": {
+    "identity_name": "IDENTITY_NAME",
+    "email_registered": "REGISTERED_EMAIL",
+    "credentials_change": "CREDENTIALS_CHANGE",
+    "new_password": "NEW PASSWORD",
+    "confirm_password": "CONFIRM PASSWORD",
+    "save_changes": "SAVE_CHANGES"
+  },
+  "billing": {
+    "title": "SUBSCRIPTION_MANAGEMENT",
+    "current_plan": "CURRENT_PLAN",
+    "explore_plans": "EXPLORE_PLANS",
+    "admin_stripe": "STRIPE_ADMIN"
+  },
+  "bankroll": {
+    "title": "BANKROLL_STRATEGY",
+    "subtitle": "KELLY_CRITERION_RECALIBRATION",
+    "description": "Configure your base capital and risk level to get personalized stake units for each prediction.",
+    "setup_now": "SETUP_NOW",
+    "error_load": "Error loading bankroll configuration",
+    "success_update": "Bankroll configuration updated",
+    "error_save": "Error saving changes",
+    "syncing": "SYNCING_ALPHA_STAKING_MODELS",
+    "badge": "STAKING_PROTOCOL_v5.0",
+    "node": "BANKROLL_OPTIMIZATION_NODE",
+    "header_title": "BANKROLL",
+    "header_accent": "STRATEGY",
+    "header_description": "DYNAMIC <accent>MANAGEMENT ENGINE</accent> CONFIGURATION. OPTIMIZE YOUR EXPOSURE THROUGH ALPHA MATHEMATICAL MODELS.",
+    "saving": "SAVING...",
+    "save_button": "SAVE_CHANGES",
+    "base_config_title": "BASE_CONFIGURATION",
+    "base_config_subtitle": "EQUITY_AND_EXPOSURE_PARAMETERS",
+    "total_label": "TOTAL_AVAILABLE_BANKROLL",
+    "units": "U_UNITS",
+    "max_stake_label": "ALPHA_MAX_STAKE",
+    "max_stake_desc": "EXPOSURE_LIMIT_PER_OPERATION",
+    "safe_protocol": "1% (SAFE_PROTOCOL)",
+    "max_risk_limit": "10% (MAX_RISK_LIMIT)",
+    "model_title": "STAKING_MODEL",
+    "model_subtitle": "OPTIMIZED_GROWTH_ALGORITHMS",
+    "strategies": {
+      "conservative": {
+        "label": "CONSERVATIVE",
+        "desc": "MINIMUM_VARIANCE • STRUCTURAL_GROWTH"
+      },
+      "moderate": {
+        "label": "MODERATE",
+        "desc": "INSTITUTIONAL_STANDARD • OPTIMAL_BALANCE"
+      },
+      "aggressive": {
+        "label": "AGGRESSIVE",
+        "desc": "MAXIMUM_GROWTH • HIGH_VOLATILITY"
+      }
+    },
+    "info_title": "WHAT IS THE <accent>KELLY_CRITERION</accent>?",
+    "info_subtitle": "THE_GOLD_STANDARD_IN_RISK_MANAGEMENT",
+    "info_description": "IT IS A MATHEMATICAL FORMULA USED TO DETERMINE THE OPTIMAL SIZE OF A SERIES OF BETS. <accent>OZMAR_ENGINE</accent> ANALYZES YOUR REAL ADVANTAGE (EV) AND RISK (ODDS) TO SUGGEST A STAKE THAT MAXIMIZES EXPONENTIAL GROWTH WITHOUT RISKING BANKRUPTCY.",
+    "rec_kelly": "REC: HALF-KELLY_OPTIMIZED",
+    "volatility_reduction": "ALPHA_VOLATILITY_REDUCTION",
+    "safety_notice_title": "PROTOCOL_SAFETY_NOTICE",
+    "safety_notice_desc": "RISK_NOTICE: STAKE CALCULATIONS ARE SUGGESTIONS BASED ON STATISTICAL PROBABILITY MATHEMATICAL MODELS. <accent>THE_FINAL_EXECUTION_DECISION</accent> IS ALWAYS THE RESPONSIBILITY OF THE CERTIFIED_USER_OPERATOR.",
+    "protected_system": "PROTECTED_SYSTEM"
+  },
+  "quick_access": {
+    "title": "QUICK_ACCESS",
+    "bankroll": "BANKROLL",
+    "audit": "AUDIT"
+  },
+  "security": {
+    "protocol": "SECURITY_PROTOCOL",
+    "stripe_notice": "BILLING DATA MANAGED BY <stripe>STRIPE</stripe>. BANKING ENCRYPTION <aes>AES-256</aes>."
+  },
+  "notifications": {
+    "syncing": "SYNCING_PREFERENCES...",
+    "title": "NOTIFICATION_CENTER",
+    "title_vip": "VIP",
+    "subtitle": "ALPHA_SIGNAL_FLOW_CONFIGURATION",
+    "push_active": "PUSH_SYSTEM_ACTIVE",
+    "telegram": {
+      "title": "TELEGRAM_BOT",
+      "status_linked": "STABLE_LINK",
+      "status_unlinked": "NOT_LINKED",
+      "description": "INSTANT_ALERTS_AND_QUICK_COMMANDS",
+      "channel_name": "OZMAR_TELEGRAM_CHANNEL",
+      "channel_desc": "RECEIVE_PICKS_24/7_ON_MOBILE",
+      "link_button": "LINK_ALPHA_BOT",
+      "verified": "VERIFIED_ACCOUNT",
+      "linked_to": "LINKED_TO_OZMARSPORTSBOT"
+    },
+    "push": {
+      "title": "WEB_PUSH_SYSTEM",
+      "status_active": "ACTIVE",
+      "status_offline": "OFFLINE",
+      "description": "DIRECT_BROWSER_NOTIFICATIONS",
+      "alerts_name": "OZMAR_DESKTOP_ALERTS",
+      "alerts_desc": "REALTIME_VISUAL_BANNER",
+      "recalibrate": "RE_CALIBRATE_CHANNEL",
+      "activate": "ACTIVATE_WEB_PUSH"
+    },
+    "events": {
+      "title": "SIGNAL_CUSTOMIZATION",
+      "subtitle": "STRATEGIC_EVENT_SELECTION",
+      "active_filter": "ACTIVE_FILTER",
+      "pick_alerts": "NEW_VIP_PICKS_DETECTED",
+      "quiniela_reminders": "POOLS_REMINDERS",
+      "email_reports": "WEEKLY_REPORTS_AND_INSIGHTS",
+      "marketing_updates": "PROMOTIONS_AND_OZMAR_SYSTEM"
+    }
+  }
+}

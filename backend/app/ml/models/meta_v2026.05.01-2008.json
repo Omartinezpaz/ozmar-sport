@@ -1,0 +1,37 @@
+{
+  "version": "2026.05.01-2008",
+  "features": [
+    "poisson_home_win",
+    "poisson_draw",
+    "poisson_away_win",
+    "momentum_home",
+    "momentum_away",
+    "h2h_advantage",
+    "injury_impact_home",
+    "injury_impact_away",
+    "weather_rain_factor",
+    "is_derby",
+    "days_rest_home",
+    "days_rest_away",
+    "implied_prob_home",
+    "implied_prob_away"
+  ],
+  "metrics": {
+    "log_loss": 1.083604472265041,
+    "brier_score_home": 0.2882142410140471,
+    "accuracy": 0.5,
+    "value_hit_rate": 0.5263157894736842
+  },
+  "importance": {
+    "poisson_home_win": 1.0527454614639282,
+    "poisson_draw": 1.0350924730300903,
+    "poisson_away_win": 0.983677864074707,
+    "momentum_home": 1.2464823722839355,
+    "momentum_away": 1.399363398551941,
+    "days_rest_home": 0.9413862228393555,
+    "days_rest_away": 0.9663285613059998,
+    "implied_prob_home": 1.6273448467254639,
+    "implied_prob_away": 1.3500854969024658
+  },
+  "timestamp": "2026-05-01T20:08:02.469335"
+}

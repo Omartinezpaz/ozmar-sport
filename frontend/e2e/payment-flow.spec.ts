@@ -5,7 +5,25 @@ test.describe('💳 Flujo de Pago y Suscripción', () => {
   test.beforeEach(async ({ page }) => {
     // Mock de sesión de usuario logueado en LocalStorage
     await page.addInitScript(() => {
-      window.localStorage.setItem('ozmar_auth_token', 'mock_test_token');
+      window.localStorage.setItem('token', 'mock_test_token');
+      window.localStorage.setItem('auth-storage', JSON.stringify({
+        state: { token: 'mock_test_token' },
+        version: 0
+      }));
+    });
+
+    // Mock del perfil de usuario
+    await page.route('**/api/v1/auth/me', async route => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ 
+          id: '1', 
+          email: 'test@example.com', 
+          role: 'pro',
+          full_name: 'Test User'
+        })
+      });
     });
   });
 
@@ -22,9 +40,18 @@ test.describe('💳 Flujo de Pago y Suscripción', () => {
   });
 
   test('✅ Verificación de acceso restringido para usuarios Free', async ({ page }) => {
-    // Simular rol free
-    await page.addInitScript(() => {
-      window.localStorage.setItem('user_role', 'free');
+    // Simular rol free via API mock
+    await page.route('**/api/v1/auth/me', async route => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ 
+          id: '1', 
+          email: 'test@example.com', 
+          role: 'free',
+          full_name: 'Test User'
+        })
+      });
     });
     
     await page.goto('/dashboard/picks');

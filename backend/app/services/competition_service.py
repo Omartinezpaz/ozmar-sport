@@ -36,3 +36,20 @@ class CompetitionService:
         )
         result = await db.execute(stmt)
         return result.scalars().all()
+
+    async def search_competitions(self, db: AsyncSession, query: str, limit: int = 10) -> List[Competition]:
+        """Busca competiciones por nombre de forma segura."""
+        if not query or len(query) < 2:
+            return []
+        
+        # Uso de LIKE con parámetro sanitizado por SQLAlchemy para prevenir SQL Injection
+        search_pattern = f"%{query}%"
+        stmt = (
+            select(Competition)
+            .where(Competition.name.ilike(search_pattern))
+            .where(Competition.is_active == True)
+            .order_by(Competition.is_featured.desc(), Competition.name.asc())
+            .limit(limit)
+        )
+        result = await db.execute(stmt)
+        return result.scalars().all()

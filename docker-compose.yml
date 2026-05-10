@@ -1,5 +1,4 @@
-version: '3.8'
-
+# docker-compose.yml
 services:
   # ==========================================
   # BASE DE DATOS
@@ -16,12 +15,43 @@ services:
       - postgres_data:/var/lib/postgresql/data
       - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init.sql:ro
     ports:
-      - "5432:5432"
+      - "5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ozmar} -d ${POSTGRES_DB:-ozmar_sport}"]
       interval: 10s
       timeout: 5s
       retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 1G
+        reservations:
+          memory: 512M
+    oom_score_adj: -500 # Protege DB de ser matada por OOM
+    networks:
+      - ozmar-network
+
+  # ==========================================
+  # DATABASE BACKUP (Automated Snapshots)
+  # ==========================================
+  db_backup:
+    image: postgres:15-alpine
+    container_name: ozmar-db-backup
+    restart: unless-stopped
+    volumes:
+      - ./backups/db:/backups
+      - ./scripts/backup_db.sh:/usr/local/bin/backup_db.sh:ro
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-ozmar_sport}
+      - POSTGRES_USER=${POSTGRES_USER:-ozmar}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-change_me_in_prod}
+      - POSTGRES_HOST=postgres
+    # Se ejecuta una vez al día (86400 segundos)
+    entrypoint: ["/bin/sh", "-c", "while true; do /bin/sh /usr/local/bin/backup_db.sh; sleep 86400; done"]
+    depends_on:
+      postgres:
+        condition: service_healthy
     networks:
       - ozmar-network
 
@@ -33,12 +63,20 @@ services:
     volumes:
       - redis_data:/data
     ports:
-      - "6379:6379"
+      - "6380:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
+    deploy:
+      resources:
+        limits:
+          cpus: '0.20'
+          memory: 256M
+        reservations:
+          memory: 128M
+    oom_score_adj: -500 # Protege Redis de ser matada por OOM
     networks:
       - ozmar-network
 
@@ -65,6 +103,14 @@ services:
       - LIVESCORE_API_KEY=${LIVESCORE_API_KEY:-}
       - LIVESCORE_API_HOST=${LIVESCORE_API_HOST:-live-score-api.com}
       - OLLAMA_HOST=http://ollama:11434
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 1G
+        reservations:
+          memory: 512M
     ports:
       - "8000:8000"
     depends_on:
@@ -82,7 +128,15 @@ services:
     image: ozmar-sport-backend:latest
     container_name: ozmar-celery-worker
     restart: unless-stopped
-    command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=2
+    command: celery -A app.workers.celery_app worker --loglevel=info --concurrency=1
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+        reservations:
+          memory: 1G
+    oom_score_adj: 500 # Celery es sacrificable si el host sufre
     volumes:
       - ./backend:/app
     environment:
@@ -90,6 +144,7 @@ services:
       - REDIS_URL=redis://redis:6379/0
       - LIVESCORE_API_KEY=${LIVESCORE_API_KEY:-}
       - OLLAMA_HOST=http://ollama:11434
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
     depends_on:
       - postgres
       - redis
@@ -102,6 +157,13 @@ services:
     container_name: ozmar-celery-beat
     restart: unless-stopped
     command: celery -A app.workers.celery_app beat --loglevel=info
+    deploy:
+      resources:
+        limits:
+          cpus: '0.20'
+          memory: 256M
+        reservations:
+          memory: 128M
     volumes:
       - ./backend:/app
     environment:
@@ -126,35 +188,22 @@ services:
       - ollama_models:/root/.ollama
     ports:
       - "11435:11434"
-    # Removiendo reserva de GPU para compatibilidad CPU-only en WSL
-    # deploy:
-    #   resources:
-    #     reservations:
-    #       devices:
-    #         - driver: nvidia
-    #           count: 1
-    #           capabilities: [gpu]  # Opcional: requiere Docker + NVIDIA runtime
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2.5G # Un poco más de margen para modelos
+        reservations:
+          memory: 1.5G
+    oom_score_adj: 700 # Ollama es el más sacrificable (reinicia rápido)
     networks:
       - ozmar-network
 
-  ai_engine:
-    build:
-      context: ./ai_engine
-      dockerfile: Dockerfile.dev
-    container_name: ozmar-ai-engine
-    restart: unless-stopped
-    command: python -c "from engine.prediction_pipeline import warmup; warmup()"  # Warmup inicial
-    volumes:
-      - ./ai_engine:/app
-    environment:
-      - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-ozmar}:${POSTGRES_PASSWORD:-change_me_in_prod}@postgres:5432/${POSTGRES_DB:-ozmar_sport}
-      - OLLAMA_HOST=http://ollama:11434
-      - AI_MODEL=${OLLAMA_MODEL:-mistral:7b}
-    depends_on:
-      - postgres
-      - ollama
-    networks:
-      - ozmar-network
 
   # ==========================================
   # TELEGRAM BOT
@@ -166,6 +215,13 @@ services:
     container_name: ozmar-telegram-bot
     restart: unless-stopped
     command: python -m bot.main
+    deploy:
+      resources:
+        limits:
+          cpus: '0.30'
+          memory: 512M
+        reservations:
+          memory: 256M
     volumes:
       - ./telegram_bot:/app
     environment:
@@ -188,6 +244,13 @@ services:
     container_name: ozmar-frontend
     restart: unless-stopped
     command: npm run dev
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 2G
+        reservations:
+          memory: 1G
     volumes:
       - ./frontend:/app
     environment:
@@ -229,10 +292,19 @@ services:
     container_name: ozmar-notification-worker
     restart: unless-stopped
     command: python -c "from app.services.notification_service import start_notification_worker; import asyncio; asyncio.run(start_notification_worker())"
+    deploy:
+      resources:
+        limits:
+          cpus: '0.30'
+          memory: 512M
+        reservations:
+          memory: 256M
     environment:
       - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-ozmar}:${POSTGRES_PASSWORD:-change_me_in_prod}@postgres:5432/${POSTGRES_DB:-ozmar_sport}
       - REDIS_URL=redis://redis:6379/0
       - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+    volumes:
+      - ./backend:/app
     depends_on:
       - redis
       - postgres

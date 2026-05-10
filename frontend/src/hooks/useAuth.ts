@@ -1,4 +1,6 @@
 import { useAuthStore } from "@/store/useAuthStore";
+import { isPremiumUser } from "@/lib/utils";
+import type { RegisterData } from "@/lib/types";
 
 export const useAuth = () => {
   const store = useAuthStore();
@@ -7,9 +9,9 @@ export const useAuth = () => {
     ...store,
     isAuthenticated: !!store.token,
     isAdmin: store.user?.role === "admin",
-    isPremium: store.user?.current_plan === "premium" || store.user?.role === "admin"
+    isPremium: isPremiumUser(store.user)
   };
 };
 
 export { useAuthStore };
-export type { RegisterData } from "@/store/useAuthStore";
+export type { RegisterData };

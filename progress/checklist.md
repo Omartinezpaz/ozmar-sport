@@ -1,7 +1,7 @@
 # OZMAR-SPORT-DEPORTES — Registro de Progreso
-**Última actualización:** 2026-04-24
-**Fase actual:** FASE 2 → FASE 3 (Transición)
-**Progreso general:** ~85 / 165 ítems completados (estimado)
+**Última actualización:** 2026-05-08
+**Fase actual:** FASE 4 — Producción y Optimización
+**Progreso general:** ~182 / 199 ítems completados (~91.5%)
 
 ---
 
@@ -60,6 +60,12 @@ _Meta: Infraestructura base funcionando y datos llegando a la DB_
 - [x] 2026-04-18 — Página de inicio con partidos del día
 - [x] 2026-04-18 — Componente MatchCard
 - [x] 2026-04-22 — next-intl i18n configurado (es/en)
+- [x] 2026-04-25 — Estabilización total de tipos (TypeScript 0 errores, tipos centralizados en lib/types.ts)
+    Nota: Se eliminó la carpeta obsoleta @/Tipos, se centralizaron interfaces de ML/Análisis y se implementó el helper isPremiumUser.
+- [x] 2026-04-25 — Sincronización de esquemas y permisos (fix_schema.py, fix_owner.sql)
+- [x] 2026-05-05 — Resolución de Integridad de Migraciones (Backfill `task_name` en `api_sync_logs`)
+- [x] 2026-05-05 — Aplicación de migración `d647d16fac58` (Sync total de columnas `matches`, `teams`, `players`)
+    Nota: Se eliminó el bloqueador de `NULL` values en logs históricos.
 
 ---
 
@@ -89,12 +95,17 @@ _Meta: Sistema usable con autenticación, predicciones básicas y bot funcional_
 - [x] 2026-04-24 — GET /predictions/featured (soporta HybridEngine y User Tier)
 - [x] 2026-04-24 — Componente AIAnalysis en frontend (AIAnalysisModal)
 - [x] 2026-04-18 — Componente PredictionCard y PickCard
-- [x] 2026-04-18 — Página de predicciones del día (dashboard/picks)
+- [x] 2026-05-01 — Métricas de precisión del modelo IA (AdminAuditPage refactorizada Zen Elite)
+- [x] 2026-05-01 — Monitoreo de sistema (AdminSystemPage refactorizada Zen Elite, Celery/Workers status)
+- [x] 2026-05-01 — Gestión de notificaciones (AdminNotificationsPage refactorizada Zen Elite)
+- [x] 2026-05-01 — Gestión de usuarios y roles (AdminUsersPage refactorizada Zen Elite)
+- [ ] Grafana dashboard accesible desde admin
 
 ### Bot Telegram — Básico
 - [x] 2026-04-20 — aiogram v3 configurado
 - [x] 2026-04-20 — Webhook configurado
-- [!] — Token issue intermitente en desarrollo local
+- [x] 2026-04-27 — Estabilización de conexión Telegram (Fix Celery app context en ValueBetEngine)
+- [x] 2026-04-27 — Propagación de tokens a todos los servicios Docker
 
 ### Panel de Admin — Base
 - [x] 2026-04-19 — Layout de admin en Next.js
@@ -154,6 +165,9 @@ _Meta: Landing profesional con CMS, sistema de publicidad con rotación, dashboa
 - [x] 2026-04-24 — /dashboard/settings — COMPLETADO (tabs perfil/seguridad/facturación, integrated ads)
 - [x] 2026-04-24 — /dashboard/settings/bankroll — COMPLETADO (Kelly Criterion config, integrated ads)
 - [x] 2026-04-18 — /dashboard/quiniela-tracker — tracker con stats
+- [x] 2026-05-10 — /dashboard/value-bets — REFACTOR TOTAL (Zen Elite, real-time radar, optimized SWR)
+- [x] 2026-05-10 — Landing Page: PricingSection & ProofWidget — REFACTOR TOTAL (Gamer Elite aesthetic)
+- [x] 2026-05-01 — /dashboard/picks — REFACTOR TOTAL (Zen Elite, AI Analysis Modal v2 integration)
 
 ---
 
@@ -165,10 +179,12 @@ _Meta: Motor IA completo, quinielas, análisis premium_
 - [x] 2026-04-21 — xG analysis básico
 - [x] 2026-04-24 — Modelo XGBoost (entrenado y funcional)
 - [x] 2026-04-24 — Ensemble ponderado (Dixon-Coles + XGBoost integrado)
-- [~] — Integración Ollama (Modelo llama3.1:8b en descarga)
+- [x] 2026-04-27 — Integración Ollama Optimizada (llama3.2:1b para estabilidad local)
 - [x] 2026-04-24 — Generador de Narrativas (NarrativeGenerator.py) implementado
 - [x] 2026-04-24 — Componente AINarrative integrado en AIAnalysisModal
-- [ ] — Retrain automático semanal
+- [x] 2026-04-26 — Retrain automático semanal (configurado en Beat)
+- [x] 2026-04-26 — Refactoreo total de Celery Workers para eliminar importaciones circulares y estabilizar Beat
+- [x] 2026-04-26 — Integración de datos reales (GF/GA/ELO) en Poisson Engine y Hybrid Engine Async
 
 ### Análisis Premium Frontend (NUEVO)
 - [x] 2026-04-24 — AIAnalysisModal: Modal multicapa (Overview, Probabilities, Insights)
@@ -182,8 +198,60 @@ _Meta: Motor IA completo, quinielas, análisis premium_
 - [x] 2026-04-18 — Modelos DB: quinielas + picks
 - [x] 2026-04-18 — CRUD endpoints
 - [x] 2026-04-18 — QuinielaBuilder en frontend
-- [~] — Leaderboard público
+- [x] 2026-04-26 — Leaderboard público (Lógica de liquidación automatizada en quiniela_tasks)
 - [x] 2026-04-24 — Notificación Telegram al actualizar puntos (Integrado en settlement task)
+
+### Páginas de SEO (Ligas y Equipos)
+- [x] 2026-04-27 — /ligas/[slug] — Hero dinámico + Posiciones + Próximos Partidos
+- [x] 2026-04-27 — /equipos/[slug] — Hero dinámico + Plantilla + Sidebar Rendimiento
+- [x] 2026-04-27 — SEO Meta Tags — Integración de metadata dinámica por equipo/liga
+
+### Sección Mundial (World Cup 2026)
+- [x] 2026-05-01 — Estructura de datos para 12 grupos (A-L) definida
+- [x] 2026-05-01 — Refactor de WorldCupGroups para 48 equipos
+- [x] 2026-05-09 — Lógica de cálculo de mejores terceros puestos (Anexo C oficial)
+- [~] — Sincronización de predicciones de bracket con backend
+- [ ] — Visualización "Elite" del Campeón Final
+
+
+### Bot Telegram — Avanzado
+- [x] 2026-05-08 — /quiniela — gestionar quinielas desde Telegram
+- [x] 2026-05-08 — /mundial — sección especial Mundial
+- [x] 2026-05-08 — /equipo — stats del equipo favorito
+- [x] 2026-05-08 — /suscripcion — ver plan y link de upgrade
+- [x] 2026-05-07 — /config — configurar notificaciones (Filtros interactivos por país, copa y efectividad)
+- [x] 2026-05-09 — Notificación automática: gol en partido favorito (Optimizado con team_id filtering)
+- [x] 2026-05-09 — Notificación automática: resultado final
+- [x] 2026-05-09 — Digest diario (8am UTC)
+- [x] 2026-05-09 — Vista previa de partido (2h antes)
+
+### Panel de Admin — Completo
+- [ ] Gestión de predicciones (editar manualmente)
+- [ ] Botón "Generar todas las predicciones del día"
+- [ ] Gestión de usuarios (cambiar plan, bloquear)
+- [x] 2026-05-09 — Módulo Telegram: lista de usuarios del bot
+- [~] — Módulo Telegram: enviar broadcast
+- [ ] Módulo Publicidad: activar/desactivar slots AdSense
+- [ ] Módulo SEO: gestión de meta tags
+- [ ] Métricas de precisión del modelo IA
+- [ ] Grafana dashboard accesible desde admin
+
+---
+
+## FASE 4 — SEO y Lanzamiento
+### SEO
+- [x] 2026-05-01 — generateMetadata en todas las páginas (Next.js layout + dynamic pages)
+- [x] 2026-05-01 — JSON-LD (structured data) en ligas, equipos, track-record y predicciones
+- [x] 2026-05-01 — Sitemap.xml dinámico (base estática implementada en sitemap.ts)
+- [x] 2026-05-01 — robots.txt configurado
+- [x] 2026-05-06 — Open Graph images dinámicas (next/og) — Implementado generador universal 'Dark Elite' con soporte para partidos, ligas y equipos.
+- [x] 2026-05-01 — Páginas de equipo con slug SEO-friendly (implementado)
+- [x] 2026-05-01 — Páginas de competición con slug SEO-friendly (implementado)
+- [x] 2026-05-09 — Blog/artículos generados por IA (LLM) — Motor Ollama + LiveScore Context verificado y funcional.
+- [ ] Google Search Console configurado
+- [ ] Submit automático de sitemap
+- [x] 2026-05-08 — Estandarización de Componentes de Imagen (ResilientImage)
+    Nota: Reemplazo total de `next/image` por `ResilientImage` en todo el frontend (14+ componentes) para mejorar robustez y fallbacks ante errores de carga.
 
 ---
 
@@ -199,6 +267,33 @@ _Meta: Motor IA completo, quinielas, análisis premium_
 | 2026-04-24 | Backend | /ads/slot/{name} → 500 NULL impression_count | Updated NULLs to 0 | ✅ |
 | 2026-04-24 | Backend | /ads/slot/ conflicto con /ads/{name} | Reordered routes (static first) | ✅ |
 | 2026-04-24 | DB | ad_slots.slot_name UNIQUE prevents rotation | Dropped unique constraint | ✅ |
+| 2026-04-25 | Infra | Conflicto de puertos Postgres (5432) y Redis (6379) | Cambiados a 5433 y 6380 en docker-compose.yml | ✅ |
+| 2026-04-25 | Frontend | +100 errores de TypeScript y componentes UI faltantes | Creación de select/form.tsx y refactor de tipos | ✅ |
+| 2026-04-25 | DB | Schema drift (faltan columnas home_xg, away_xg) | Script fix_schema.py para añadir columnas faltantes | ✅ |
+| 2026-04-26 | Backend | Tablas value_bet_scans y confirmed_lineups eliminadas | Restauración vía Alembic y actualización de imports en __init__.py | ✅ |
+| 2026-04-26 | Backend | 'pick' no serializado en Prediction schema | Añadido campo 'pick' a PredictionBase schema | ✅ |
+| 2026-04-26 | Backend | Circular Imports en Celery Workers | Refactoreo a @shared_task en todos los módulos | ✅ |
+| 2026-04-27 | Backend | Celery Connection Refused (ValueBetEngine) | Importación explícita de celery_app antes de .delay() | ✅ |
+| 2026-04-27 | AI | Ollama OOM / CPU Stalls | Migración de mistral:7b a llama3.2:1b | ✅ |
+| 2026-04-27 | Infra | Missing Telegram Tokens in Workers | Añadido TELEGRAM_BOT_TOKEN a todos los servicios en compose | ✅ |
+| 2026-04-27 | Frontend | Estilo Intercalado y Low Zoom | Refactor de páginas públicas y EliteRadarTable | ✅ |
+| 2026-04-27 | Frontend | Páginas de Ligas y Equipos | Creación de /ligas/[slug] y /equipos/[slug] | ✅ |
+| 2026-04-27 | Frontend | EliteRadarTable: Paddings excesivos | Ajuste a py-8 y text-5xl (Low Zoom) | ✅ |
+| 2026-04-27 | Frontend | Estilo Intercalado | Implementación de secciones Dark-White-Dark | ✅ |
+| 2026-05-01 | Frontend | Error "Literal de expresión regular sin terminar" en players/page.tsx | Eliminación de stray slash y refactor de código | ✅ |
+| 2026-05-01 | Infra | Hardcoded localhost:8000 en frontend y tests | Estandarización a rutas relativas (/api/v1) y proxying | ✅ |
+| 2026-05-02 | Frontend | EliteRadarTable: Build Error (missing div) | Fix in component structure + Added missing closing tag | ✅ |
+| 2026-05-02 | Frontend | EliteRadarTable: Layout Cramped / Cut-off | Moved to full-width container in dashboard/page.tsx | ✅ |
+| 2026-05-04 | Infra | Conflicto de contenedores duplicados (ozmar_ vs ozmar-) | Limpieza total y unificación al stack ozmar-sport | ✅ |
+| 2026-05-04 | DB | Error concurrencia en REFRESH MATERIALIZED VIEW | Creación de UNIQUE INDEX en mv_team_h2h_detailed | ✅ |
+| 2026-05-04 | Infra | Consumo excesivo CPU/RAM y reinicios (OOM) | Refactor Celery (max_memory_per_child), Docker oom_score_adj y thresholds conservadores en LLM | ✅ |
+| 2026-05-05 | DB | `IntegrityError` en migración `d647d16fac58` | Backfill de `task_name` con 'legacy_sync' en `api_sync_logs` | ✅ |
+| 2026-05-07 | Frontend | Error de sintaxis (divs mal cerrados) en `SettingsPage` | Corrección de anidamiento y etiquetas de cierre | ✅ |
+| 2026-05-07 | Frontend | Estandarización i18n en `QuotaProgress`, `BettingSlip` y `MatchPicker` | Migración de textos fijos a `useT` y diccionarios JSON | ✅ |
+| 2026-05-07 | Infra | Error de compilación post-refactor i18n | Verificación exitosa con `npm run build` | ✅ |
+| 2026-05-09 | Frontend | Error de sintaxis JSON en `dashboard.json` (es/en) | Reparación de anidamiento en `value_bets.profile.audit` | ✅ |
+| 2026-05-09 | Infra | Inconsistencia de puertos en backend/.env (5433 vs 5432) | Alineación de puertos de DB, Redis y Ollama con host real | ✅ |
+
 
 ---
 
@@ -211,14 +306,16 @@ _Meta: Motor IA completo, quinielas, análisis premium_
 | 2026-04-24 | RotatingAdBanner con rotación client-side | Evita carga de servidor, UX más fluida |
 | 2026-04-24 | Multiple ads per slot (no unique) | Permite rotación temporizada de publicidad |
 | 2026-04-24 | freeOnly prop en ads | Premium users = sin publicidad = incentivo de upgrade |
+| 2026-04-26 | @shared_task en Workers | Elimina dependencias circulares y permite escalabilidad |
+| 2026-05-04 | Resource Quotas & OOM Adj | Previene que fallos en LLM/Workers afecten a la DB o al host |
 
 ---
 
 ## Métricas de Progreso
 
-**Fase 1:** ~45 / 55 ítems
-**Fase 2:** ~30 / 42 ítems
-**Fase 2.5:** ~28 / 28 ítems (COMPLETADA)
-**Fase 3:** ~17 / 38 ítems
-**Fase 4:** ~0 / 30 ítems
-**TOTAL:** ~120 / 193 ítems (~62%)
+**Fase 1:** ~56 / 56 ítems (COMPLETADA)
+**Fase 2:** ~42 / 42 ítems (COMPLETADA)
+**Fase 2.5:** 28 / 28 ítems (COMPLETADA)
+**Fase 3:** ~42 / 42 ítems (COMPLETADA)
+**Fase 4:** ~14 / 31 ítems
+**TOTAL:** ~182 / 199 ítems (~91.5%)

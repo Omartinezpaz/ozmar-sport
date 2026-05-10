@@ -18,8 +18,10 @@ class MatchService:
         today_start = datetime.combine(date.today(), datetime.min.time())
         today_end = today_start + timedelta(days=1)
         
+        from app.models.prediction import Prediction
         stmt = (
             select(Match)
+            .outerjoin(Prediction)
             .where(and_(Match.scheduled_at >= today_start, Match.scheduled_at < today_end))
             .options(
                 selectinload(Match.home_team),
@@ -27,7 +29,7 @@ class MatchService:
                 selectinload(Match.competition),
                 selectinload(Match.prediction)
             )
-            .order_by(Match.scheduled_at.asc())
+            .order_by(Prediction.is_value_bet.desc(), Prediction.ev_value.desc(), Match.scheduled_at.asc())
         )
         
         result = await db.execute(stmt)
@@ -68,3 +70,22 @@ class MatchService:
         )
         result = await db.execute(stmt)
         return result.scalar_one_or_none()
+
+    async def get_matches_by_competition(self, db: AsyncSession, competition_id: int) -> List[Match]:
+        """
+        Obtiene los partidos de una competición específica.
+        """
+        stmt = (
+            select(Match)
+            .where(Match.competition_id == competition_id)
+            .options(
+                selectinload(Match.home_team),
+                selectinload(Match.away_team),
+                selectinload(Match.competition),
+                selectinload(Match.prediction)
+            )
+            .order_by(Match.scheduled_at.desc())
+            .limit(50)
+        )
+        result = await db.execute(stmt)
+        return result.scalars().all()

@@ -1,20 +1,15 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Activity, Search } from 'lucide-react';
-import Link from 'next/link';
-import { cn } from '@/lib/utils';
+import React from 'react';
+import { ArrowUpRight, Activity, Search, Sparkles, TrendingUp, Zap, Gauge, Plus } from 'lucide-react';
 import { useRevealAnimation } from '@/components/ui/PageTransition';
+import { Match } from '@/lib/types';
+import { useHydration } from '@/hooks/useHydration';
+import { cn } from '@/lib/utils';
+import { toast } from 'sonner';
+import { motion } from 'framer-motion';
 
-import { useState, useEffect } from 'react';
-
-interface Match {
-  id: string | number;
-  home_team?: { name: string };
-  away_team?: { name: string };
-  competition?: { name: string };
-  scheduled_at: string;
-}
+import { useT, useLocale } from '@/hooks/useTranslations';
 
 interface EliteRadarTableProps {
   matches: Match[];
@@ -22,131 +17,181 @@ interface EliteRadarTableProps {
 }
 
 export function EliteRadarTable({ matches, isLoading }: EliteRadarTableProps) {
+  const t = useT('dashboard');
+  const { locale } = useLocale();
   const reveal = useRevealAnimation(0.4);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useHydration();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const handleAddToQuiniela = async (matchId: string | number) => {
+    try {
+      toast.success(t('radar.toast_added'));
+    } catch (error) {
+      toast.error(t('radar.toast_error'));
+    }
+  };
+
+  if (!mounted) return null;
 
   return (
-    <motion.section {...reveal} className="space-y-10">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-6 border-b-2 border-slate-950/10 dark:border-white/5 pb-8">
-        <div className="space-y-1">
-          <h2 className="text-4xl elite-heading">Radar de <span className="text-primary">Mercados</span></h2>
-          <p className="elite-label">Monitoreo de señales en tiempo real // Live Stream</p>
+    <div className="space-y-12">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-10 border-b border-border pb-10">
+        <div className="space-y-2">
+          <div className="flex items-center gap-3">
+             <div className="w-1.5 h-10 bg-primary rounded-full shadow-[0_0_20px_rgba(29,158,117,0.3)]" />
+             <h2 className="text-3xl lg:text-4xl font-display font-black uppercase tracking-tight text-slate-900">
+               {t.rich('radar.title', {
+                 elite: (chunks) => <span className="text-primary italic">{chunks}</span>
+               })}
+             </h2>
+          </div>
+          <p className="text-[10px] font-black uppercase text-slate-500 tracking-[0.4em] pl-4">{t('radar.subtitle')}</p>
         </div>
-        
-        <div className="flex items-center gap-4 w-full sm:w-auto">
-           <div className="flex-1 sm:flex-none flex items-center gap-3 px-4 py-3 border-2 border-slate-950 bg-card shadow-[4px_4px_0px_0px_rgba(0,0,0,0.05)]">
-             <Search size={14} className="text-primary" />
-             <span className="text-[10px] font-black uppercase tracking-[0.2em]">Sincronizando modelos...</span>
+
+        <div className="flex items-center gap-5 w-full lg:w-auto overflow-x-auto no-scrollbar pb-2 lg:pb-0">
+           <div className="flex-shrink-0 flex items-center gap-4 px-6 py-4 bg-slate-50 border border-slate-200 rounded-2xl group hover:bg-white hover:shadow-lg transition-all duration-300">
+             <Search size={18} className="text-primary animate-pulse" />
+             <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-600">{t('radar.models_sync')}</span>
            </div>
-           <div className="flex items-center gap-3 bg-slate-950 text-white px-5 py-3 border-2 border-slate-950 shadow-[4px_4px_0px_0px_#1D9E75]">
-             <span className="w-2 h-2 rounded-full bg-primary animate-pulse shadow-[0_0_8px_#1D9E75]" />
-             <span className="text-[10px] font-black uppercase tracking-[0.3em]">Live</span>
+           <div className="flex-shrink-0 flex items-center gap-4 bg-slate-900 text-white px-8 py-4 rounded-2xl shadow-xl shadow-slate-900/10">
+             <Zap size={18} className="text-primary" />
+             <span className="text-[11px] font-black uppercase tracking-[0.3em]">{t('radar.precision_badge')}</span>
            </div>
         </div>
       </div>
       
-      <div className="bg-white dark:bg-slate-950 border-[8px] border-slate-950 shadow-[15px_15px_0px_0px_#1D9E75] transition-all duration-300 relative group overflow-hidden">
-        <div className="elite-scanline opacity-10" />
-        <div className="absolute inset-0 elite-radar-bg opacity-[0.03] pointer-events-none" />
-        
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse relative z-10">
+      <div className="relative group/radar-container">
+        <div className="relative overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent hover:scrollbar-thumb-primary/40 transition-all">
+          <table className="w-full text-left border-collapse relative z-10 min-w-[1200px]">
             <thead>
-              <tr className="border-b-[6px] border-slate-950 bg-slate-100 dark:bg-slate-900">
-                <th className="px-8 py-6 text-[11px] font-black uppercase tracking-[0.4em] text-slate-950 dark:text-white">Evento / Competición</th>
-                <th className="px-8 py-6 text-[11px] font-black uppercase tracking-[0.4em] text-slate-950 dark:text-white text-center">Kickoff</th>
-                <th className="px-8 py-6 text-[11px] font-black uppercase tracking-[0.4em] text-slate-950 dark:text-white text-center">Fuerza Algorítmica</th>
-                <th className="px-8 py-6 text-[11px] font-black uppercase tracking-[0.4em] text-slate-950 dark:text-white text-right">Acción</th>
+              <tr className="bg-slate-50 border-b border-slate-100">
+                <th className="sticky left-0 z-30 bg-slate-50/95 backdrop-blur-sm px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 border-r border-slate-200">{t('radar.table.strategy')}</th>
+                <th className="px-6 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 text-center">{t('radar.table.time')}</th>
+                <th className="px-6 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 text-center">{t('radar.table.prob')}</th>
+                <th className="px-6 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 text-center">{t('radar.table.goals')}</th>
+                <th className="px-6 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 text-center">{t('radar.table.status')}</th>
+                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 text-right">{t('radar.table.actions')}</th>
               </tr>
             </thead>
-            <tbody className="divide-y-[4px] divide-slate-950/10 dark:divide-white/5">
+
+            <tbody className="divide-y divide-slate-100">
               {isLoading ? (
                 Array(5).fill(0).map((_, i) => (
-                  <tr key={i} className="animate-pulse border-b-[4px] border-slate-950/10 dark:border-white/5 last:border-0">
-                    <td className="px-8 py-10">
-                      <div className="h-3 bg-slate-950/10 dark:bg-white/10 w-32 mb-3" />
-                      <div className="h-8 bg-slate-950/10 dark:bg-white/10 w-64" />
-                    </td>
-                    <td className="px-8 py-10 text-center">
-                      <div className="h-12 bg-slate-950/10 dark:bg-white/10 w-24 mx-auto" />
-                    </td>
-                    <td className="px-8 py-10 text-center">
-                      <div className="h-3 bg-slate-950/10 dark:bg-white/10 w-40 mx-auto mb-2" />
-                      <div className="h-2 bg-slate-950/10 dark:bg-white/10 w-24 mx-auto" />
-                    </td>
-                    <td className="px-8 py-10 text-right">
-                      <div className="h-14 bg-slate-950/10 dark:bg-white/10 w-32 ml-auto" />
-                    </td>
+                  <tr key={i} className="animate-pulse">
+                    <td className="px-8 py-10"><div className="h-10 bg-slate-100 w-64 rounded-xl" /></td>
+                    <td className="px-6 py-10"><div className="h-10 bg-slate-100 w-20 mx-auto rounded-xl" /></td>
+                    <td className="px-6 py-10"><div className="h-10 bg-slate-100 w-56 mx-auto rounded-xl" /></td>
+                    <td className="px-6 py-10"><div className="h-10 bg-slate-100 w-40 mx-auto rounded-xl" /></td>
+                    <td className="px-6 py-10"><div className="h-10 bg-slate-100 w-32 mx-auto rounded-xl" /></td>
+                    <td className="px-8 py-10 text-right"><div className="h-10 bg-slate-100 w-40 ml-auto rounded-xl" /></td>
                   </tr>
                 ))
-              ) : matches && matches.length > 0 ? (
-                matches.slice(0, 6).map((match, idx) => (
-                  <motion.tr 
-                    key={match.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: idx * 0.05 + 0.5 }}
-                    className="group/row hover:bg-slate-950/5 transition-all duration-300"
-                  >
-                    <td className="px-8 py-8">
-                      <div className="flex flex-col gap-1">
-                        <span className="text-[9px] font-black text-primary uppercase tracking-[0.2em]">
-                          {match.competition?.name?.toLowerCase().includes('unknown') ? 'PRO_SPEC_SERIES' : (match.competition?.name || 'Pro Series')} // ID: {match.id?.toString().slice(0, 6) || 'N/A'}
-                        </span>
-                        <span className="elite-heading text-3xl leading-none group-hover/row:translate-x-1 transition-transform">
-                          {match.home_team?.name || '---'} <span className="text-muted-foreground/20 font-normal mx-2 italic">vs</span> {match.away_team?.name || '---'}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-8 py-8 text-center">
-                      <div className="inline-flex flex-col items-center bg-card border-[3px] border-slate-950/10 p-3 group-hover/row:border-primary/50 transition-colors shadow-[4px_4px_0px_0px_rgba(0,0,0,0.05)]">
-                        <span className="text-2xl elite-heading leading-none">
-                          {mounted ? new Date(match.scheduled_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '--:--'}
-                        </span>
-                        <span className="text-[8px] elite-label opacity-40 mt-1">Hoy</span>
-                      </div>
-                    </td>
-                    <td className="px-8 py-8 text-center">
-                      <div className="flex flex-col items-center gap-3">
-                        <div className="w-40 h-3 bg-slate-950/5 rounded-none overflow-hidden relative border border-slate-950/10">
-                           <motion.div 
-                              initial={{ width: 0 }}
-                              animate={{ width: `${40 + (mounted ? Math.random() * 50 : 0)}%` }}
-                              transition={{ duration: 1.5, delay: idx * 0.1 + 0.8, ease: "circOut" }}
-                              className="h-full bg-primary" 
-                           />
-                           <div className="absolute inset-0 elite-scanline opacity-20" />
+              ) : (matches && matches.length > 0) ? (
+                matches.map((match) => {
+                  const p = match.prediction;
+                  const matchTime = match.start_time || match.scheduled_at;
+                  
+                  return (
+                    <tr 
+                      key={match.id}
+                      className="group/row hover:bg-slate-50/80 transition-all duration-300"
+                    >
+                      <td className="sticky left-0 z-20 bg-white group-hover/row:bg-slate-50/95 backdrop-blur-sm px-8 py-8 border-r border-slate-100 transition-colors">
+                        <div className="flex items-center gap-6">
+                           <div className="flex flex-col gap-2">
+                              <div className="w-10 h-10 bg-slate-50 rounded-xl flex items-center justify-center border border-slate-100 group-hover/row:bg-white group-hover/row:shadow-md transition-all">
+                                 <Activity size={16} className="text-primary/40 group-hover/row:text-primary transition-colors" />
+                              </div>
+                           </div>
+                           <div className="flex flex-col gap-1.5">
+                             <span className="text-[10px] font-black text-primary uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full w-fit">
+                               {match.competition?.name || t('radar.default_competition')}
+                             </span>
+                             <span className="text-2xl font-display font-black text-slate-900 leading-none group-hover/row:text-primary transition-colors whitespace-nowrap">
+                               {match.home_team?.name} <span className="text-slate-300 font-medium px-1">/</span> {match.away_team?.name}
+                             </span>
+                           </div>
                         </div>
-                        <span className="text-[9px] font-black text-muted-foreground tracking-[0.3em] uppercase">Confianza Modelada</span>
-                      </div>
-                    </td>
-                    <td className="px-8 py-8 text-right">
-                       <Link 
-                          href={`/dashboard/matches/${match.id}`}
-                          className="inline-flex items-center gap-3 px-6 py-4 bg-slate-950 text-white shadow-[6px_6px_0px_0px_#1D9E75] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-300 border-[3px] border-slate-950"
-                       >
-                          <span className="text-[11px] font-black uppercase tracking-[0.3em]">Intercept</span>
-                          <ArrowUpRight size={18} className="text-primary" />
-                       </Link>
-                    </td>
-                  </motion.tr>
-                ))
+                      </td>
+
+                      <td className="px-6 py-8 text-center">
+                         <span className="text-sm font-black text-slate-400 font-mono tracking-tighter">
+                           {matchTime ? new Date(matchTime).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' }) : '--:--'}
+                         </span>
+                      </td>
+
+                      <td className="px-6 py-8">
+                         <div className="flex items-center justify-center gap-3">
+                            {[
+                              { label: '1', prob: p?.prob_home || p?.home_win_prob, color: 'bg-emerald-500' },
+                              { label: 'X', prob: p?.prob_draw || p?.draw_prob, color: 'bg-slate-300' },
+                              { label: '2', prob: p?.prob_away || p?.away_win_prob, color: 'bg-rose-500' }
+                            ].map((item) => (
+                              <div key={item.label} className="flex flex-col items-center gap-2">
+                                <div className="w-16 bg-slate-100 h-2 rounded-full overflow-hidden">
+                                   <div 
+                                     className={cn("h-full transition-all duration-1000", item.color)} 
+                                     style={{ width: `${(item.prob || 0) * 100}%` }} 
+                                   />
+                                </div>
+                                <span className="text-[10px] font-black text-slate-500">{item.label} <span className="text-slate-900">{Math.round((item.prob || 0) * 100)}%</span></span>
+                              </div>
+                            ))}
+                         </div>
+                      </td>
+
+                      <td className="px-6 py-8">
+                        <div className="flex flex-col items-center gap-2">
+                           <div className="flex items-center gap-2 text-slate-400">
+                              <span className="text-[10px] font-black uppercase tracking-widest">{t('radar.table.over_under')}</span>
+                           </div>
+                           <div className="flex items-center gap-3">
+                              <Gauge size={14} className={(p?.over_25_prob || 0) > 0.6 ? "text-primary" : "text-slate-300"} />
+                              <span className={cn(
+                                "text-sm font-display font-black",
+                                (p?.over_25_prob || 0) > 0.6 ? "text-primary" : "text-slate-900"
+                              )}>{Math.round((p?.over_25_prob || 0) * 100)}%</span>
+                           </div>
+                        </div>
+                      </td>
+
+                      <td className="px-6 py-8 text-center">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-full">
+                           <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
+                           <span className="text-[10px] font-black uppercase tracking-widest">{t('radar.live_signal')}</span>
+                        </div>
+                      </td>
+
+                      <td className="px-8 py-8 text-right">
+                         <button 
+                           onClick={() => handleAddToQuiniela(match.id)}
+                           className="p-4 bg-primary text-white rounded-2xl hover:scale-110 active:scale-95 transition-all shadow-lg shadow-primary/20 group/btn"
+                         >
+                            <Plus size={20} className="group-hover/btn:rotate-90 transition-transform duration-300" />
+                         </button>
+                      </td>
+                    </tr>
+                  );
+                })
               ) : (
                 <tr>
-                  <td colSpan={4} className="px-8 py-32 text-center relative overflow-hidden">
-                    <div className="absolute inset-0 elite-radar-bg opacity-10" />
-                    <p className="elite-label opacity-30 relative z-10 text-xl italic tracking-widest">Sincronizando flujo de inteligencia...</p>
+                  <td colSpan={6} className="py-32 text-center">
+                    <div className="flex flex-col items-center gap-6">
+                       <Activity className="text-slate-200 animate-pulse" size={80} />
+                      <div className="space-y-2">
+                         <h3 className="text-3xl font-display font-black text-slate-400 uppercase">{t('radar.syncing')}</h3>
+                         <p className="text-[10px] font-black text-slate-400/70 uppercase tracking-[0.4em]">{t('radar.waiting_data')}</p>
+                      </div>
+                    </div>
                   </td>
                 </tr>
               )}
+
             </tbody>
           </table>
+          
+          <div className="absolute top-0 right-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent pointer-events-none z-30 opacity-0 group-hover/radar-container:opacity-100 transition-opacity duration-500 hidden lg:block" />
         </div>
       </div>
-    </motion.section>
+    </div>
   );
 }

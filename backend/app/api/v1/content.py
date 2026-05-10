@@ -6,6 +6,7 @@ Diseño: lecturas públicas cacheadas + escrituras protegidas con rol admin.
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, text, func
+from sqlalchemy.orm import selectinload
 from app.database import get_db
 from app.models.admin_content import AdminContentBlock, AdSlot, UserComment
 from app.schemas.content import ContentBlockPublic, AdSlotPublic, CommentCreate, CommentPublic
@@ -134,6 +135,74 @@ async def create_comment(
     )
     db.add(new_comment)
     await db.commit()
-    await db.refresh(new_comment)
     
-    return new_comment
+    # Recargar con la relación de usuario para el esquema CommentPublic
+    stmt = select(UserComment).where(UserComment.id == new_comment.id).options(selectinload(UserComment.user))
+    result = await db.execute(stmt)
+    return result.scalar_one()
+
+
+    return comments
+
+
+# --- Endpoints Administrativos (Moderación) ---
+
+@router.get("/admin/comments", response_model=List[CommentPublic])
+async def list_all_comments(
+    approved: bool | None = Query(None, description="Filtrar por estado de aprobación"),
+    limit: int = 100,
+    db: AsyncSession = Depends(get_db),
+    admin: User = Depends(require_admin_role)
+):
+    """Lista todos los comentarios para moderación (requiere admin)."""
+    stmt = (
+        select(UserComment)
+        .options(selectinload(UserComment.user))
+        .order_by(UserComment.created_at.desc())
+        .limit(limit)
+    )
+    
+    if approved is not None:
+        stmt = stmt.where(UserComment.is_approved == approved)
+        
+    result = await db.execute(stmt)
+    return result.scalars().all()
+
+@router.patch("/admin/comments/{comment_id}/approve", response_model=CommentPublic)
+async def approve_comment(
+    comment_id: int,
+    db: AsyncSession = Depends(get_db),
+    admin: User = Depends(require_admin_role)
+):
+    """Aprueba un comentario pendiente."""
+    stmt = select(UserComment).where(UserComment.id == comment_id)
+    result = await db.execute(stmt)
+    comment = result.scalar_one_or_none()
+    
+    if not comment:
+        raise HTTPException(status_code=404, detail="Comentario no encontrado")
+        
+    comment.is_approved = True
+    await db.commit()
+    await db.refresh(comment)
+    
+    return comment
+
+@router.delete("/admin/comments/{comment_id}", status_code=204)
+async def delete_comment(
+    comment_id: int,
+    db: AsyncSession = Depends(get_db),
+    admin: User = Depends(require_admin_role)
+):
+    """Elimina un comentario (rechazo o moderación reactiva)."""
+    stmt = select(UserComment).where(UserComment.id == comment_id)
+    result = await db.execute(stmt)
+    comment = result.scalar_one_or_none()
+    
+    if not comment:
+        raise HTTPException(status_code=404, detail="Comentario no encontrado")
+        
+    await db.delete(comment)
+    await db.commit()
+    
+    return Response(status_code=204)

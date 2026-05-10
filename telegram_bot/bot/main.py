@@ -11,7 +11,7 @@ from bot.handlers.callbacks import match_callback_handler
 from bot.handlers.subscribe import subscribe, pay_callback_handler
 from bot.handlers.plan import mi_plan
 from bot.handlers.value import valor
-from bot.handlers.alerts import alertas
+from bot.handlers.alerts import alertas, prefs_callback_handler
 from bot.handlers.history import historial
 
 # Configuración de logs
@@ -61,6 +61,7 @@ def main():
     
     # Handlers de Callbacks (Interacciones)
     application.add_handler(CallbackQueryHandler(pay_callback_handler, pattern="^pay_plan_"))
+    application.add_handler(CallbackQueryHandler(prefs_callback_handler, pattern="^(prefs_|tgl_|set_eff_)"))
     application.add_handler(CallbackQueryHandler(match_callback_handler))
     
     logger.info("🤖 Bot de Telegram iniciado y listo para recibir comandos.")

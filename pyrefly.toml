@@ -1,0 +1,10 @@
+[tool.pyrefly]
+search-path = ["backend", ".", "app"]
+python-version = "3.13"
+
+[tool.pyrefly.errors]
+missing-import = "warn"
+
+[tool.pyrefly.ignore]
+# Ignora módulos que se resuelven dinámicamente mediante inyección de sys.path
+modules = ["app.*"]

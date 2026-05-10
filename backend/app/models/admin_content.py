@@ -1,68 +1,108 @@
-# backend/app/models/admin_content.py
 """
 Módulo de gestión de contenido dinámico para landing page.
-Diseñado con tus buenas prácticas: JSONB para config, índices para performance, sin hardcodear creds.
+Bloques de contenido, slots publicitarios y comentarios de usuarios.
 """
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, Index, ForeignKey
+from __future__ import annotations
+
+from datetime import datetime
+from typing import TYPE_CHECKING, Optional
+
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String
 from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.sql import func
+
 from app.database import Base
+
+if TYPE_CHECKING:
+    from app.models.user import User
+
 
 class AdminContentBlock(Base):
     """Bloques de contenido configurables: slider, secciones, ads, widgets."""
     __tablename__ = "admin_content_blocks"
-    
-    id = Column(Integer, primary_key=True, index=True)
-    section_slug = Column(String(50), nullable=False, index=True)  # 'hero_slider', 'quinielas', 'services'
-    content_type = Column(String(30), nullable=False)  # 'slider', 'section', 'ad_slot', 'widget'
-    title = Column(String(200))
-    config_json = Column(JSONB, default=dict)  # { "items": [...], "autoplay": true, "cta_link": "/register" }
-    is_active = Column(Boolean, default=True, index=True)
-    order_index = Column(Integer, default=0, index=True)
-    target_audience = Column(String(20), default="all")  # 'all', 'guests', 'registered', 'premium'
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    updated_at = Column(DateTime(timezone=True), onupdate=func.now())
-    
-    # ✅ Tus preferencias: índices compuestos para queries frecuentes
+
     __table_args__ = (
         Index("idx_content_section_active", "section_slug", "is_active"),
         Index("idx_content_order", "section_slug", "order_index"),
         Index("idx_content_audience", "target_audience", "is_active"),
     )
 
+    # ── Identidad ─────────────────────────────────────────────────────────────
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+
+    # ── Configuración ─────────────────────────────────────────────────────────
+    section_slug:    Mapped[str]           = mapped_column(String(50),  nullable=False, index=True)
+    content_type:    Mapped[str]           = mapped_column(String(30),  nullable=False)  # 'slider', 'section', 'ad_slot', 'widget'
+    title:           Mapped[Optional[str]] = mapped_column(String(200))
+    config_json:     Mapped[Optional[dict]] = mapped_column(JSONB, default=dict)
+    is_active:       Mapped[bool]          = mapped_column(Boolean, default=True, index=True)
+    order_index:     Mapped[int]           = mapped_column(Integer, default=0, index=True)
+    target_audience: Mapped[str]           = mapped_column(String(20), default="all")  # 'all', 'guests', 'registered', 'premium'
+
+    # ── Auditoría ─────────────────────────────────────────────────────────────
+    created_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), onupdate=func.now())
+
+    def __repr__(self) -> str:
+        return f"<AdminContentBlock(id={self.id}, slug={self.section_slug!r}, type={self.content_type!r})>"
+
+
 class AdSlot(Base):
     """Espacios publicitarios con rotación, targeting y métricas."""
     __tablename__ = "ad_slots"
-    
-    id = Column(Integer, primary_key=True)
-    slot_name = Column(String(50), nullable=False, index=True)  # 'landing_top', 'sidebar_mid' — multiple ads per slot for rotation
-    ad_type = Column(String(20), nullable=False)  # 'image', 'video', 'html', 'affiliate'
-    content_url = Column(String(500))  # URL de imagen/video
-    click_url = Column(String(500))  # URL de destino al hacer click
-    config_json = Column(JSONB, default=dict)  # { "rotation_weight": 1.0, "targeting": { "countries": ["ES", "MX"] } }
-    impression_count = Column(Integer, default=0)
-    click_count = Column(Integer, default=0)
-    is_active = Column(Boolean, default=True)
-    start_date = Column(DateTime(timezone=True))
-    end_date = Column(DateTime(timezone=True))
-    
+
     __table_args__ = (
         Index("idx_ad_active_dates", "is_active", "start_date", "end_date"),
         Index("idx_ad_slot_name", "slot_name", "is_active"),
     )
 
+    # ── Identidad ─────────────────────────────────────────────────────────────
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+
+    # ── Configuración ─────────────────────────────────────────────────────────
+    slot_name:   Mapped[str]            = mapped_column(String(50),  nullable=False, index=True)
+    ad_type:     Mapped[str]            = mapped_column(String(20),  nullable=False)  # 'image', 'video', 'html', 'affiliate'
+    content_url: Mapped[Optional[str]]  = mapped_column(String(500))
+    click_url:   Mapped[Optional[str]]  = mapped_column(String(500))
+    config_json: Mapped[Optional[dict]] = mapped_column(JSONB, default=dict)
+
+    # ── Métricas ──────────────────────────────────────────────────────────────
+    impression_count: Mapped[int]  = mapped_column(Integer, default=0)
+    click_count:      Mapped[int]  = mapped_column(Integer, default=0)
+    is_active:        Mapped[bool] = mapped_column(Boolean, default=True)
+
+    # ── Vigencia ──────────────────────────────────────────────────────────────
+    start_date: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    end_date:   Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+
+    def __repr__(self) -> str:
+        return f"<AdSlot(id={self.id}, slot={self.slot_name!r}, type={self.ad_type!r}, active={self.is_active})>"
+
+
 class UserComment(Base):
-    """Comentarios de usuarios con moderación (para sección de engagement)."""
+    """Comentarios de usuarios con moderación para sección de engagement."""
     __tablename__ = "user_comments"
-    
-    id = Column(Integer, primary_key=True)
-    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
-    section_ref = Column(String(50), nullable=False)  # 'landing_services', 'quinielas_section'
-    content = Column(String(1000), nullable=False)
-    is_approved = Column(Boolean, default=False, index=True)  # Moderación manual/auto
-    parent_id = Column(Integer, ForeignKey("user_comments.id"))  # Para hilos de respuestas
-    created_at = Column(DateTime(timezone=True), server_default=func.now())
-    
+
     __table_args__ = (
         Index("idx_comments_section_approved", "section_ref", "is_approved", "created_at"),
     )
+
+    # ── Identidad ─────────────────────────────────────────────────────────────
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+
+    # ── Datos ─────────────────────────────────────────────────────────────────
+    user_id:     Mapped[int]           = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    section_ref: Mapped[str]           = mapped_column(String(50),   nullable=False)
+    content:     Mapped[str]           = mapped_column(String(1000), nullable=False)
+    is_approved: Mapped[bool]          = mapped_column(Boolean, default=False, index=True)
+    parent_id:   Mapped[Optional[int]] = mapped_column(ForeignKey("user_comments.id", ondelete="CASCADE"))
+
+    # ── Auditoría ─────────────────────────────────────────────────────────────
+    created_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    # ── Relaciones ────────────────────────────────────────────────────────────
+    user: Mapped[User] = relationship("User")
+
+    def __repr__(self) -> str:
+        return f"<UserComment(id={self.id}, section={self.section_ref!r}, approved={self.is_approved})>"

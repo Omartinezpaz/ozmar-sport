@@ -1,5 +1,6 @@
 'use client';
 import { useState, useMemo } from 'react';
+import { useLocale, useT } from '@/hooks/useTranslations';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -19,6 +20,8 @@ interface MatchPickerProps {
 }
 
 export default function MatchPicker({ matches, quinielaDeadline, onSubmit }: MatchPickerProps) {
+  const { locale } = useLocale();
+  const t = useT('dashboard');
   const [picks, setPicks] = useState<Record<number, '1'|'X'|'2'>>({});
   const [showWarning, setShowWarning] = useState(false);
   
@@ -50,13 +53,13 @@ export default function MatchPicker({ matches, quinielaDeadline, onSubmit }: Mat
           <Clock size={18} className={timeLeft.expired ? 'text-red-400' : 'text-blue-400'} />
           <span className="font-medium text-white">
             {timeLeft.expired 
-              ? '❌ Cierre de quiniela vencido' 
-              : `⏰ Cierra en: ${timeLeft.hours}h ${timeLeft.mins}m`}
+              ? `❌ ${t('match_picker.deadline_expired')}` 
+              : `⏰ ${t('match_picker.deadline_time', { hours: timeLeft.hours, mins: timeLeft.mins })}`}
           </span>
         </div>
         {showWarning && (
           <p className="text-xs text-amber-400 mt-2 flex items-center gap-1">
-            <AlertTriangle size={12} /> Cambios cerca del deadline pueden ser auditados
+            <AlertTriangle size={12} /> {t('match_picker.audit_warning')}
           </p>
         )}
       </div>
@@ -71,12 +74,12 @@ export default function MatchPicker({ matches, quinielaDeadline, onSubmit }: Mat
                   <Badge variant="outline" className="text-[10px] uppercase tracking-wider mb-2 border-emerald-500/30 text-emerald-400">{match.league}</Badge>
                   <p className="text-xs text-slate-400 flex items-center gap-1">
                     <Clock size={10} />
-                    {new Date(match.kickoff).toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                    {new Date(match.kickoff).toLocaleDateString(locale, { weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                   </p>
                 </div>
                 {picks[match.id] && (
                   <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30 animate-pulse">
-                    <ShieldCheck size={12} className="mr-1" /> Seleccionado
+                    <ShieldCheck size={12} className="mr-1" /> {t('match_picker.selected')}
                   </Badge>
                 )}
               </div>
@@ -120,7 +123,7 @@ export default function MatchPicker({ matches, quinielaDeadline, onSubmit }: Mat
         <div className="flex items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="text-sm font-bold text-white">
-                {Object.keys(picks).length} de {matches.length} picks realizados
+                {t('match_picker.progress', { count: Object.keys(picks).length, total: matches.length })}
             </div>
             <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
                 <div 
@@ -135,7 +138,7 @@ export default function MatchPicker({ matches, quinielaDeadline, onSubmit }: Mat
             onClick={() => onSubmit(picks)}
             className="bg-emerald-600 hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all text-sm px-8"
           >
-            {timeLeft.expired ? 'Cerrada' : 'Confirmar Entrar →'}
+            {timeLeft.expired ? t('match_picker.button_closed') : t('match_picker.button_confirm')}
           </Button>
         </div>
       </div>

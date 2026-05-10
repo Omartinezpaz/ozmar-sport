@@ -2,9 +2,10 @@
 
 import React from "react";
 import { Badge } from "@/components/ui/badge";
-import { TrendingUp, Target, Clock, Zap, ArrowUpRight, BarChart3, ShieldCheck, Terminal, Radio, Activity } from "lucide-react";
+import { TrendingUp, Target, Clock, Zap, ArrowUpRight, Terminal, Radio, Activity, ShieldCheck, Lock } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { useT, useLocale } from "@/hooks/useTranslations";
 
 interface Team {
   name: string;
@@ -31,9 +32,12 @@ interface PickCardProps {
   pick: Pick;
   isPremium?: boolean;
   onAnalysisClick?: () => void;
+  index?: number;
 }
 
-export const PickCard: React.FC<PickCardProps> = ({ pick, isPremium = false, onAnalysisClick }) => {
+export const PickCard: React.FC<PickCardProps> = ({ pick, isPremium = false, onAnalysisClick, index = 0 }) => {
+  const t = useT('dashboard');
+  const { locale } = useLocale();
   const [mounted, setMounted] = React.useState(false);
   
   React.useEffect(() => {
@@ -44,155 +48,157 @@ export const PickCard: React.FC<PickCardProps> = ({ pick, isPremium = false, onA
   const isValue = pick.confidence.toUpperCase() === "VALUE" || pick.confidence === "value";
   
   const confidenceConfig = {
-    high: { label: "ALTA_PRECISIÓN", color: "bg-emerald-500", shadow: "shadow-[6px_6px_0px_0px_#064e3b]" },
-    value: { label: "VALOR_DETECTADO", color: "bg-blue-600", shadow: "shadow-[6px_6px_0px_0px_#1e3a8a]" },
-    medium: { label: "ESTRETEGIA_STD", color: "bg-amber-500", shadow: "shadow-[6px_6px_0px_0px_#78350f]" }
+    high: { label: t('pick_card.confidence.high'), color: "bg-foreground", accent: "text-primary", border: "border-primary/30" },
+    value: { label: t('pick_card.confidence.value'), color: "bg-blue-600", accent: "text-white", border: "border-blue-400" },
+    medium: { label: t('pick_card.confidence.medium'), color: "bg-muted", accent: "text-muted-foreground", border: "border-border" }
   };
 
   const config = isHighConfidence ? confidenceConfig.high : isValue ? confidenceConfig.value : confidenceConfig.medium;
 
-  if (!mounted) return <div className="h-64 bg-slate-900/10 animate-pulse border-[6px] border-slate-950 shadow-[12px_12px_0px_0px_#1D9E75]" />;
+  if (!mounted) return <div className="h-[580px] bg-muted animate-pulse rounded-[4rem] border border-border shadow-sm" />;
+
+  const formatTime = (dateStr: string) => {
+    return new Date(dateStr).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+  };
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      whileHover={{ y: -5 }}
-      className="relative elite-card-brutalist group border-[6px] border-slate-950 shadow-[12px_12px_0px_0px_#1D9E75] bg-card p-8 overflow-hidden transition-all duration-300"
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.06, duration: 1, ease: "circOut" }}
+      className="relative bg-card border border-border rounded-[4rem] p-12 flex flex-col h-full min-h-[580px] group overflow-hidden transition-all duration-1000 hover:border-primary/40 hover:shadow-2xl hover:shadow-primary/5"
     >
-      {/* 📡 Radar Background & Scanline */}
-      <div className="elite-radar-bg absolute inset-0 opacity-[0.1] group-hover:opacity-[0.15] transition-opacity pointer-events-none" />
-      <div className="elite-scanline opacity-10 group-hover:opacity-20 transition-opacity" />
+      {/* 🚀 Institutional Zen Accents */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/[0.01] -translate-y-1/2 translate-x-1/2 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-10 left-10 opacity-[0.02] group-hover:opacity-[0.08] transition-all duration-1000 pointer-events-none group-hover:scale-110">
+         <Target size={300} className="text-primary" />
+      </div>
       
-      {/* Decorative mechanical accents */}
-      <div className="absolute top-0 left-0 w-12 h-1 bg-primary/20" />
-      <div className="absolute top-0 left-0 w-1 h-12 bg-primary/20" />
-
-      {/* Header: Signal ID & League */}
-      <div className="relative z-10 flex justify-between items-start mb-10">
-        <div className="flex flex-col gap-2">
-          <div className="flex items-center gap-4">
-            <div className="p-1.5 bg-slate-950 text-white dark:bg-primary dark:text-slate-950 border-2 border-slate-950 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)]">
-               <Terminal size={14} />
+      {/* Header Section: Neural ID & Protocol */}
+      <div className="relative z-10 flex justify-between items-start mb-16">
+        <div className="space-y-6">
+          <div className="flex items-center gap-5">
+            <div className="w-12 h-12 rounded-[1.25rem] bg-foreground text-primary flex items-center justify-center shadow-xl group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-700">
+              <Terminal size={22} />
             </div>
-            <span className="text-[11px] font-black text-foreground uppercase tracking-[0.4em] font-mono">
-              SIG_ID: {pick.id.toString().padStart(4, '0')}
-            </span>
+            <div className="space-y-1">
+               <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.6em]">{t('pick_card.neural_node')}</p>
+               <p className="text-[11px] font-black text-foreground uppercase tracking-[0.2em]">{t('pick_card.id_prefix')}{pick.id.toString().padStart(4, '0')}</p>
+            </div>
           </div>
-          <div className="flex items-center gap-3 mt-3">
-             <div className="px-3 py-1 bg-slate-100 dark:bg-white/5 border-2 border-slate-950/10 dark:border-white/10 flex items-center gap-2">
-                <Radio size={10} className="text-primary animate-pulse" />
-                <span className="elite-label text-[10px] opacity-60 uppercase tracking-widest truncate max-w-[150px] font-black">
+          <div className="flex flex-wrap items-center gap-4">
+             <div className="px-5 py-2 bg-muted border border-border rounded-2xl flex items-center gap-3">
+                <Radio size={14} className="text-primary animate-pulse" />
+                <span className="text-[10px] text-muted-foreground font-black uppercase tracking-widest truncate max-w-[180px]">
                   {pick.league.replace(/_/g, ' ')}
-                </span>
-             </div>
-             <div className="flex items-center gap-2 px-3 py-1 bg-primary/5 border-2 border-primary/20">
-                <Clock size={10} className="text-primary" />
-                <span className="elite-label text-[10px] text-primary font-black uppercase">
-                  T-{new Date(pick.kickoff_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </span>
              </div>
           </div>
         </div>
         
-        <Badge className={cn(
-          "rounded-none border-4 border-slate-950 px-5 py-2.5 elite-heading text-xs tracking-[0.2em] uppercase transition-all shadow-[6px_6px_0px_0px_rgba(0,0,0,0.3)] group-hover:translate-x-1 group-hover:translate-y-1 group-hover:shadow-none duration-300",
-          config.color,
-          "text-white",
-          config.shadow
+        <div className={cn(
+          "px-8 py-3.5 rounded-2xl border font-black text-[10px] uppercase tracking-[0.4em] shadow-sm transition-all duration-700 group-hover:shadow-xl",
+          isHighConfidence ? "bg-primary text-primary-foreground border-primary shadow-primary/20" : 
+          isValue ? "bg-blue-600 text-white border-blue-500 shadow-blue-500/20" : 
+          "bg-muted text-muted-foreground border-border"
         )}>
           {config.label}
-        </Badge>
+        </div>
       </div>
 
-      {/* Matchup Section */}
-      <div className="relative z-10 mb-12 border-l-[10px] border-primary pl-8 py-2">
-        <h3 className="text-5xl elite-heading leading-[0.8] group-hover:tracking-tighter transition-all duration-500 uppercase">
+      {/* Matchup Monument */}
+      <div className="relative z-10 mb-16 border-l-[12px] border-primary pl-12 py-6 space-y-4">
+        <div className="flex items-center gap-3 text-[10px] font-black text-muted-foreground uppercase tracking-[0.5em] mb-4">
+           <Clock size={16} className="text-primary" /> {t('pick_card.start_time')}{formatTime(pick.kickoff_at)}
+        </div>
+        <h3 className="text-6xl lg:text-7xl font-display font-black leading-[0.85] uppercase text-foreground group-hover:tracking-tighter transition-all duration-1000">
           {pick.home_team} <br />
-          <span className="text-primary/20 font-normal text-3xl italic mx-1 font-sans">vs</span> <br />
+          <span className="text-muted-foreground/30 font-medium text-5xl italic mx-1 font-body lowercase leading-none block my-2">{t('prediction_card.vs')}</span>
           {pick.away_team}
         </h3>
       </div>
 
-      {/* Prediction Data Grid */}
-      <div className="relative z-10 grid grid-cols-3 border-[4px] border-slate-950 dark:border-white/10 bg-slate-100 dark:bg-slate-950/60 mb-10 divide-x-[4px] divide-slate-950 dark:divide-white/10 shadow-[10px_10px_0px_0px_rgba(0,0,0,0.1)]">
-        <div className="p-6 text-center group-hover:bg-primary/5 transition-colors border-b-[4px] border-transparent hover:border-primary">
-          <p className="elite-label text-[9px] mb-3 opacity-50 flex items-center justify-center gap-2 uppercase font-black tracking-widest">
-             <Target size={12} className="text-primary" /> Mercado
+      {/* High-Performance Data Matrix */}
+      <div className="relative z-10 grid grid-cols-3 bg-muted border border-border rounded-[2.5rem] mb-16 divide-x divide-border overflow-hidden transition-all duration-1000 group-hover:bg-card group-hover:border-primary/20 group-hover:shadow-2xl group-hover:shadow-primary/5 shadow-inner">
+        <div className="p-8 text-center space-y-4">
+          <p className="text-[10px] text-muted-foreground uppercase font-black tracking-[0.3em] flex items-center justify-center gap-3">
+             <Target size={14} className="text-primary" /> {t('pick_card.pick')}
           </p>
-          <p className="elite-heading text-2xl text-primary truncate px-2 font-black uppercase tracking-tighter">{pick.pick}</p>
+          <p className="font-display text-4xl text-primary font-black uppercase tracking-widest leading-none">{pick.pick}</p>
         </div>
-        <div className="p-6 text-center group-hover:bg-primary/5 transition-colors border-b-[4px] border-transparent hover:border-primary">
-          <p className="elite-label text-[9px] mb-3 opacity-50 flex items-center justify-center gap-2 uppercase font-black tracking-widest">
-             <TrendingUp size={12} className="text-primary" /> Cuota
+        <div className="p-8 text-center space-y-4">
+          <p className="text-[10px] text-muted-foreground uppercase font-black tracking-[0.3em] flex items-center justify-center gap-3">
+             <TrendingUp size={14} className="text-primary" /> {t('pick_card.odds')}
           </p>
-          <p className="elite-heading text-2xl font-black">@{pick.odds.toFixed(2)}</p>
+          <p className="font-display text-4xl font-black text-foreground leading-none">@{pick.odds.toFixed(2)}</p>
         </div>
-        <div className="p-6 text-center group-hover:bg-primary/5 transition-colors border-b-[4px] border-transparent hover:border-primary">
-          <p className="elite-label text-[9px] mb-3 opacity-50 flex items-center justify-center gap-2 uppercase font-black tracking-widest">
-             <Activity size={12} className="text-primary" /> Stake
+        <div className="p-8 text-center space-y-4">
+          <p className="text-[10px] text-muted-foreground uppercase font-black tracking-[0.3em] flex items-center justify-center gap-3">
+             <Activity size={14} className="text-primary" /> {t('pick_card.stake')}
           </p>
-          <p className="elite-heading text-2xl font-black">{pick.stake_unit}<span className="text-primary text-sm ml-1 font-sans font-normal opacity-50">U</span></p>
+          <p className="font-display text-4xl font-black text-foreground leading-none">{pick.stake_unit}U</p>
         </div>
       </div>
 
-      {/* Bottom Bar: EV & Action */}
-      <div className="relative z-10 flex items-center justify-between pt-8 border-t-[4px] border-slate-950/10 dark:border-white/10">
-        <div className="flex items-center gap-5">
+      {/* Operational Analytics Footer */}
+      <div className="relative z-10 mt-auto flex items-center justify-between pt-12 border-t border-border">
+        <div className="flex items-center gap-6 group/ev">
           <div className={cn(
-            "w-14 h-14 flex items-center justify-center border-4 border-slate-950 transition-all shadow-[6px_6px_0px_0px_rgba(0,0,0,0.1)]",
-            pick.ev > 0 ? "bg-blue-600 text-white shadow-[6px_6px_0px_0px_rgba(37,99,235,0.4)]" : "bg-slate-200 dark:bg-slate-800 text-muted-foreground"
+            "w-20 h-20 flex items-center justify-center rounded-[1.5rem] border transition-all duration-700",
+            pick.ev > 0 ? "bg-foreground text-primary shadow-2xl shadow-foreground/20 border-border" : "bg-muted text-muted-foreground/50 border-border"
           )}>
-            <Zap size={24} fill={pick.ev > 0 ? "currentColor" : "none"} className={cn(pick.ev > 0 && "animate-pulse")} />
+            <Zap size={32} fill={pick.ev > 0 ? "currentColor" : "none"} className={cn(pick.ev > 0 && "animate-pulse")} />
           </div>
-          <div className="flex flex-col">
-            <span className="elite-label text-[10px] mb-1 opacity-50 font-black tracking-widest uppercase">MODEL_EDGE</span>
-            <span className={cn(
-              "elite-heading text-3xl leading-none font-black",
-              pick.ev > 0 ? "text-blue-500" : "text-muted-foreground/30"
-            )}>
-              {pick.ev > 0 ? '+' : ''}{Math.round(pick.ev * 100)}%
-            </span>
+          <div className="space-y-1">
+            <span className="text-[10px] text-muted-foreground font-black tracking-[0.4em] uppercase">{t('pick_card.ev')}</span>
+            <div className="flex items-end gap-2">
+               <span className={cn(
+                "font-display text-5xl leading-none font-black",
+                pick.ev > 0 ? "text-primary" : "text-muted-foreground/30"
+              )}>
+                {pick.ev > 0 ? `+${pick.ev.toFixed(1)}` : '0.0'}%
+              </span>
+              <div className="w-2 h-2 bg-primary rounded-full mb-1 opacity-0 group-hover/ev:opacity-100 transition-opacity" />
+            </div>
           </div>
         </div>
         
         <button 
           onClick={onAnalysisClick}
-          className="group/btn relative px-8 py-5 bg-slate-950 text-white dark:bg-white dark:text-slate-950 elite-heading text-xl hover:bg-primary dark:hover:bg-primary transition-all shadow-[8px_8px_0px_0px_#1D9E75] hover:shadow-none hover:translate-x-1 hover:translate-y-1 flex items-center gap-4 overflow-hidden"
+          className="group/btn relative h-20 px-12 bg-foreground text-background rounded-[1.5rem] font-display font-black text-2xl hover:bg-primary hover:text-primary-foreground transition-all flex items-center gap-6 overflow-hidden shadow-2xl shadow-foreground/10 active:scale-95"
         >
-          <div className="absolute inset-0 bg-primary/20 -translate-x-full group-hover/btn:translate-x-0 transition-transform duration-500" />
-          <span className="relative z-10 font-black tracking-widest">ANALYST</span>
-          <ArrowUpRight size={24} className="relative z-10 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform duration-300" />
+          <span className="relative z-10 tracking-[0.2em]">{t('pick_card.analysis')}</span>
+          <ArrowUpRight size={28} className="relative z-10 group-hover/btn:translate-x-2 group-hover/btn:-translate-y-2 transition-transform duration-700" />
         </button>
       </div>
 
-      {/* Lock Overlay for non-premium */}
+      {/* 🔐 High-Security Elite Lock Overlay */}
       {!isPremium && (pick.confidence.toUpperCase() === "HIGH" || pick.confidence === "alta") && (
-         <div className="absolute inset-0 z-20 bg-slate-950/95 backdrop-blur-sm flex flex-col items-center justify-center p-10 text-center border-[8px] border-slate-950">
-            <div className="relative mb-8">
-              <ShieldCheck className="w-20 h-20 text-primary animate-pulse" />
-              <div className="absolute inset-0 bg-primary blur-3xl opacity-20" />
+         <div className="absolute inset-0 z-20 bg-background/95 backdrop-blur-2xl flex flex-col items-center justify-center p-16 text-center animate-in fade-in zoom-in duration-700">
+            <div className="relative mb-12">
+              <div className="w-32 h-32 rounded-[2.5rem] bg-foreground border border-border flex items-center justify-center shadow-2xl">
+                <Zap className="w-16 h-16 text-primary animate-pulse" />
+              </div>
+              <div className="absolute inset-0 bg-primary blur-[80px] opacity-20 animate-pulse" />
             </div>
-            <p className="elite-label text-white/40 mb-3 uppercase tracking-[0.6em] font-mono text-xs">ENCRYPTED_SIGNAL_LOCK</p>
-            <h4 className="text-5xl elite-heading text-white mb-10 tracking-tighter">ELITE_ACCESS_ONLY</h4>
-            <button className="relative w-full bg-primary text-slate-950 elite-heading text-2xl px-12 py-5 shadow-[8px_8px_0px_0px_rgba(255,255,255,0.1)] hover:shadow-none hover:translate-x-2 hover:translate-y-2 transition-all group/lock font-black uppercase tracking-widest">
-               AUTHORIZE_CLEARANCE
+            <div className="space-y-4 mb-12">
+               <p className="text-[11px] text-primary font-black uppercase tracking-[0.8em]">{t('pick_card.lock.encrypted')}</p>
+               <h4 className="text-7xl font-display font-black text-foreground tracking-tighter uppercase leading-none">{t('pick_card.lock.elite_access')}</h4>
+               <p className="text-muted-foreground text-[10px] font-black uppercase tracking-[0.4em]">{t('pick_card.lock.requires_pro')}</p>
+            </div>
+            <button className="w-full bg-foreground text-background font-display font-black text-3xl px-16 py-7 rounded-[2rem] shadow-2xl shadow-foreground/20 hover:bg-primary hover:text-primary-foreground hover:scale-105 transition-all uppercase tracking-widest flex items-center justify-center gap-6">
+               {t('pick_card.lock.unlock')} <ShieldCheck size={28} className="text-primary" />
             </button>
-            <div className="mt-8 flex gap-3">
-              {[1, 2, 3, 4].map(i => <div key={i} className="w-2 h-2 bg-primary/20 rounded-none" />)}
+            <div className="mt-12 flex gap-4">
+              {[1, 2, 3, 4, 5].map(i => <div key={i} className="w-2.5 h-2.5 bg-primary/20 rounded-full" />)}
             </div>
          </div>
       )}
 
-      {/* Mechanical Corner Details */}
-      <div className="absolute top-0 right-0 p-2 opacity-30 group-hover:opacity-100 transition-opacity flex flex-col items-end gap-1">
-        <div className="w-6 h-1 bg-primary/40" />
-        <div className="w-1 h-6 bg-primary/40" />
-      </div>
-      <div className="absolute bottom-4 right-4 opacity-10 flex gap-1.5">
-        <div className="w-1.5 h-1.5 bg-foreground rounded-none" />
-        <div className="w-1.5 h-1.5 bg-foreground rounded-none" />
-        <div className="w-1.5 h-1.5 bg-foreground rounded-none" />
+      {/* 🏁 Industrial Design Corner Details */}
+      <div className="absolute bottom-0 right-0 p-8 opacity-5 group-hover:opacity-40 transition-opacity flex gap-4 pointer-events-none">
+        <div className="w-1.5 h-12 bg-primary rounded-full" />
+        <div className="w-12 h-1.5 bg-primary rounded-full" />
       </div>
     </motion.div>
   );

@@ -36,7 +36,7 @@ export default function MatchTimeline({ events, homeTeamId }: MatchTimelineProps
                    {/* Content */}
                    <div className={`w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 transition-all ${isHome ? 'md:text-right' : 'md:text-left'}`}>
                       <div className={`flex items-center gap-4 ${isHome ? 'md:flex-row-reverse' : ''} mb-1`}>
-                         <time className="font-bebas text-2xl font-black text-[#1D9E75]">{event.minute}'</time>
+                         <time className="font-bebas text-2xl font-black text-[#1D9E75]">{event.minute}&apos;</time>
                          <div className="text-white font-black text-xs uppercase truncate">{event.player_name}</div>
                       </div>
                       <div className="text-slate-500 text-[10px] font-bold uppercase tracking-widest">

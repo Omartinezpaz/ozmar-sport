@@ -1,14 +1,18 @@
 {
   "app": {
     "name": "OZMAR Sports",
-    "tagline": "AI-powered sports predictions"
+    "tagline": "AI-powered sports predictions",
+    "seo_title": "Ozmar Sport | Elite Sports Analysis with AI",
+    "seo_description": "Institutional sports analysis platform powered by Artificial Intelligence. Alpha Predictions, Value Bets, and professional bankroll management. Join the elite of sports analysis.",
+    "seo_keywords": "sports analysis, football predictions, AI sports, value bets, kelly criterion, ozmar sport, sports staking",
+    "og_title": "Ozmar Sport | Artificial Intelligence for Sports Success",
+    "og_description": "Master sports analysis with cutting-edge institutional technology."
   },
-  "common": {
-    "loading": "Loading...",
-    "error": "An error occurred",
-    "save": "Save",
-    "cancel": "Cancel",
-    "confirm": "Confirm",
-    "back": "Back"
-  }
+  "loading": "Loading...",
+  "error": "An error occurred",
+  "save": "Save",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "back": "Back"
 }
+

@@ -1,15 +1,52 @@
-import Link from "next/link";
-import { LiveTicker } from "@/components/LiveTicker";
-import { MatchesGrid } from "@/components/landing/MatchesGrid";
+import { LandingHeader } from "@/components/landing/LandingHeader";
+import { LandingHero } from "@/components/landing/LandingHero";
+import { FeatureGrid } from "@/components/landing/FeatureGrid";
+import { ServicesShowcase } from "@/components/landing/ServicesShowcase";
+import { NewsSlider } from "@/components/landing/NewsSlider";
+import { PricingSection } from "@/components/landing/PricingSection";
+import { ProofWidget } from "@/components/landing/ProofWidget";
 import { StandingsSection } from "@/components/landing/StandingsSection";
+import { MatchesGrid } from "@/components/landing/MatchesGrid";
 import { RegisterForm } from "@/components/landing/RegisterForm";
-import { DynamicSection } from "@/components/landing/DynamicSection";
-import { AdBanner } from "@/components/landing/AdBanner";
-import { RotatingAdBanner } from "@/components/ads/RotatingAdBanner";
-import { Send, ShieldCheck, Mail, Phone, MapPin } from "lucide-react";
-import { InstagramIcon, YoutubeIcon, XIcon, TelegramIcon } from "@/components/ui/BrandIcons";
+import { PromotedShowcase } from "@/components/landing/PromotedShowcase";
 import { getTranslations } from "next-intl/server";
-import { LocaleSwitcher } from "@/components/LocaleSwitcher";
+import { Viewport, Metadata } from 'next';
+import { LandingFooter } from "@/components/landing/LandingFooter"; // [STABILITY_PATCH_v5.4]
+import { InstagramIcon, YoutubeIcon, XIcon, TelegramIcon } from "@/components/ui/BrandIcons";
+import { Mail, Trophy, ArrowRight, Zap, ShieldCheck, Activity, Globe, Star } from "lucide-react";
+import { seoApi } from "@/lib/api";
+import { mapSeoPackageToMetadata, getJsonLdScript } from "@/lib/seo";
+import Link from "next/link";
+
+export const viewport: Viewport = { 
+  themeColor: '#ffffff',
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false
+};
+
+// 📈 SEO Optimization: Dynamic Metadata
+export async function generateMetadata({ params: { locale } }: { params: { locale: string } }): Promise<Metadata> {
+  try {
+    const seoPackage = await seoApi.getMetadata('/', locale);
+    return mapSeoPackageToMetadata(seoPackage);
+  } catch (error) {
+    console.error("[HomePage] SEO Error:", error);
+    const t = await getTranslations({ locale, namespace: 'common' });
+    return {
+      title: t('app.seo_title'),
+      description: t('app.seo_description'),
+      keywords: t('app.seo_keywords').split(', '),
+      openGraph: {
+        title: t('app.og_title'),
+        description: t('app.og_description'),
+        images: [`/api/og?title=OZMAR%20SPORT&subtitle=Inteligencia%20Artificial%20Deportiva`],
+        type: "website"
+      }
+    };
+  }
+}
 
 async function fetchContent(sectionSlug: string, audience: string = "guests") {
   const backendUrl = process.env.BACKEND_INTERNAL_URL || 'http://backend:8000';
@@ -26,214 +63,239 @@ async function fetchContent(sectionSlug: string, audience: string = "guests") {
   }
 }
 
-export default async function Home() {
-  const tNav = await getTranslations('navigation');
+export default async function Home({ params: { locale } }: { params: { locale: string } }) {
   const tCommon = await getTranslations('common');
-  const tAuth = await getTranslations('auth');
+  const tHome = await getTranslations('landing.home');
+  const tNews = await getTranslations('landing.news_slider');
 
-  // Fetch dinámico para CMS
-  const [heroBlocks, serviceBlocks] = await Promise.all([
+  // Fetch dynamic content
+  const [heroBlocks, seoPackage] = await Promise.all([
     fetchContent('hero_slider'),
-    fetchContent('services_section')
+    seoApi.getMetadata('/', locale).catch(() => null)
   ]);
 
+  // Structured Data (JSON-LD)
+  const jsonLd = seoPackage?.json_ld || [{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Ozmar Sport",
+    "operatingSystem": "Web",
+    "applicationCategory": "SportsApplication"
+  }];
+
   return (
-    <div className="min-h-screen bg-white text-slate-900 font-barlow selection:bg-[#1D9E75] selection:text-white overflow-x-hidden relative">
+    <main className="min-h-screen bg-slate-950 text-white font-body selection:bg-emerald-500 selection:text-slate-950 pb-32 overflow-x-hidden relative pt-[120px] md:pt-[140px]">
       
-      {/* Global Background Decoration — Unifies with Dashboard */}
+      {/* 🚀 Structured Data */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={getJsonLdScript(jsonLd) || { __html: "" }}
+      />
+
+      {/* 🚀 Gamer Elite Background System */}
       <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1d9e7505_1px,transparent_1px),linear-gradient(to_bottom,#1d9e7505_1px,transparent_1px)] bg-[size:48px_48px]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#1d9e7505,transparent_50%)]" />
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#1D9E75]/[0.01] rounded-full blur-[150px]" />
+        <div className="absolute inset-0 bg-slate-950" />
+        <div className="absolute inset-0 gamer-grid opacity-20" />
+        <div className="absolute top-0 right-0 w-[1200px] h-[1200px] bg-emerald-500/[0.03] rounded-full blur-[150px]" />
+        <div className="absolute bottom-0 left-0 w-[800px] h-[800px] bg-blue-500/[0.02] rounded-full blur-[120px]" />
       </div>
 
       <div className="relative z-10">
-        <LiveTicker />
-
-        <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100 flex items-center h-24 shadow-sm">
-          <div className="container max-w-[1400px] mx-auto px-6 flex justify-between items-center">
-            <Link href="/" className="flex items-center gap-2 text-[40px] font-black italic tracking-tighter text-slate-900 font-bebas">
-              <span className="text-[#1D9E75] text-[50px] leading-none NOT-ITALIC font-sans">⬢</span>
-              OZMAR<span className="text-[#1D9E75]">SPORTS</span>
-            </Link>
-            
-            <div className="hidden lg:flex items-center gap-10 text-[10px] font-black uppercase tracking-[0.25em] text-slate-600">
-              {[
-                { id: 'picks', label: tNav('picks') },
-                { id: 'results', label: tNav('track_record') },
-                { id: 'servicios', label: 'SERVICIOS' },
-                { id: 'premium', label: 'PREMIUM' }
-              ].map((link) => (
-                <Link key={link.id} href={`#${link.id}`} className="hover:text-[#1D9E75] transition-all relative group">
-                  {link.label}
-                  <span className="absolute -bottom-1 left-0 w-0 h-1 bg-[#1D9E75] transition-all group-hover:w-full" />
-                </Link>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-6">
-              <LocaleSwitcher className="mr-4" />
-              <Link href="/login" className="text-xs font-black uppercase tracking-widest text-slate-600 hover:text-[#1D9E75] hidden sm:block">
-                {tAuth('login')}
-              </Link>
-              <Link href="/register" className="bg-[#1D9E75] text-slate-950 px-8 h-14 flex items-center justify-center font-black rounded-none text-xs tracking-widest hover:bg-emerald-400 transition-all shadow-[6px_6px_0px_#1D9E7520]">
-                {tAuth('register').toUpperCase()}
-              </Link>
-            </div>
-          </div>
-        </nav>
-
-        <main>
-          {/* ⚡ Hero Section Dinámica */}
-          <div id="inicio">
-            {heroBlocks.length > 0 ? (
-              <DynamicSection block={heroBlocks[0]} audience="guests" />
-            ) : (
-                <div className="h-[600px] bg-slate-50 flex items-center justify-center text-slate-900 border-b border-slate-200">
-                   <span className="animate-pulse font-bebas text-4xl text-slate-300">OZMAR SPORTS ENGINE</span>
-                </div>
-            )}
-          </div>
-
-          {/* 📊 Partidos y Predicciones */}
-          <div id="picks" className="py-20">
-            <MatchesGrid />
-          </div>
-
-          {/* 📢 Banner Publicitario 1: Mid */}
-          <div className="container max-w-[1400px] mx-auto px-6">
-            <RotatingAdBanner slotName="landing_mid" variant="horizontal" intervalSeconds={15} className="rounded-3xl overflow-hidden border border-white/5" />
-          </div>
-
-          {/* 📢 Banner Publicitario 2: Top */}
-          <div className="container max-w-[1400px] mx-auto px-6 mt-10">
-            <RotatingAdBanner slotName="landing_top" variant="horizontal" intervalSeconds={20} className="rounded-3xl overflow-hidden border border-white/5" />
-          </div>
-
-          {/* 🏆 Tablas de Posiciones */}
-          <div id="leagues" className="py-20">
-            <StandingsSection />
-          </div>
-
-          {/* 🛠️ Servicios Dinámicos */}
-          <div id="servicios">
-             {serviceBlocks.map((block: any) => (
-               <DynamicSection key={block.id} block={block} audience="guests" />
-             ))}
-          </div>
-
-          {/* 📢 Banner Publicitario 3: Pre-CTA */}
-          <div className="container max-w-[1400px] mx-auto px-6 py-10">
-            <RotatingAdBanner slotName="page_interstitial" variant="inline" intervalSeconds={25} className="rounded-3xl overflow-hidden border border-white/5" />
-          </div>
-
-          {/* 📩 Registro y Cierre */}
-          <section className="py-40 bg-slate-50 relative overflow-hidden border-y border-slate-200" id="premium">
-             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[30vw] font-black text-slate-900/[0.03] select-none pointer-events-none z-0 font-bebas uppercase">
-                OZMAR
-             </div>
-
-             <div className="container max-w-[1400px] mx-auto px-6 relative z-10">
-                <div className="grid lg:grid-cols-2 gap-24 items-center">
-                  <div className="space-y-10">
-                     <div className="space-y-4">
-                        <h2 className="text-[100px] md:text-[140px] font-black leading-[0.8] text-slate-900 uppercase font-bebas -ml-2">
-                          ENTRA EN <br /> LA <span className="text-[#1D9E75]">RED</span>
-                        </h2>
-                        <p className="text-slate-600 text-lg font-medium font-barlow max-w-md">
-                          Accede a nuestro canal privado de Telegram y recibe notificaciones instantáneas de Value Bets antes de que las cuotas bajen.
-                        </p>
-                     </div>
-
-                     <div className="grid grid-cols-2 gap-8">
-                        <div className="space-y-3">
-                           <ShieldCheck className="w-10 h-10 text-[#1D9E75]" />
-                           <h4 className="text-xs font-black uppercase tracking-widest text-slate-900">Seguridad Total</h4>
-                           <p className="text-[10px] font-bold text-slate-600 uppercase leading-relaxed">Verificación de picks auditada por terceros mensualmente.</p>
-                        </div>
-                        <div className="space-y-3">
-                           <TelegramIcon className="w-10 h-10 text-[#1D9E75]" />
-                           <h4 className="text-xs font-black uppercase tracking-widest text-slate-900">Bot Telegram</h4>
-                           <p className="text-[10px] font-bold text-slate-600 uppercase leading-relaxed">Comandos de IA en vivo para tus análisis personalizados.</p>
-                        </div>
-                     </div>
-                  </div>
-
-                  <RegisterForm />
-                </div>
-             </div>
-          </section>
-        </main>
-
-        {/* 📢 Banner Publicitario 4: Pre-Footer */}
-        <div className="bg-slate-50 border-t border-slate-100">
-          <div className="container max-w-[1400px] mx-auto px-6 py-10">
-            <RotatingAdBanner slotName="landing_footer" variant="horizontal" intervalSeconds={30} className="rounded-3xl overflow-hidden border border-slate-200 shadow-sm" />
-          </div>
-        </div>
-
-        <footer className="bg-white text-slate-900 pt-32 pb-12 px-6 border-t border-slate-100">
-          <div className="container max-w-[1400px] mx-auto px-6">
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-20 mb-20">
-              <div className="space-y-8 col-span-1 md:col-span-2 lg:col-span-1">
-                <Link href="/" className="text-5xl font-black italic tracking-tighter text-slate-900 font-bebas">
-                  <span className="text-[#1D9E75] not-italic">⬢</span> OZMAR<span className="text-[#1D9E75]">SPORTS</span>
-                </Link>
-                <p className="text-slate-500 font-bold uppercase tracking-widest text-[10px] leading-relaxed max-w-xs">
-                  {tCommon('app.tagline')}
-                </p>
-                <div className="flex gap-4">
-                    <Link href="#" className="w-10 h-10 border border-slate-100 flex items-center justify-center hover:bg-[#1D9E75] hover:text-white transition-all"><InstagramIcon size={20}/></Link>
-                    <Link href="#" className="w-10 h-10 border border-slate-100 flex items-center justify-center hover:bg-[#1D9E75] hover:text-white transition-all"><YoutubeIcon size={20}/></Link>
-                    <Link href="#" className="w-10 h-10 border border-slate-100 flex items-center justify-center hover:bg-[#1D9E75] hover:text-white transition-all"><XIcon size={20}/></Link>
-                    <Link href="#" className="w-10 h-10 border border-slate-100 flex items-center justify-center hover:bg-[#1D9E75] hover:text-white transition-all"><TelegramIcon size={20}/></Link>
-                </div>
+        <LandingHeader />
+        
+        {/* ⚡ Hero Hub (Gamer Elite) */}
+        <section className="bg-transparent relative z-20 pb-16">
+          <div className="container max-w-[1500px] mx-auto px-8">
+            <div className="grid lg:grid-cols-12 gap-12 items-stretch">
+              
+              {/* Terminal Slider (75%) */}
+              <div className="lg:col-span-9 h-[500px] md:h-[700px] rounded-[4rem] overflow-hidden border border-white/5 bg-slate-900/50 backdrop-blur-xl shadow-2xl relative group">
+                <NewsSlider items={heroBlocks?.length > 0 ? heroBlocks : [
+                  {
+                    id: 1,
+                    title: tNews("item1.title"),
+                    excerpt: tNews("item1.excerpt"),
+                    image_url: "https://images.unsplash.com/photo-1551958219-acbc608c6377?q=80&w=2070",
+                    cta_text: tNews("item1.cta"),
+                    cta_link: "/dashboard/analytics",
+                    badge: tNews("item1.badge")
+                  },
+                  {
+                    id: 2,
+                    title: tNews("item2.title"),
+                    excerpt: tNews("item2.excerpt"),
+                    image_url: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=2036",
+                    cta_text: tNews("item2.cta"),
+                    cta_link: "/quinielas/mundial-2026",
+                    badge: tNews("item2.badge")
+                  }
+                ]} />
               </div>
 
-              <div className="space-y-8">
-                <h5 className="text-[10px] font-black uppercase tracking-[0.3em] text-[#1D9E75]">{tNav('dashboard')}</h5>
-                <ul className="space-y-4 text-xs font-black uppercase text-slate-600 tracking-widest">
-                  <li><Link href="/dashboard/picks" className="hover:text-[#1D9E75] transition-colors">{tNav('picks')}</Link></li>
-                  <li><Link href="/dashboard/value-bets" className="hover:text-[#1D9E75] transition-colors">Sistema Value Bets</Link></li>
-                  <li><Link href="/dashboard/insights" className="hover:text-[#1D9E75] transition-colors">Calculadora Dixon-Coles</Link></li>
-                  <li><Link href="/track-record" className="hover:text-[#1D9E75] transition-colors">{tNav('track_record')}</Link></li>
-                </ul>
-              </div>
-
-              <div className="space-y-8">
-                <h5 className="text-[10px] font-black uppercase tracking-[0.3em] text-[#1D9E75]">AYUDA</h5>
-                <ul className="space-y-4 text-xs font-black uppercase text-slate-600 tracking-widest">
-                  <li><Link href="https://t.me/ozmar_sports_bot" className="hover:text-[#1D9E75] transition-colors">Soporte Telegram</Link></li>
-                  <li><Link href="/dashboard/billing" className="hover:text-[#1D9E75] transition-colors">Planes & Precios</Link></li>
-                  <li><Link href="/terms" className="hover:text-[#1D9E75] transition-colors">Términos de Uso</Link></li>
-                  <li><Link href="/privacy" className="hover:text-[#1D9E75] transition-colors">Política Privacidad</Link></li>
-                </ul>
-              </div>
-
-              <div className="space-y-8">
-                <h5 className="text-[10px] font-black uppercase tracking-[0.3em] text-[#1D9E75]">CONTACTO</h5>
-                <ul className="space-y-4 text-xs font-black uppercase text-slate-600 tracking-widest">
-                  <li className="flex items-center gap-3"><Mail size={16} className="text-[#1D9E75]" /> info@ozmar-sports.com</li>
-                  <li className="flex items-center gap-3"><Phone size={16} className="text-[#1D9E75]" /> +34 600 000 000</li>
-                  <li className="flex items-center gap-3"><MapPin size={16} className="text-[#1D9E75]" /> Madrid, España</li>
-                </ul>
-              </div>
-            </div>
-            
-            <div className="pt-12 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-8">
-              <p className="text-[9px] font-black uppercase tracking-widest text-slate-700">© 2024 OZMAR SPORTS - {tCommon('common.back').toUpperCase()}</p>
-              <div className="flex gap-10 items-center">
-                 <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-emerald-500 rounded-full shadow-[0_0_10px_#10b98180]" />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-emerald-500">API Status: Online</span>
+              {/* Sidebar Insights (25%) */}
+              <div className="lg:col-span-3 hidden lg:flex flex-col gap-8">
+                 <div className="flex-1 rounded-[3rem] overflow-hidden border border-white/5 bg-slate-900/40 group relative">
+                    <PromotedShowcase slotName="home-top-sidebar" position="sidebar" />
                  </div>
-                 <span className="text-[9px] font-black uppercase tracking-widest text-slate-700">Versión 1.4.2-PRO</span>
+                  <div className="p-10 rounded-[2.5rem] border border-emerald-500/10 bg-emerald-500/5 backdrop-blur-sm space-y-4">
+                    <div className="flex items-center gap-3">
+                       <ShieldCheck className="text-emerald-500" size={20} />
+                       <h4 className="text-emerald-500 font-display font-black text-2xl tracking-tight uppercase">{tHome("no_gambling.title")}</h4>
+                    </div>
+                    <p className="text-[9px] font-black uppercase tracking-[0.3em] text-slate-500 leading-relaxed">
+                       {tHome("no_gambling.description")}
+                    </p>
+                  </div>
               </div>
             </div>
           </div>
-        </footer>
+        </section>
+
+        {/* 🏛️ The Hero Section - Main H1 for SEO */}
+        <section className="relative">
+          <h1 className="sr-only">{tCommon("app.seo_title")}</h1>
+          <LandingHero />
+        </section>
+
+        {/* 🛠 Technology Stack - Tactical Hub (Gamer Elite) */}
+        <section id="tecnologia" className="bg-slate-950 text-white relative z-10 py-32 lg:py-48 border-y border-white/5">
+          <div className="container max-w-[1500px] mx-auto px-8">
+            <div className="mb-24 space-y-6">
+               <div className="flex items-center gap-6">
+                  <div className="w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
+                  <span className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-500 mb-2 block">{tHome("technology.badge")}</span>
+               </div>
+               <h2 className="text-7xl md:text-9xl font-display font-black text-white uppercase tracking-tighter leading-none">
+                  {tHome("technology.title")} <span className="text-emerald-500 italic">{tHome("technology.title_highlight")}</span>
+               </h2>
+               <p className="text-slate-500 text-xl lg:text-3xl max-w-4xl font-medium uppercase tracking-tight leading-relaxed">
+                  {tHome("technology.description").split(tHome("technology.deep_learning") || "DEEP LEARNING")[0]} 
+                  <span className="text-white font-black">{tHome("technology.deep_learning") || "DEEP LEARNING"}</span>
+                  {tHome("technology.description").split(tHome("technology.deep_learning") || "DEEP LEARNING")[1]}
+               </p>
+            </div>
+            <FeatureGrid dark={true} />
+          </div>
+        </section>
+
+        {/* 📊 High-Performance Live Feed - Gamer Elite */}
+        <section id="picks" className="py-32 lg:py-48 relative overflow-hidden bg-slate-950 border-b border-white/5">
+            <div className="container max-w-[1500px] mx-auto px-8 relative z-10">
+              <div className="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-12">
+                <div className="space-y-6">
+                   <div className="flex items-center gap-6">
+                      <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_15px_rgba(16,185,129,0.5)]" />
+                      <span className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-500 block">{tHome("matches.badge")}</span>
+                   </div>
+                   <h2 className="text-7xl md:text-9xl font-display font-black text-white uppercase tracking-tighter leading-none">
+                      {tHome("matches.title")} <span className="text-emerald-500 italic">{tHome("matches.title_highlight")}</span>
+                   </h2>
+                </div>
+                <Link href="/dashboard" className="h-20 px-12 bg-slate-900 border border-white/5 text-white rounded-2xl font-display font-black text-xl tracking-widest flex items-center gap-4 hover:bg-emerald-500 hover:text-slate-950 transition-all shadow-2xl">
+                   {tHome("matches.view_all")} <ArrowRight size={20} />
+                </Link>
+              </div>
+              <MatchesGrid />
+            </div>
+        </section>
+
+        {/* 🏆 World Cup Elite CTA - Gamer Elite Tactical */}
+        <section className="py-32 lg:py-48 bg-slate-950 relative overflow-hidden border-y border-white/5">
+            <div className="container max-w-[1500px] mx-auto px-8 relative z-10">
+              <div className="relative bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-[4rem] p-16 lg:p-24 overflow-hidden group shadow-2xl">
+                  <div className="absolute inset-0 gamer-grid opacity-10" />
+                  <div className="absolute -top-24 -right-24 w-[600px] h-[600px] bg-emerald-500/[0.05] rounded-full blur-[100px] group-hover:bg-emerald-500/[0.08] transition-all" />
+                  <div className="grid lg:grid-cols-2 gap-24 items-center relative z-10">
+                    <div className="space-y-10">
+                        <div className="inline-flex items-center gap-4 bg-emerald-500/10 border border-emerald-500/20 px-6 py-2 rounded-full">
+                          <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse" />
+                          <span className="text-[10px] font-black uppercase tracking-widest text-emerald-500">{tHome("world_cup.badge")}</span>
+                        </div>
+                        
+                        <h2 className="text-[clamp(80px,10vw,160px)] font-display font-black leading-[0.8] tracking-tighter uppercase text-white">
+                          {tHome("world_cup.title_1")} <br /><span className="text-emerald-500 italic">{tHome("world_cup.title_2")}</span>
+                        </h2>
+                        
+                        <p className="text-slate-500 font-display font-black uppercase tracking-tight text-2xl lg:text-3xl max-w-xl leading-none">
+                          {tHome("world_cup.description")}
+                        </p>
+ 
+                        <Link href="/quinielas/mundial-2026" className="h-24 px-16 bg-emerald-500 text-slate-950 rounded-[2.5rem] font-display font-black text-3xl tracking-widest inline-flex items-center gap-6 hover:bg-emerald-400 transition-all shadow-2xl shadow-emerald-500/20 group/btn">
+                          {tHome("world_cup.cta")} <ArrowRight size={32} className="group-btn:translate-x-3 transition-transform" />
+                        </Link>
+                    </div>
+                    
+                    <div className="hidden lg:flex justify-end relative">
+                        <div className="absolute inset-0 bg-emerald-500/5 blur-[120px] rounded-full animate-pulse" />
+                        <div className="relative">
+                          <Trophy size={260} className="text-white/5 filter drop-shadow-[0_0_50px_rgba(16,185,129,0.1)]" />
+                          <div className="absolute inset-0 flex items-center justify-center">
+                              <Trophy size={180} className="text-emerald-500 opacity-20" />
+                          </div>
+                        </div>
+                    </div>
+                  </div>
+              </div>
+            </div>
+        </section>
+
+        {/* 💎 Alpha Services Showcase - Gamer Elite Context */}
+        <section id="servicios" className="bg-slate-950 py-32 lg:py-48 border-y border-white/5 text-white">
+          <div className="container max-w-[1500px] mx-auto px-8">
+            <div className="mb-24 space-y-6">
+               <div className="flex items-center gap-6">
+                  <div className="w-1.5 h-10 bg-emerald-500 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.4)]" />
+                  <span className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-500 block">{tHome("services.badge")}</span>
+               </div>
+               <h2 className="text-7xl md:text-9xl font-display font-black text-white uppercase tracking-tighter leading-none">
+                  {tHome("services.title")} <span className="text-emerald-500 italic">{tHome("services.title_highlight")}</span>
+               </h2>
+            </div>
+            <ServicesShowcase />
+          </div>
+        </section>
+
+        {/* 🏁 League Standings - Gamer Elite Dark */}
+        <section id="clasificacion" className="py-32 lg:py-48 bg-slate-950 border-b border-white/5">
+            <div className="container max-w-[1500px] mx-auto px-8">
+               <div className="mb-24">
+                  <h3 className="text-6xl font-display font-black text-white uppercase tracking-tighter">{tHome("standings.title")}</h3>
+                  <p className="text-[10px] font-black text-emerald-500 uppercase tracking-[0.4em] mt-4">{tHome("standings.badge")}</p>
+               </div>
+               <StandingsSection />
+            </div>
+        </section>
+
+        {/* 💰 Elite Plans & Pricing - Gamer Elite Canvas */}
+        <section id="pricing" className="bg-slate-900/20 backdrop-blur-3xl py-32 lg:py-48 border-y border-white/5">
+          <div className="container max-w-[1500px] mx-auto px-8">
+            <div className="mb-24 text-center space-y-6">
+               <span className="text-[10px] font-black uppercase tracking-[0.5em] text-emerald-500 mb-2 block">{tHome("pricing.badge")}</span>
+               <h2 className="text-7xl md:text-[160px] font-display font-black text-white uppercase tracking-tighter leading-[0.8]">{tHome("pricing.title")} <span className="text-emerald-500 italic">{tHome("pricing.title_highlight")}</span></h2>
+               <p className="text-slate-500 text-2xl font-display font-black uppercase tracking-tight max-w-3xl mx-auto">{tHome("pricing.description")}</p>
+            </div>
+            <PricingSection />
+          </div>
+        </section>
+
+        {/* 📈 Proof of Performance Node */}
+        <section id="rendimiento" className="py-32 lg:py-48 bg-slate-950 text-white border-y border-slate-800">
+          <div className="container max-w-[1500px] mx-auto px-8">
+             <ProofWidget />
+          </div>
+        </section>
+
+        {/* 📝 Final Terminal Registration - Gamer Elite */}
+        <section id="registro" className="relative pt-32 pb-64 overflow-hidden bg-slate-950">
+          <div className="container max-w-[1500px] mx-auto px-8 relative z-10">
+            <div className="max-w-5xl mx-auto">
+               <RegisterForm />
+            </div>
+          </div>
+        </section>
+
+        <LandingFooter />
       </div>
-    </div>
+    </main>
   );
 }
-

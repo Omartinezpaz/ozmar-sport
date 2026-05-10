@@ -52,7 +52,15 @@ class User(Base):
     telegram_id: Mapped[Optional[int]] = mapped_column(BigInteger, unique=True, index=True)
     telegram_prefs: Mapped[Optional[dict]] = mapped_column(
         JSON, 
-        default=lambda: {"alerts": True, "leagues": [], "tier_filter": "all"}
+        default=lambda: {
+            "alerts": True, 
+            "countries": [], # Deprecated: replaced by specific leagues
+            "leagues": [],   # IDs de competiciones tipo 'league'
+            "cups": [],      # Nombres de competiciones tipo 'cup'
+            "min_efficiency": 70, 
+            "live_goals": True,
+            "tier_filter": "all"
+        }
     )
     
     # Security / 2FA
@@ -76,6 +84,11 @@ class User(Base):
     notification_settings = relationship("UserNotificationPref", back_populates="user", uselist=False, cascade="all, delete-orphan")
     push_subscriptions = relationship("PushSubscription", back_populates="user", cascade="all, delete-orphan")
     bankroll_settings = relationship("UserBankrollSettings", back_populates="user", uselist=False, cascade="all, delete-orphan")
+    # World Cup 2026 Relationships
+    owned_wc_pools = relationship("WorldCupPool", back_populates="owner", cascade="all, delete-orphan")
+    wc_pool_memberships = relationship("WorldCupPoolMember", back_populates="user", cascade="all, delete-orphan")
+    wc_predictions = relationship("WorldCupPrediction", back_populates="user", cascade="all, delete-orphan")
+    wc_bracket = relationship("WorldCupUserBracket", back_populates="user", uselist=False, cascade="all, delete-orphan")
 
     @property
     def tier(self) -> str:

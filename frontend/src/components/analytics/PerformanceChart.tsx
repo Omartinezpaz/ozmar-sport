@@ -33,8 +33,6 @@ export default function PerformanceChart({
 
   const t = useT('analytics');
   
-  if (!mounted) return <div className="h-[450px] w-full bg-slate-900/20 animate-pulse rounded-3xl" />;
-  
   const config = useMemo(() => ({
     roi: {
       title: 'ROI Acumulado',
@@ -47,6 +45,8 @@ export default function PerformanceChart({
       format: (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(1)}%`
     }
   }), []);
+
+  if (!mounted) return <div className="h-[450px] w-full bg-slate-900/20 animate-pulse rounded-3xl" />;
   
   const currentConfig = config[metric as keyof typeof config] || config.roi;
 

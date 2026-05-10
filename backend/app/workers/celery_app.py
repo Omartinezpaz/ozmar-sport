@@ -26,6 +26,8 @@ celery_app = Celery(
         "app.workers.analytics_tasks",
         "app.workers.notification_tasks",
         "app.workers.value_bet_tasks",
+        "app.workers.seo_tasks",
+        "app.workers.blog_tasks",
         "app.tasks.audit_tasks"
     ]
 )
@@ -40,7 +42,8 @@ celery_app.conf.update(
     task_track_started=True,
     worker_prefetch_multiplier=1,  # 1 tarea por worker (evita OOM en ingesta masiva)
     task_acks_late=True,           # Ack solo tras ejecución exitosa
-    worker_max_tasks_per_child=1000, # Reinicia workers periódicamente para liberar memoria
+    worker_max_tasks_per_child=50, # Reinicia workers frecuentemente para liberar memoria
+    worker_max_memory_per_child=512000, # 512MB max por worker child process
 )
 
 # ==========================================
@@ -62,10 +65,10 @@ celery_app.conf.beat_schedule = {
         "task": "app.workers.ingestion_tasks.sync_standings_task",
         "schedule": 900.0,  # Cada 15 minutos
     },
-    # 👕 Alineaciones
-    "sync-lineups": {
-        "task": "app.workers.ingestion_tasks.sync_lineups_task",
-        "schedule": 3600.0, # Cada 60 minutos
+    # 👕 Alineaciones y Métricas Avanzadas (xG)
+    "fetch-advanced-metrics": {
+        "task": "app.workers.analytics_tasks.fetch_advanced_metrics",
+        "schedule": 1800.0, # Cada 30 minutos
     },
     # 🤖 Predicciones diarias (IA)
     "generate-daily-predictions": {
@@ -77,10 +80,10 @@ celery_app.conf.beat_schedule = {
         "task": "app.workers.prediction_tasks.send_telegram_digest",
         "schedule": crontab(hour=8, minute=0),  # 08:00 UTC
     },
-    # 🔴 Radar de Value Bets (Alertas Pro)
-    "scan-value-alerts": {
-        "task": "app.workers.prediction_tasks.scan_value_bet_alerts",
-        "schedule": 300.0, # Cada 5 minutos
+    # ⏰ Previa de partidos (2h antes)
+    "match-preview-alerts": {
+        "task": "app.workers.prediction_tasks.send_match_preview_notifications",
+        "schedule": 3600.0, # Cada hora
     },
     # 🏆 Leaderboard Global Stats
     "refresh-leaderboard-stats": {
@@ -97,10 +100,6 @@ celery_app.conf.beat_schedule = {
         "task": "scan_for_value_bets",
         "schedule": 900.0, # Cada 15 minutos
     },
-    "fetch-advanced-metrics": {
-        "task": "app.workers.analytics_tasks.fetch_advanced_metrics",
-        "schedule": 1800.0, # Cada 30 minutos
-    },
 
     'audit-daily-predictions': {
         'task': 'app.tasks.audit_tasks.audit_daily_predictions',
@@ -110,5 +109,19 @@ celery_app.conf.beat_schedule = {
     "retrain-hybrid-model": {
         "task": "app.workers.prediction_tasks.retrain_hybrid_model",
         "schedule": crontab(day_of_week=0, hour=3, minute=0), # Domingo 03:00 UTC
+    },
+    # 🔍 SEO: Notificar cambios en el sitemap
+    "ping-search-engines": {
+        "task": "app.workers.seo_tasks.ping_search_engines_task",
+        "schedule": crontab(hour="*/12", minute=0), # Cada 12 horas
+    },
+    "refresh-sitemap-cache": {
+        "task": "app.workers.seo_tasks.refresh_sitemap_cache",
+        "schedule": crontab(hour=4, minute=0), # Cada día a las 04:00 UTC
+    },
+    # ✍️ Blog: Generación de contenido IA
+    "generate-daily-blog": {
+        "task": "app.workers.blog_tasks.generate_daily_blog_posts",
+        "schedule": crontab(hour=7, minute=0), # 07:00 UTC (antes del digest)
     },
 }

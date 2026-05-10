@@ -2,6 +2,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 
 interface ProbabilityMatrixProps {
   probabilities: Record<string, number>;
@@ -9,11 +10,13 @@ interface ProbabilityMatrixProps {
 }
 
 export const ProbabilityMatrix = ({ probabilities, poissonMatrix }: ProbabilityMatrixProps) => {
+  const t = useTranslations('dashboard.ai_modal');
+
   // Si no hay matriz, mostramos un desglose de las probabilidades principales
   const mainProbs = [
-    { label: 'Local (1)', value: probabilities.home_win, color: 'bg-emerald-500' },
-    { label: 'Empate (X)', value: probabilities.draw, color: 'bg-slate-500' },
-    { label: 'Visitante (2)', value: probabilities.away_win, color: 'bg-blue-500' }
+    { label: `${t('outcomes.home')} (1)`, value: probabilities.home_win, color: 'bg-emerald-500' },
+    { label: `${t('outcomes.draw')} (X)`, value: probabilities.draw, color: 'bg-slate-500' },
+    { label: `${t('outcomes.away')} (2)`, value: probabilities.away_win, color: 'bg-blue-500' }
   ];
 
   return (
@@ -37,7 +40,7 @@ export const ProbabilityMatrix = ({ probabilities, poissonMatrix }: ProbabilityM
       {poissonMatrix ? (
         <div className="pt-4">
           <h4 className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-4">
-            Matriz de Marcador Exacto (Poisson)
+            {t('poisson_title')}
           </h4>
           <div className="relative overflow-hidden rounded-xl border border-white/5 bg-black/20 p-2">
             <div className="grid grid-cols-7 gap-1">
@@ -68,12 +71,12 @@ export const ProbabilityMatrix = ({ probabilities, poissonMatrix }: ProbabilityM
             </div>
           </div>
           <p className="text-[9px] text-slate-600 mt-3 text-right">
-            * Probabilidades calculadas mediante distribución de Poisson (Dixon-Coles).
+            {t('poisson_note')}
           </p>
         </div>
       ) : (
         <div className="py-12 border border-dashed border-white/10 rounded-2xl text-center">
-          <p className="text-sm text-slate-500">Matriz de marcadores disponible solo en análisis avanzado.</p>
+          <p className="text-sm text-slate-500">{t('poisson_matrix_restricted')}</p>
         </div>
       )}
     </div>

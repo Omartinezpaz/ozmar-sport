@@ -21,7 +21,7 @@ interface BettingSlipState {
   addPick: (pick: BettingPickInput) => void;
   removePick: (id: string) => void;
   clearLocalPicks: () => void;
-  syncToBackend: (userId: number) => Promise<void>;
+  syncToBackend: (userId: number, locale?: string) => Promise<void>;
   fetchSyncedSlips: () => Promise<void>;
 }
 
@@ -41,16 +41,19 @@ export const useBettingSlip = create<BettingSlipState>()(
       
       clearLocalPicks: () => set({ localPicks: [] }),
       
-      syncToBackend: async (userId: number) => {
+      syncToBackend: async (userId: number, locale: string = 'es') => {
         const { localPicks } = get();
         const unsynced = localPicks.filter(p => !p.synced);
         if (unsynced.length === 0) return;
         
         try {
+            const isEs = locale.startsWith('es');
+            const dateStr = new Date().toLocaleDateString(locale);
+            
             // Primero crear un slip (boleto) agrupado para estos picks
             const slipRes = await apiClient.post('/betting/slips', {
-                name: `Quiniela ${new Date().toLocaleDateString()}`,
-                description: 'Sincronizado desde local storage'
+                name: isEs ? `Quiniela ${dateStr}` : `Betting Slip ${dateStr}`,
+                description: isEs ? 'Sincronizado desde local storage' : 'Synced from local storage'
             });
             
             const slipId = slipRes.data.data.id;

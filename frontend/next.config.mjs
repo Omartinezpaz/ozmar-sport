@@ -62,13 +62,20 @@ const nextConfig = {
       },
       {
         source: "/api/external/:path*",
-        destination: `${process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"}/api/:path*`
+        destination: `${process.env.BACKEND_INTERNAL_URL || "http://backend:8000"}/api/:path*`
       }
     ]
   },
 
   compress: true,
   poweredByHeader: false,
+  
+  // ✅ Logging estructurado para depuración élite
+  logging: {
+    fetches: {
+      fullUrl: true,
+    },
+  },
 };
 
 const withNextIntl = createNextIntlPlugin('./src/i18n.ts');

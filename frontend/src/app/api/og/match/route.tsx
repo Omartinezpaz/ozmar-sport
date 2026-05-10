@@ -3,16 +3,15 @@ import { NextRequest } from 'next/server';
 
 export const runtime = 'edge';
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { id: string } }
-) {
+export async function GET(req: NextRequest) {
   try {
-    const { id } = params;
-    // En producción: fetch de datos del partido por ID
-    const homeTeam = 'Real Madrid';
-    const awayTeam = 'Barcelona';
-    const odds = '1.85';
+    const { searchParams } = new URL(req.url);
+    
+    // Dynamic params or fallback for preview
+    const homeTeam = searchParams.get('home') || 'Local';
+    const awayTeam = searchParams.get('away') || 'Visitante';
+    const odds = searchParams.get('odds') || '1.00';
+    const id = searchParams.get('id') || '0';
 
     return new ImageResponse(
       (
@@ -48,11 +47,11 @@ export async function GET(
             </div>
           </div>
 
-          <div style={{ display: 'flex', backgroundColor: '#10b981', padding: '15px 30px', borderRadius: '15px shadow-2xl' }}>
-             <span style={{ fontSize: '36px', fontWeight: 'bold' }}>PICK: GANA LOCAL @{odds}</span>
+          <div style={{ display: 'flex', backgroundColor: '#10b981', padding: '15px 30px', borderRadius: '15px' }}>
+             <span style={{ fontSize: '36px', fontWeight: 'bold', color: '#020617' }}>PICK: GANA LOCAL @{odds}</span>
           </div>
           
-          <div style={{ marginTop: '20px', fontSize: '20px', color: '#94a3b8' }}>
+          <div style={{ marginTop: '30px', fontSize: '20px', color: '#94a3b8' }}>
             ozmar-sports.com/match/{id}
           </div>
         </div>

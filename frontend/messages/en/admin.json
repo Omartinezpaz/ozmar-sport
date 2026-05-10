@@ -1,0 +1,312 @@
+{
+  "sidebar": {
+    "title": "OZMAR <elite>ADMIN</elite>",
+    "unit": "CENTRAL_CONTROL_UNIT",
+    "menu": {
+      "dashboard": "Central Control",
+      "audit": "Audit",
+      "cms": "Content",
+      "financial": "Financial",
+      "users": "Users",
+      "system": "System",
+      "notifications": "Notifications"
+    },
+    "public_site": "Public Site",
+    "logout": "Logout"
+  },
+  "layout": {
+    "loading": "Verifying_System...",
+    "title": "OZMAR <span class=\"text-primary italic\">ADMIN</span>"
+  },
+  "header": {
+    "active_session": "ACTIVE_SESSION"
+  },
+  "cms": {
+    "form": {
+      "section_slug_label": "Section Slug",
+      "section_slug_placeholder": "e.g. legal-notice",
+      "title_label": "Title",
+      "content_label": "Content (Markdown)",
+      "is_active_label": "Published",
+      "submit_button": "Save Changes",
+      "success_message": "Content updated successfully",
+      "error_message": "Error updating content"
+    },
+    "header": {
+      "subtitle": "Content Architecture",
+      "title": "VISUAL <span class=\"text-primary italic\">MANAGEMENT</span>",
+      "add_button": "New Dynamic Block",
+      "cancel_button": "Cancel Creation"
+    },
+    "tabs": {
+      "blocks": "Active Blocks",
+      "ads": "Advertising",
+      "theme": "Appearance"
+    },
+    "blocks": {
+      "configure_title": "Configure New Block",
+      "empty": "No dynamic blocks configured",
+      "untitled": "Untitled Block",
+      "status_active": "Active",
+      "status_paused": "Paused",
+      "configure_button": "Configure",
+      "close_editor": "Close Editor"
+    },
+    "theme": {
+      "title": "Visual Identity",
+      "description": "Module for managing tokens, typography, and color palettes in real-time.",
+      "restricted": "Restricted Access · Elite Level"
+    },
+    "toasts": {
+      "created": "Block created successfully",
+      "updated": "Changes saved",
+      "deleted": "Block deactivated",
+      "ad_updated": "Ad image updated"
+    }
+  },
+  "notifications": {
+    "header": {
+      "subtitle": "Bulk Operations",
+      "title": "<span class=\"text-primary italic\">VIP</span> COMMAND",
+      "audience_estimated": "Estimated Audience",
+      "users": "USERS"
+    },
+    "tabs": {
+      "broadcast": "Broadcast Channel",
+      "audience": "Audience Management"
+    },
+    "broadcast": {
+      "title": "Compose Technical Alert",
+      "channel_label": "Deployment Channel",
+      "segmentation_label": "Audience Segmentation",
+      "roles_target": "Target Roles",
+      "telegram_filter": "Telegram Filter",
+      "telegram_active_only": "Active Bot Only",
+      "content_label": "Protocol Content (Markdown)",
+      "safe_mode": "Safe Writing Mode",
+      "deploy_button": "DEPLOY ALERT",
+      "preview": {
+        "title": "Terminal Preview",
+        "bot_name": "OzmarSportsBot",
+        "verified": "Verified",
+        "placeholder": "Draft a message to visualize the final subscriber interface...",
+        "action_button": "Execute Linked Action"
+      }
+    },
+    "history": {
+      "title": "History",
+      "empty": "No registered shipments",
+      "task": {
+        "progress": "Progress",
+        "sent": "Sent"
+      }
+    },
+    "audience": {
+      "title": "Active Subscribers",
+      "subtitle": "Database of users linked to the Telegram bot",
+      "total_linked": "Total Linked"
+    },
+    "confirm": {
+      "title": "Confirm Deployment",
+      "description": "You are about to send a bulk notification to <span class=\"text-primary font-bold\">{count} users</span>. This action cannot be undone and will instantly reach linked devices.",
+      "protocol": "Protocol",
+      "preview_message": "Message Preview",
+      "abort": "ABORT MISSION",
+      "confirm": "CONFIRM AND DEPLOY"
+    },
+    "toasts": {
+      "empty_message": "Message cannot be empty",
+      "success": "Bulk sending started successfully",
+      "error": "Error starting bulk sending"
+    }
+  },
+  "dashboard": {
+    "system_status": "System Status",
+    "status_optimal": "Optimal",
+    "title": "CENTRAL <span class=\"text-primary italic\">CONTROL</span>",
+    "sync": "Synchronization",
+    "real_time_active": "Real-Time Active",
+    "kpi": {
+      "total_users": "Total Users",
+      "active_quinielas": "Active Pools",
+      "matches_today": "Matches Today",
+      "telegram_links": "Telegram Links"
+    },
+    "metrics": {
+      "title": "Activity Metrics",
+      "subtitle": "Last 24 Hours",
+      "placeholder": "Flow visualization in development"
+    },
+    "services": {
+      "title": "Service Health",
+      "items": {
+        "database": "Database",
+        "api_sync": "API Synchronization",
+        "compute_nodes": "Compute Nodes",
+        "ai_engine": "Dixon-Coles AI"
+      },
+      "status_online": "Online"
+    }
+  },
+  "users": {
+    "header": {
+      "subtitle": "Access Control",
+      "title": "COMMUNITY <span class=\"text-primary italic\">MANAGEMENT</span>",
+      "description": "Central database of verified analysts. Privilege management and alpha subscription flows.",
+      "export_button": "Export Database"
+    },
+    "stats": {
+      "total_analysts": "Total Analysts",
+      "system_admins": "System Admins",
+      "pro_members": "Pro Members",
+      "new_24h": "New (24h)"
+    },
+    "search": {
+      "placeholder": "Search analyst by identity or email...",
+      "active_sync": "Active Synchronization"
+    },
+    "table": {
+      "title": "Analyst Inventory",
+      "headers": {
+        "identity": "Identity",
+        "contact": "Contact",
+        "privileges": "Privileges",
+        "plan": "Plan",
+        "actions": "Actions"
+      },
+      "roles": {
+        "standard": "Standard",
+        "pro": "Pro Member",
+        "admin": "System Admin"
+      },
+      "encryption_status": "Alpha Encryption OK",
+      "plan_label": "Elite Analyst"
+    },
+    "toasts": {
+      "role_updated": "Role updated successfully",
+      "role_error": "Error updating role",
+      "export_success": "Export completed",
+      "export_error": "Error exporting"
+    }
+  },
+  "audit": {
+    "header": {
+      "subtitle": "Auditable_Intelligence",
+      "title": "PROOFS <span class=\"text-primary italic\">& TRACKS</span>",
+      "refresh": "Refresh Audit",
+      "syncing": "Syncing..."
+    },
+    "kpis": {
+      "accuracy": {
+        "title": "Global Accuracy",
+        "desc": "Benchmark: >55% Real"
+      },
+      "brier": {
+        "title": "Brier Score",
+        "desc": "Ideal: <0.20 Error"
+      },
+      "calibration": {
+        "title": "Calibration",
+        "desc": "Confidence vs Real"
+      },
+      "pnl": {
+        "title": "Profit per Unit",
+        "desc": "ROI per selection"
+      }
+    },
+    "trends": {
+      "optimal": "Optimal",
+      "risk": "Risk"
+    },
+    "charts": {
+      "accuracy_evolution": "Accuracy Evolution",
+      "brier_vs_calibration": "Brier vs Calibration",
+      "benchmark": "BENCHMARK",
+      "brier": "Brier",
+      "calibration": "Calibration"
+    },
+    "outliers": {
+      "title": "Anomaly Detection",
+      "subtitle": "Predictions with critical deviation",
+      "empty": "No anomalies detected in current cycle",
+      "headers": {
+        "match": "Match",
+        "pick": "Pick",
+        "real": "Real",
+        "brier": "Brier",
+        "calibration": "Calibration"
+      }
+    }
+  },
+  "financial": {
+    "loading": {
+      "title": "BOOTING_FINANCIAL_CORE",
+      "subtitle": "Syncing transactional flows..."
+    },
+    "error": {
+      "data_link": "Critical Error · Data Link Failure",
+      "sync_failure": "Sync Failure",
+      "retry": "Retry Alpha Connection"
+    },
+    "header": {
+      "subtitle": "Business Intelligence",
+      "title": "FINANCIAL <span class=\"text-primary italic\">REPORT</span>",
+      "description": "MONITORING OF MRR, CONVERSION AND GROWTH METRICS IN REAL TIME. ALPHA AUDIT PROTOCOL ACTIVE.",
+      "daily": "Daily",
+      "semanal": "Weekly"
+    },
+    "kpis": {
+      "mrr": "Estimated MRR (USD)",
+      "premium": "Premium Users",
+      "conversion": "Conversion Rate",
+      "total_users": "Total Users"
+    },
+    "growth": {
+      "title": "Acquisition Flow",
+      "subtitle": "New users vs paid conversions",
+      "total_users": "Total_Users",
+      "premium_conv": "Premium_Conv"
+    },
+    "status": {
+      "title": "Status: Operational",
+      "sync": "Backend_Sync",
+      "optimal": "Optimal",
+      "db_load": "Database_Load",
+      "low": "Low",
+      "cache": "Cache_Hit_Rate",
+      "high": "High",
+      "generated_at": "System generated at: "
+    },
+    "funnel": {
+      "title": "Funnel Efficiency",
+      "global_cr": "Global_CR",
+      "target": "Target: 15%",
+      "recommendation": "Current conversion rate remains stable. Retention campaigns recommended for Pro cohort."
+    }
+  },
+  "system": {
+    "header": {
+      "subtitle": "Critical Infrastructure",
+      "title": "SYSTEM <span class=\"text-primary italic\">CORE</span>",
+      "global_status": "Global Status",
+      "synchronized": "Synchronized"
+    },
+    "queues": {
+      "title": "Work Queues",
+      "tasks": "Tasks"
+    },
+    "workers": {
+      "title": "Active Workers"
+    },
+    "control": {
+      "title": "Manual Control",
+      "sync_scores": "Force Score Sync",
+      "process_quinielas": "Process Pending Pools"
+    },
+    "logs": {
+      "title": "Operations Log",
+      "live": "Live Logs",
+      "waiting": "Waiting for events..."
+    }
+  }
+}

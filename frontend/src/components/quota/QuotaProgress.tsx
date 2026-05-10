@@ -18,8 +18,8 @@ export default function QuotaProgress({
   className = "" 
 }: QuotaProgressProps) {
   const { user, token } = useAuthStore();
-  const t = useT('common');
-  const tPicks = useT('picks');
+  const t = useT('dashboard');
+  const tCommon = useT('common');
   const { locale } = useLocale();
   
   const [quota, setQuota] = useState<{ used: number; limit: number; reset_at: string } | null>(null);
@@ -30,7 +30,7 @@ export default function QuotaProgress({
     
     setLoading(true);
     // Fetch quota status from API
-    api.get(`/user/quota/${feature}?period=${period}`)
+    api.get(`/users/quota/${feature}?period=${period}`)
       .then(res => setQuota(res.data))
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -42,7 +42,7 @@ export default function QuotaProgress({
     return (
       <div className={`flex items-center gap-2 text-muted-foreground text-xs animate-pulse ${className}`}>
         <Loader2 className="w-3 h-3 animate-spin" />
-        <span>{t('loading')}</span>
+        <span>{tCommon('loading')}</span>
       </div>
     );
   }
@@ -60,12 +60,11 @@ export default function QuotaProgress({
   
   const percentage = Math.min((quota.used / quota.limit) * 100, 100);
   
-  const resetDate = new Date(quota.reset_at).toLocaleDateString(locale === 'es' ? 'es-ES' : 'en-US', { 
+  const resetDate = new Date(quota.reset_at).toLocaleDateString(locale, { 
     weekday: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
   });
   
-  const label = feature === 'picks' ? tPicks('title') : 
-                feature === 'explanations' ? 'AI Analysis' : 'Pools';
+  const label = t(`quota.features.${feature}`);
   
   return (
     <div className={`space-y-3 bg-card/40 backdrop-blur-md p-4 rounded-2xl border border-white/5 shadow-lg ${className}`}>

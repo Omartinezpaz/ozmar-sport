@@ -7,5 +7,32 @@
   "leaderboard": "Clasificación general",
   "rules": "Reglas del juego",
   "prizes": "Premios",
-  "deadline": "Cierra en: {time}"
+  "deadline": "Cierra en: {time}",
+  "mundial2026": {
+    "title": "Mundial 2026",
+    "description": "Gestiona marcadores y organiza tus apuestas",
+    "signup_cta": "Entrar a la Bóveda",
+    "groups_title": "Grupos Activos",
+    "leaderboard_title": "Mejores Analistas",
+    "predict_button": "Registrar Marcadores"
+  },
+  "dashboard": {
+    "v4_system": "SISTEMA_QUINIELAS_v4",
+    "operations_pool": "POOL_DE_OPERACIONES",
+    "my_quinielas_header": "MIS <italic>QUINIELAS</italic>",
+    "my_quinielas_desc": "HISTORIAL DE PARTICIPACIONES, PUNTOS Y <elite>POSICIONAMIENTO ÉLITE</elite>. SEGUIMIENTO EN TIEMPO REAL.",
+    "calendar": "CALENDARIO",
+    "no_entries_title": "AÚN NO HAS ENTRADO AL JUEGO",
+    "no_entries_desc": "LAS QUINIELAS SE ABREN CADA JORNADA. ASEGURA TU LUGAR EN LA PRÓXIMA BÓVEDA DE PREMIOS.",
+    "request_alerts": "SOLICITAR ALERTAS",
+    "game_rules_alt": "REGLAS_JUEGO",
+    "global_quinielas": "QUINIELAS <primary>GLOBALES</primary>",
+    "global_quinielas_desc": "POOLS ABIERTOS PARA TODA LA COMUNIDAD OZMAR",
+    "active_pools_badge": "POOLS_ACTIVOS",
+    "status_open": "ABIERTA",
+    "week_label": "SEMANA_{week}",
+    "matches_count_label": "{count}_PARTIDOS_ESTRATÉGICOS",
+    "prize_pool_label": "BOLSA_ACUMULADA",
+    "honor_level": "HONOR_LEVEL"
+  }
 }

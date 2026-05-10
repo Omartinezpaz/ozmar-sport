@@ -9,9 +9,19 @@ class PredictionBase(BaseModel):
     away_win_prob: float
     predicted_score_home: Optional[int] = None
     predicted_score_away: Optional[int] = None
+    over_25_prob: float = 0.0
+    btts_prob: float = 0.0
+    pick: Optional[str] = None
     confidence_score: float
     ai_reasoning: Optional[str] = None
     model_version: str = "v1.0.0"
+    
+    # ✅ Campos de Valor (Elite)
+    market_odds_home: Optional[float] = None
+    market_odds_draw: Optional[float] = None
+    market_odds_away: Optional[float] = None
+    is_value_bet: bool = False
+    ev_value: Optional[float] = 0.0
     
     model_config = ConfigDict(
         from_attributes=True,

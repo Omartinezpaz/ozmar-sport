@@ -19,7 +19,7 @@ export async function GET(
   try {
     const getCachedMetrics = unstable_cache(
       async (id: string, p: string) => {
-        const apiUrl = process.env.API_URL || 'http://localhost:8000';
+        const apiUrl = process.env.BACKEND_INTERNAL_URL || 'http://backend:8000';
         const res = await fetch(`${apiUrl}/api/v1/analytics/user/${id}?period=${p}`, {
             next: { revalidate: 300 }
         });

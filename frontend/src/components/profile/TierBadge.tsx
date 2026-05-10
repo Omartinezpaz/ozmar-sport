@@ -2,11 +2,12 @@
 
 import React from 'react';
 import { Crown, Zap, Shield } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const TIER_CONFIG: any = {
-  Free: { bg: 'bg-slate-800', text: 'text-slate-400', icon: Shield, label: 'FREE' },
-  Pro: { bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/20', icon: Zap, label: 'PRO' },
-  Elite: { bg: 'bg-[#1D9E75]/10', text: 'text-[#1D9E75]', border: 'border-[#1D9E75]/20', icon: Crown, label: 'ELITE' }
+  Free: { bg: 'bg-slate-100', text: 'text-slate-500', border: 'border-slate-200', icon: Shield, label: 'FREE_MEMBER' },
+  Pro: { bg: 'bg-blue-50', text: 'text-blue-600', border: 'border-blue-100', icon: Zap, label: 'PRO_ACCESS' },
+  Elite: { bg: 'bg-primary/5', text: 'text-primary', border: 'border-primary/20', icon: Crown, label: 'ELITE_SYSTEM' }
 }
 
 export default function TierBadge({ tier }: { tier: string }) {
@@ -14,8 +15,14 @@ export default function TierBadge({ tier }: { tier: string }) {
   const Icon = cfg.icon;
 
   return (
-    <span className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] font-black border ${cfg.bg} ${cfg.text} ${cfg.border || 'border-transparent'} uppercase tracking-widest`}>
-      <Icon size={12} /> {cfg.label}
+    <span className={cn(
+      "inline-flex items-center gap-3 px-5 py-2 rounded-xl text-[10px] font-black border uppercase tracking-[0.25em] shadow-sm transition-all duration-500 hover:shadow-md",
+      cfg.bg,
+      cfg.text,
+      cfg.border
+    )}>
+      <Icon size={14} className={cn(tier === 'Elite' && "animate-pulse")} /> 
+      {cfg.label}
     </span>
   )
 }

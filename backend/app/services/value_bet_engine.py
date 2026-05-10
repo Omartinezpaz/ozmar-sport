@@ -12,6 +12,7 @@ from app.models.value_bet import ValueBetScan, DetectedValueBet
 from app.models.advanced_metrics import ConfirmedLineup
 from app.models.match import Match
 from app.models.competition import Competition
+from app.models.prediction import Prediction
 
 logger = logging.getLogger(__name__)
 
@@ -131,15 +132,46 @@ class ValueBetEngine:
 
             db.add(detected)
             
-            # Enviar Alerta VIP Masiva (Solo a Elite)
-            # Nota: Usamos broadcast_vip_prediction que ya está en Celery
-            from app.workers.notification_tasks import broadcast_vip_prediction
-            broadcast_vip_prediction.delay(
-                bet['teams'],
-                f"{bet['pick']} (@{bet['market_odds']})",
-                f"{bet['ev']}% (Edge)"
-            )
-            alerts_sent += 1
+            # NUEVO: Sincronizar con la tabla de predicciones principal para el frontend
+            prediction = await db.scalar(select(Prediction).where(Prediction.match_id == bet['match_id']))
+            if prediction:
+                prediction.is_value_bet = True
+                prediction.ev_value = new_ev
+                # Asignar cuota de mercado al campo correspondiente
+                if bet['pick'] == 'Local':
+                    prediction.market_odds_home = bet['market_odds']
+                elif bet['pick'] == 'Empate':
+                    prediction.market_odds_draw = bet['market_odds']
+                elif bet['pick'] == 'Visitante':
+                    prediction.market_odds_away = bet['market_odds']
+                
+                prediction.pick = f"Gana {bet['teams'].split(' vs ')[0]}" if bet['pick'] == 'Local' else \
+                                 f"Gana {bet['teams'].split(' vs ')[1]}" if bet['pick'] == 'Visitante' else "Empate"
+
+            # 3.1. Evitar duplicados (Redis Cache)
+            from app.core.redis import get_redis_client
+            redis = await get_redis_client()
+            cache_key = f"alert:sent:value_bet:{bet['match_id']}:{bet['pick']}"
+            already_sent = await redis.get(cache_key) if redis else False
+
+            if not already_sent:
+                # Enviar Alerta VIP Masiva (Solo a Elite/Pro con preferencias coincidentes)
+                try:
+                    # Actualizar el dict de la apuesta con los valores ajustados para la notificación
+                    bet['ev'] = round(new_ev * 100, 2)
+                    bet['model_prob'] = round(adjusted_prob * 100, 2)
+
+                    from app.workers.notification_tasks import broadcast_vip_prediction
+                    broadcast_vip_prediction.delay(bet)
+                    alerts_sent += 1
+
+                    # Marcar como enviada con TTL de 12 horas
+                    if redis:
+                        await redis.set(cache_key, "1", ex=43200)
+                except Exception as e:
+                    logger.error(f"⚠️ No se pudo encolar notificación VIP: {e}")
+            else:
+                logger.debug(f"⏭️ Alerta ya enviada para {bet['match_id']} - {bet['pick']}")
             
         scan.alerts_sent = alerts_sent
         await db.commit()

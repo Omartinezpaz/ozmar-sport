@@ -1,6 +1,21 @@
 {
   "page_title": "AI Insights",
   "page_description": "Advanced analytics and performance tracking for Ozmar Pro users.",
+  "win_rate": "Win Rate",
+  "roi": "ROI",
+  "sharpe_ratio": "Sharpe Ratio",
+  "max_drawdown": "Max Drawdown",
+  "ai_smart_insights": "AI Smart Insights",
+  "trend_analysis": "Trend Analysis",
+  "insights_title": "AI Smart Insights",
+  "activity_calendar_coming_soon": "Activity Calendar (Coming Soon)",
+  "factor_attribution_coming_soon": "Factor Attribution (Coming Soon)",
+  "insights": {
+    "title": "AI Smart Insights",
+    "fallback": "Analysis in progress...",
+    "recommendation_label": "AI Recommendation",
+    "recommendation_text": "Based on your current trend, diversifying into secondary leagues could stabilize your ROI."
+  },
   "chart_roi_title": "Cumulative ROI",
   "chart_ev_title": "Expected Value Trend",
   "chart_winrate_title": "Win Rate Accuracy",
@@ -22,5 +37,37 @@
     "week": "Last 7 Days",
     "month": "Last 30 Days",
     "quarter": "Last 90 Days"
+  },
+  "metrics": {
+    "badge": "METRIC_STATION_v4.2",
+    "neural_analytics": "NEURAL_ANALYTICS",
+    "title": "METRICS_ <elite>STATION</elite>",
+    "subtitle": "HIGH-PERFORMANCE PREDICTIVE ANALYSIS BASED ON <big_data>BIG DATA</big_data> AND NEURAL ARTIFICIAL INTELLIGENCE.",
+    "live_sync": "LIVE_DATA_SYNC",
+    "kpis": {
+      "precision": "Global Precision",
+      "value_bets": "Detected Value Bets",
+      "roi": "Average ROI",
+      "alerts": "Active Alerts",
+      "vs_yesterday": "vs yesterday",
+      "this_month": "this month",
+      "last_24h": "Last 24 hours",
+      "require_attention": "Require attention"
+    },
+    "precision_card": {
+      "winner": "Winner Prediction",
+      "winner_desc": "Historical precision in 1X2 markets for top European leagues.",
+      "over_25": "Over 2.5 Goals",
+      "over_25_desc": "Accuracy probability in high volatility markets."
+    },
+    "tables": {
+      "possession": "POSSESSION",
+      "shots": "SHOTS ON GOAL",
+      "xg": "EXPECTED GOALS (xG)",
+      "pass_accuracy": "PASS ACCURACY",
+      "corners": "CORNERS",
+      "top_scorers": "TOP SCORERS",
+      "top_assists": "TOP ASSISTANTS"
+    }
   }
 }

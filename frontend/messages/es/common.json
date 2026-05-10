@@ -1,14 +1,18 @@
 {
   "app": {
     "name": "OZMAR Sports",
-    "tagline": "Predicciones deportivas con inteligencia artificial"
+    "tagline": "Predicciones deportivas con inteligencia artificial",
+    "seo_title": "Ozmar Sport | Análisis Deportivo Elite con IA",
+    "seo_description": "Plataforma institucional de análisis deportivo impulsada por Inteligencia Artificial. Predicciones Alpha, Value Bets y gestión de bankroll profesional. Únete a la élite del análisis deportivo.",
+    "seo_keywords": "análisis deportivo, predicciones fútbol, IA deportes, value bets, criterio de kelly, ozmar sport, staking deportivo",
+    "og_title": "Ozmar Sport | Inteligencia Artificial para el Éxito Deportivo",
+    "og_description": "Domina el análisis deportivo con tecnología institucional de vanguardia."
   },
-  "common": {
-    "loading": "Cargando...",
-    "error": "Ha ocurrido un error",
-    "save": "Guardar",
-    "cancel": "Cancelar",
-    "confirm": "Confirmar",
-    "back": "Volver"
-  }
+  "loading": "Cargando...",
+  "error": "Ha ocurrido un error",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "confirm": "Confirmar",
+  "back": "Volver"
 }
+

@@ -1,0 +1,811 @@
+{
+  "title": "YOUR <br/> <elite>CONTROL PANEL</elite>",
+  "title_highlight": "CONTROL PANEL",
+  "subtitle": "Hello, {username}. Metrics ready for execution.",
+  "status_active": "OZMAR_SYSTEM_ACTIVE",
+  "picks_today": "TODAY_PICKS",
+  "monthly_performance": "MONTHLY_PERFORMANCE",
+  "stats": {
+    "roi": "Cumulative ROI",
+    "roi_trend": "vs previous month",
+    "yield": "Global Yield",
+    "yield_trend": "consistent",
+    "picks_won": "Picks Won",
+    "picks_won_trend": "streak",
+    "current_streak": "Current Streak",
+    "wins_suffix": " W"
+  },
+  "default_username": "ANALYST",
+  "radar": {
+    "title": "RADAR <elite>ALPHA V5</elite>",
+    "subtitle": "MARKET INTELLIGENCE • REALTIME_FLOW",
+    "models_sync": "DIXON_COLES_MODELS_SYNC",
+    "precision_badge": "98.4%_PRECISION",
+    "table": {
+      "strategy": "STRATEGY_MATCH",
+      "time": "GMT_SCHEDULE",
+      "prob": "1X2_PROBABILITIES",
+      "goals": "GOAL_METRICS",
+      "status": "OZMAR_STATUS",
+      "actions": "ELITE_ACTIONS",
+      "over_under": "O/U 2.5"
+    },
+    "live_signal": "LIVE_SIGNAL",
+    "syncing": "SYNCING_MARKETS",
+    "waiting_data": "WAITING FOR DATA FLOW FROM ALPHA SERVERS",
+    "toast_added": "✅ Match added to your strategic selection",
+    "toast_error": "Error adding to selection",
+    "default_competition": "ALPHA_LEAGUE"
+  },
+  "performance": {
+    "badge": "DATA_ANALYTICS_ELITE_v5.0",
+    "title": "GLOBAL <elite>PERFORMANCE</elite>",
+    "stream_status": "IA_BACKED_ROI_STREAM • STATUS:",
+    "status_syncing": "SYNCING...",
+    "status_optimal": "OPTIMAL",
+    "roi_current": "CURRENT_ROI",
+    "win_rate": "WIN_RATE",
+    "date_locale": "en-US"
+  },
+  "quiniela": {
+    "title": "QUINIELAS",
+    "rank_live": "TRACKING_RANK_LIVE",
+    "active_journey": "OZ_ACTIVE_JOURNEY",
+    "pro_series": "PRO SERIES",
+    "pts": "PTS",
+    "total": "TOTAL",
+    "rank_prefix": "RANK #",
+    "no_activity": "NO RECENT ACTIVITY IN LEAGUES",
+    "new_quiniela": "NEW QUINIELA"
+  },
+  "sidebar": {
+    "home": "HOME",
+    "picks": "PRONOSTICS",
+    "value_bets": "VALUE BETS",
+    "metrics": "METRICS",
+    "quinielas": "QUINIELAS",
+    "bankroll": "BANKROLL",
+    "settings": "SETTINGS",
+    "active_analyst": "ACTIVE_ANALYST",
+    "logout": "LOGOUT"
+  },
+  "header": {
+    "current_location": "CURRENT LOCATION",
+    "level": "LEVEL 0",
+    "core_system": "CORE SYSTEM",
+    "dashboard": "DASHBOARD",
+    "connection_id": "CONNECTION_ID",
+    "search_placeholder": "SEARCH SYSTEM...",
+    "elite_member": "ELITE_MEMBER",
+    "pro_access": "PRO_ACCESS",
+    "paths": {
+      "dashboard": "DASHBOARD",
+      "picks": "PICKS",
+      "value_bets": "VALUE BETS",
+      "stats": "STATS",
+      "settings": "SETTINGS",
+      "bankroll": "BANKROLL",
+      "mundial-2026": "WORLD CUP 2026",
+      "quinielas": "POOLS"
+    }
+  },
+  "picks_table": {
+    "filters": {
+      "search_label": "Alpha Search",
+      "search_placeholder": "Search team, league or strategy...",
+      "results_label": "Suggested Results",
+      "team_type": "Professional Team",
+      "league_type": "Elite Competition",
+      "strategy_type": "Strategy",
+      "competition": "Competition",
+      "all_leagues": "All Leagues",
+      "relevance": "Relevance",
+      "strategy_full": "Full Strategy",
+      "elite_level": "Elite Level (High)",
+      "tactical_std": "Tactical Std (Medium)",
+      "value_edge": "Value Edge (EV+)"
+    },
+    "headers": {
+      "event": "Event and Strategy",
+      "position": "Elite Position",
+      "risk": "Risk Analysis",
+      "action": "Action"
+    },
+    "status": {
+      "high": "Alpha High Conf",
+      "value": "Value Detected",
+      "standard": "Standard Signal"
+    },
+    "metrics": {
+      "odds": "Odds",
+      "ev": "Expected Value",
+      "zero_ev": "0.0%",
+      "stake": "Stake"
+    },
+    "no_results": "No signals found",
+    "no_results_sub": "Adjust search filters or relevance level",
+    "signals_count": "{count} signals updated in real time",
+    "analysis": "ANALYSIS",
+    "footer": {
+      "algo_engine": "Algo Engine: v5.0 Stable",
+      "latency": "Network Latency: 8ms Fast",
+      "verified": "Verified by Ozmar Auth"
+    }
+  },
+  "pick_card": {
+    "neural_node": "NEURAL_SIGNAL_NODE",
+    "start_time": "START_T_",
+    "pick": "PICK",
+    "odds": "ODDS",
+    "stake": "STAKE",
+    "ev": "EXPECTED_VALUE",
+    "analysis": "ANALYSIS",
+    "lock": {
+      "encrypted": "ENCRYPTED_SIGNAL_LOCK",
+      "elite_access": "ELITE ACCESS",
+      "requires_pro": "REQUIRES_PRO_OR_HIGHER",
+      "unlock": "UNLOCK"
+    },
+    "confidence": {
+      "high": "HIGH_ELITE_PRECISION",
+      "value": "VALUE_DETECTED_EV+",
+      "medium": "TACTICAL_STRATEGY"
+    },
+    "id_prefix": "ID_X_"
+  },
+  "prediction_card": {
+    "neural_engine": "NEURAL_ENGINE_V4.5",
+    "pristine_mode": "PRISTINE_MODE",
+    "ai_confidence": "AI_CONFIDENCE",
+    "analytics": "ANALYTICS",
+    "home_team": "HOME_TEAM",
+    "away_team": "AWAY_TEAM",
+    "technical_rec": "TECHNICAL RECOMMENDATION",
+    "value_detected": "VALUE_DETECTED",
+    "syncing": "SYNCING...",
+    "elite_series": "ELITE SERIES",
+    "vs": "VS",
+    "txid": "TXID_"
+  },
+  "stats_card": {
+    "live_data": "LIVE DATA"
+  },
+  "leagues": {
+    "quick_access": "LEAGUES_QUICK_ACCESS",
+    "all_leagues": "VIEW_ALL"
+  },
+  "toolkit": {
+    "title": "PROFESSIONAL_TOOLKIT",
+    "h2h": {
+      "title": "H2H ANALYSIS",
+      "sub": "CONFRONTATION_METRICS"
+    },
+    "timing": {
+      "title": "TIMING_PRECISION",
+      "sub": "ALPHA_TEMPORAL_PATTERNS"
+    },
+    "impact": {
+      "title": "PLAYER_IMPACT",
+      "sub": "V5_LINEUP_DATA"
+    }
+  },
+  "quiniela_activity": {
+    "title": "QUINIELA_ACTIVITY",
+    "subtitle": "ELITE_PARTICIPATION_MONITORING",
+    "active_entries": "ACTIVE_ENTRIES",
+    "network_status": "OPERATIONAL_NETWORK",
+    "table": {
+      "id_league": "IDENTIFIER / QUINIELA",
+      "status": "CURRENT_STATUS",
+      "points": "POINTS_METRIC",
+      "rank": "LEADER_RANK",
+      "sync": "SYNCHRONIZATION",
+      "week_short": "WK"
+    },
+    "status": {
+      "open": "OPEN",
+      "live": "LIVE",
+      "settled": "SETTLED"
+    },
+    "points_ia": "IA_POINTS",
+    "sync_active": "SYNC_ACTIVE"
+  },
+  "skeleton": {
+    "active_utilities": "ACTIVE_UTILITIES"
+  },
+  "welcome": {
+    "title": "WELCOME TO <br /> THE <elite>ELITE</elite>, {username}!",
+    "subtitle": "You are 3 steps away from revolutionizing your football analysis.",
+    "step_1": {
+      "title": "Link Telegram",
+      "sub": "Receive +EV alerts and real-time analysis.",
+      "button": "CONFIGURE"
+    },
+    "step_2": {
+      "title": "Explore Predictions",
+      "sub": "Check IA picks for today's matches.",
+      "button": "VIEW TODAY"
+    },
+    "step_3": {
+      "title": "Activate Pro Plan",
+      "sub": "Unlock deep analysis and unlimited xG.",
+      "button": "UPGRADE"
+    },
+    "button_dashboard": "GO TO DASHBOARD"
+  },
+  "betting_slip": {
+    "pending_title": "Picks Pending Synchronization",
+    "pending_sub": "These picks are only on your local device",
+    "sync_button": "SYNC NOW",
+    "empty_title": "Your Betting Slip is empty",
+    "empty_sub": "Add picks from today's matches to start tracking your ROI.",
+    "slip_prefix": "SLIP #",
+    "status_waiting": "WAITING",
+    "toast_login": "You must log in to sync",
+    "toast_success": "Betting slip synced successfully",
+    "toast_error": "Error during sync"
+  },
+  "match_picker": {
+    "deadline_expired": "Pool entry deadline expired",
+    "deadline_time": "Closes in: {hours}h {mins}m",
+    "audit_warning": "Changes near deadline may be audited",
+    "selected": "Selected",
+    "progress": "{count} of {total} picks completed",
+    "button_closed": "Closed",
+    "button_confirm": "Confirm Entry →"
+  },
+  "quota": {
+    "unlimited": "✨ {feature} UNLIMITED",
+    "reset_at": "Resets: {date}",
+    "limit_reached": "QUOTA LIMIT REACHED",
+    "remaining": "ONLY {remaining} LEFT",
+    "features": {
+      "picks": "PRONOSTICS",
+      "explanations": "AI ANALYSIS",
+      "quinielas": "POOLS"
+    }
+  },
+  "picks": {
+    "title": "ELITE <br /> <elite>PREDICTIONS</elite>",
+    "subtitle": "METRICS OF <highlight>VERIFIED EV+</highlight> BY AI.",
+    "sync_net": "SINCRO_NET",
+    "tabs": {
+      "featured": "FEATURED",
+      "pro_signals": "PRO_SIGNALS",
+      "full_strategy": "FULL_STRATEGY"
+    },
+    "empty": {
+      "title": "MARKETS_IN_PROGRESS",
+      "subtitle": "ACTIVE_MODEL_CALIBRATION. WAITING_FOR_VALUE_FLOW."
+    },
+    "cta": {
+      "badge": "SYSTEM_MOD_ELITE",
+      "title": "STAKE_MANAGEMENT",
+      "subtitle": "DYNAMIC OPTIMIZATION BASED ON <highlight>KELLY CRITERION</highlight>.",
+      "button": "BANKROLL_CONFIG"
+    },
+    "metrics": {
+      "avg_winrate": "AVG_AI_WINRATE",
+      "roi_target": "ROI_NET_TARGET"
+    }
+  },
+  "analytics": {
+    "restricted": {
+      "title": "RESTRICTED ACCESS",
+      "subtitle": "Temporal Analysis is a precision tool exclusive to Pro and Elite members.",
+      "button": "UPGRADE PLAN NOW"
+    },
+    "header": {
+      "back": "Back to Dashboard",
+      "version": "GOAL TIMING v4.2",
+      "title": "TEMPORAL <br /> <elite>HEATMAP</elite>",
+      "subtitle": "Temporal analysis of defensive vulnerability and <highlight>fatigue patterns</highlight>. Market optimization."
+    },
+    "search": {
+      "placeholder": "Search team to analyze...",
+      "active_node": "ACTIVE NODE:"
+    },
+    "loading": "Processing Temporal Big Data...",
+    "vulnerability": {
+      "title": "Defensive Vulnerability",
+      "stats": "Last 90 days • Sample: {count} goals",
+      "insufficient": "INSUFFICIENT_DATA_FLUX",
+      "legend": {
+        "solid": "SOLID STRUCTURE",
+        "moderate": "MODERATE FATIGUE",
+        "critical": "CRITICAL RISK"
+      }
+    },
+    "insights": {
+      "title": "AI STRATEGIC",
+      "fallback": "Analyzing tactical play patterns to detect weaknesses in the XI...",
+      "recommendation_label": "ENGINE RECOMMENDATION:",
+      "recommendation_text": "Consider late goal markets (75'+) based on the defensive fatigue detected in this team."
+    },
+    "correlations": {
+      "title": "CORRELATIONS",
+      "substitutions": {
+        "title": "vs Rival Substitutions",
+        "desc": "Real-time post-tactical change impact analysis."
+      },
+      "fatigue": {
+        "title": "Local Fatigue Pattern",
+        "desc": "Detection of physical performance drop after the 65th minute."
+      }
+    },
+    "h2h": {
+      "header": {
+        "back": "Back to Dashboard",
+        "version": "ANALYTICS H2H v5.0",
+        "title": "HEAD-TO-HEAD <br /> <elite>COMPARISON</elite>",
+        "subtitle": "Predictive analysis based on <highlight>direct matchups</highlight>. Elite data trends.",
+        "status": {
+          "label": "System Status",
+          "active": "Active Scanning"
+        }
+      },
+      "selectors": {
+        "local": "HOME TEAM (ALPHA)",
+        "visitor": "AWAY TEAM (OMEGA)",
+        "placeholder": "SELECT NODE"
+      },
+      "states": {
+        "loading": "Syncing historical data...",
+        "empty": "Select two <highlight>nodes</highlight> to start the audit."
+      },
+      "summary": {
+        "title": "Matchup Summary",
+        "subtitle": "Verified historical results distribution",
+        "wins": "WINS",
+        "draws": "TOTAL DRAWS"
+      },
+      "recent": {
+        "title": "Recent Encounters",
+        "subtitle": "Field operations log"
+      },
+      "insights": {
+        "title": "AI Insights",
+        "version": "Predictive Algorithm v4.6",
+        "add_button": "+ ADD TO TERMINAL",
+        "toast_success": "Signal added to terminal",
+        "types": {
+          "home_win": "HOME WIN",
+          "home_win_desc": "MODELED ADVANTAGE: {val}%",
+          "dominance": "NODE A DOMINANCE",
+          "dominance_desc": "POSITIVE PREDICTION TREND"
+        }
+      },
+      "metrics": {
+        "title": "Pro Metrics",
+        "avg_home": "AVG Home Goals",
+        "avg_away": "AVG Away Goals",
+        "trend_label": "Global Trend",
+        "trend_up": "Upward"
+      },
+      "audit": {
+        "title": "H2H Audit Protocols",
+        "desc": "H2H analysis is a retrospective model that processes historical data to identify recurring patterns. <highlight>It does not guarantee future results</highlight>. We recommend cross-referencing this data with the <elite>Value Bets</elite> engine for integral operations."
+      }
+    },
+    "players": {
+      "title": "Player <span className=\"text-emerald-500 italic\">Analytics</span>",
+      "subtitle": "Advanced metrics and MVP predictions",
+      "backToDashboard": "Back to Dashboard",
+      "searchPlaceholder": "Search MVP (e.g. Erling Haaland)...",
+      "analyzeButton": "Analyze",
+      "loadingData": "Processing Big Data...",
+      "formTrendHot": "Elite Streak",
+      "formTrendCold": "Cooling Down",
+      "statMinutes": "Minutes",
+      "statGoals": "Goals",
+      "statXg": "Expected xG",
+      "statPrecision": "Accuracy",
+      "statAvg": "avg",
+      "historyTitle": "Recent Performance History",
+      "historyGoles": "Goals",
+      "historyXg": "xG Rating",
+      "iaPredictorTitle": "AI Pick Predictor",
+      "iaAnalysisLabel": "Probabilistic Analysis",
+      "iaAnalysisDescription": "Based on the sustained xG of <highlight>{xg}</highlight>, the algorithm projects a <highlight>{prob}%</highlight> goal probability in the next match.",
+      "betGoalButton": "Bet on Goal (MVP)",
+      "betXgButton": "Over 0.5 xG Rating",
+      "toastGoalAdded": "Pick added: Anytime Goalscorer",
+      "toastXgAdded": "Pick added: Over 0.5 xG",
+      "engineVersion": "Based on Dixon-Coles Engine v4.2",
+      "scoutingNoteTitle": "Scouting Note",
+      "scoutingNoteDescription": "This player maintains a pass accuracy of <highlight>{accuracy}%</highlight> in the final third, increasing the chances of assists on set pieces.",
+      "errorTitle": "Sync Error",
+      "errorDescription": "Could not load MVP data. Please try again in a few moments."
+    }
+  },
+  "billing": {
+    "title": "PLANS <accent>& PRICING</accent>",
+    "subtitle": "Choose the access level that fits your sports trading strategy.",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "discount": "-20%",
+    "current_plan": "CURRENT PLAN",
+    "select": "SELECT",
+    "secure_payment": "100% SECURE PAYMENT",
+    "stripe_note": "Processed by Stripe · Cancel anytime · No commitments",
+    "plans": {
+      "free": {
+        "name": "FREE",
+        "period": "Always free",
+        "description": "Basic access to public predictions",
+        "features": [
+          "Limited public predictions",
+          "Leaderboards",
+          "Live results",
+          "Email support"
+        ]
+      },
+      "pro": {
+        "name": "PRO",
+        "period": "/mo",
+        "badge": "MOST POPULAR",
+        "description": "For serious analysts seeking an edge",
+        "features": [
+          "Unlimited VIP Picks with EV+",
+          "Real-time Value Bets Radar",
+          "Dixon-Coles Calculator",
+          "Instant Telegram alerts",
+          "Advanced xG analysis",
+          "Audit CSV export",
+          "No ads"
+        ]
+      },
+      "elite": {
+        "name": "ELITE",
+        "period": "/mo",
+        "badge": "ELITE",
+        "description": "Full access to the AI engine",
+        "features": [
+          "Everything in PRO included",
+          "API access for custom bots",
+          "Custom Dixon-Coles model",
+          "Priority alerts (< 5s)",
+          "VIP Telegram channel",
+          "1-on-1 support with analysts",
+          "Exclusive pool badge",
+          "No ads + 0% fees"
+        ]
+      }
+    },
+    "period_year": "/year"
+  },
+  "subscription": {
+    "title": "My Subscription",
+    "subtitle": "Manage your plan, billing, and corporate usage limits.",
+    "status_active": "ACTIVE",
+    "monthly_advanced": "Ozmar Sport advanced monthly subscription.",
+    "renews_on": "Renews on {date}",
+    "manage_note": "Want to change your plan or update your card?",
+    "manage_stripe": "Manage on Stripe",
+    "metrics": {
+      "alerts": "Push Alerts Today",
+      "predictions": "AI Analysis Consulted",
+      "reset_note": "Resets at 00:00 UTC.",
+      "monthly_limit": "Pro Plan monthly limit."
+    },
+    "benefits": {
+      "title": "Expert Benefits",
+      "items": [
+        "Live Scouting predictions",
+        "Access to Dixon-Coles Pro models",
+        "Priority support via WhatsApp"
+      ],
+      "upgrade": "Upgrade to Expert Plan"
+    },
+    "stripe_warning": "Stripe cancellations take effect immediately at the end of the period. You will remain Pro until your cutoff date."
+  },
+  "upgrade": {
+    "badge": "Elite Subscriptions",
+    "title": "SCALE YOUR STRATEGY <br /><accent>TO THE NEXT LEVEL</accent>",
+    "subtitle": "No contracts, no commitment. Cancel anytime with one click.",
+    "recommended": "Recommended for Professionals",
+    "processing": "PROCESSING...",
+    "start_now": "START NOW →",
+    "secure_footer": "Secure and encrypted payments via Stripe · SSL Ready",
+    "error_stripe": "Incomplete Stripe configuration (Missing Price ID)",
+    "error_gateway": "Error connecting to the payment gateway",
+    "error_payment": "Could not initiate the payment process."
+  },
+  "value_bets": {
+    "title": "VALUE BETS <accent>ENGINE</accent>",
+    "subtitle": "DETECTION OF MATHEMATICAL INEFFICIENCIES IN MARKET ODDS. REAL-TIME <accent>ALGORITHMIC_VALUE</accent>.",
+    "engine_version": "VALUE_ENGINE_v4.5",
+    "market_radar": "MARKET_INEFFICIENCY_RADAR",
+    "system_status": "SYSTEM_STATUS",
+    "access_elite": "ELITE_ACCESS",
+    "free_level": "FREE_LEVEL",
+    "yield_alpha": "ESTIMATED_ALPHA_YIELD",
+    "avg_value": "AVG_VALUE_DETECTED",
+    "value_alerts": "VALUE_ALERTS_TODAY",
+    "dispersion": "VALUE_DISPERSION",
+    "mapping_edge": "EDGE_PERCENTAGE_MATRIX_MAPPING",
+    "edge_value": "EDGE_VALUE:",
+    "market_odds_short": "MKT_ODDS:",
+    "optimized_curve": "OPTIMIZED_PERFORMANCE_CURVE",
+    "processing_history": "PROCESSING_QUANTUM_HISTORY... AVAILABLE_AFTER_50_VERIFIED_OPERATIONS.",
+    "syncing_alpha": "STATUS: SYNCING_ALPHA_STREAM",
+    "value_signals": "<accent>VALUE</accent>_SIGNALS",
+    "radar_scanning": "RADAR_ALPHA_v5.0_SCANNING",
+    "risk_protocol": "OPERATIONAL_RISK_PROTOCOL",
+    "risk_desc": "EXPECTED VALUE (+EV) IS A LONG-TERM STATISTICAL PROBABILITY MODEL. <white>IT DOES NOT GUARANTEE RESULTS IN INDIVIDUAL EVENTS</white>. WE RECOMMEND FRACTIONAL STAKE USAGE BASED ON <accent>KELLY CRITERION</accent> TO SMOOTH MARKET VARIANCE.",
+    "table": {
+      "match_id": "MATCH_IDENTIFICATION",
+      "market_algo": "ALGORITHMIC_MARKET",
+      "market_odds": "MKT_ODDS",
+      "prob_ia": "AI_PROB",
+      "ev": "EXPECTED_VALUE",
+      "stake": "SUGGESTED_STAKE",
+      "lineup_ok": "LINEUP_OK",
+      "alpha_edge": "ALPHA_EDGE",
+      "kelly_mod": "KELLY_MOD"
+    },
+    "filters": {
+      "title": "ALPHA_RADAR_PARAMETERS",
+      "os_status": "OPERATING_SYSTEM",
+      "competition": "COMPETITION",
+      "all_leagues": "ALL_LEAGUES",
+      "min_ev": "MIN_EV",
+      "base_odds": "BASE_ODDS",
+      "lineup_confirmed": "CONFIRMED_LINEUP"
+    },
+    "profile": {
+      "syncing": "SYNCING_ALPHA_NODE_AUDIT",
+      "error": "CRITICAL_DATA_STREAM_ERROR",
+      "analyst_since": "ANALYST_SINCE_{year}",
+      "export_audit": "EXPORT_AUDIT_LOG",
+      "profit_label": "NET_PROFIT_UNITS",
+      "profit_sub": "STRATEGIC_UNITS",
+      "roi_label": "ACCUMULATED_SYNC_ROI",
+      "roi_sub": "RETURN_ON_INVESTMENT",
+      "accuracy_label": "AI_MODEL_PRECISION",
+      "accuracy_sub": "{won}/{total}_TOTAL_STRIKE",
+      "odds_label": "AVG_EXECUTION_ODDS",
+      "odds_sub": "OPTIMIZED_RISK",
+      "growth_title": "GROWTH_CURVE",
+      "growth_subtitle": "EQUITY_LIVE_HISTORICAL_TRACKING",
+      "alpha_feed": "ALPHA_FEED_SYNCED",
+      "performance": "PERFORMANCE",
+      "strength_label": "ANALYSIS_STRENGTH",
+      "kelly_ratio": "KELLY_RATIO",
+      "ia_cert": "AI_CERTIFICATION",
+      "accuracy_message": "YOUR <white>{accuracy}%</white> PRECISION EXCEEDS <accent>89%_OF_ANALYSTS</accent>.",
+      "core_version": "OZMAR_ALPHA_CORE_v2.5",
+      "ad_system": "ALPHA_AD_SYSTEM",
+      "alpha_up": "ALPHA_UP",
+      "node_down": "NODE_DOWN",
+      "audit": {
+        "badge": "Certified Audit Log v5.0",
+        "title": "Audit <italic>Log</italic>",
+        "transparency": "Encrypted Transparency",
+        "fidelity": "99.9% Fidelity",
+        "load_history": "Load Alpha History",
+        "system_audited": "System Audited — Full Transparency",
+        "trust_protocol": "Verified by Ozmar Sport Trust Protocol",
+        "status": {
+          "won": "Won Certified",
+          "lost": "Loss Registered",
+          "pending": "Live Sincro"
+        },
+        "table": {
+          "date": "Operation Date",
+          "match": "Match Strategy",
+          "odds": "Alpha Odds",
+          "stake": "Stake",
+          "status": "Status",
+          "pnl": "Units PnL"
+        }
+      }
+    }
+  },
+  "worldcup": {
+    "bracket_title": "2026 WORLD CUP <elite>BRACKET</elite>",
+    "round_label": "Round",
+    "sync_interface": "Synchronization Interface",
+    "winner_of": "Winner {ref}",
+    "placeholder_3rd": "3rd {groups}",
+    "round_r32": "Round of 32",
+    "round_r16": "Round of 16",
+    "round_qf": "Quarter Finals",
+    "round_sf": "Semi Finals",
+    "round_final": "Grand Final",
+    "save_bracket": "Save World Cup Bracket",
+    "syncing": "Syncing...",
+    "transmitting": "Transmitting Data...",
+    "current_phase": "Current Phase",
+    "bracket_sealed": "ELIMINATION BRACKET SEALED",
+    "best_thirds": "THE 8 BEST <italic>THIRDS</italic>",
+    "critical_selection": "Critical Selection Phase",
+    "selected_count": "{count}/8 SELECTED FOR DIRECT ELIMINATION",
+    "predictive_algorithm": "Predictive Algorithm",
+    "elo_calculation": "ELO Calculation",
+    "group_label": "GROUP {label}",
+    "pts": "POINTS",
+    "gd": "GOAL DIFF",
+    "confederation": "{name}",
+    "top_elo": "TOP ELO",
+    "groups": {
+      "title": "ORDER <span className=\"text-primary\">{name}</span>",
+      "subtitle": "Round of 16 Configuration",
+      "drag_drop_active": "DRAG & DROP SYSTEM ACTIVE",
+      "final_position": "FINAL POSITION",
+      "qualified": "QUALIFIED",
+      "maybe_third": "POSSIBLE 3RD",
+      "eliminated": "ELIMINATED",
+      "sync_status": "SYNC STATUS",
+      "integrity_level": "Integrity Level: Elite",
+      "rules_title": "FIFA RULES",
+      "rules_desc": "The top 2 from each group and the 8 best thirds advance.",
+      "best_thirds_title": "BEST <span className=\"text-primary\">THIRDS</span>",
+      "global_algorithm": "Global Ranking Algorithm"
+    },
+    "pool": {
+      "edition_elite": "ELITE EDITION • 2026",
+      "hero_title": "WORLD <br /> <span className=\"text-primary italic\">CUP</span>",
+      "hero_subtitle": "PREDICTION SYSTEM BASED ON ALPHA v4.0 ARTIFICIAL INTELLIGENCE",
+      "disclaimer": "OZMAR SPORT IS AN ENTERTAINMENT AND STATISTICAL ANALYSIS PLATFORM. <br/> <span className=\"text-primary\">WE DO NOT MANAGE BETS OR PROVIDE MONETARY PRIZES.</span>",
+      "main_title": "GROUPS AND <span className=\"text-primary italic\">BRACKET</span> WORLD CUP 2026",
+      "main_subtitle": "OFFICIAL COMPOSITION AND REAL-TIME RESULTS",
+      "tabs": {
+        "groups": "GROUP STAGE",
+        "bracket": "FINAL STAGE (BRACKET)"
+      },
+      "comments_title": "WORLD CUP <span className=\"text-primary italic\">COMMENTS</span>",
+      "comments_subtitle": "COMMUNITY ANALYSIS AND AI EXPERTS",
+      "scoring_rules": {
+        "exact_score": "Exact Score",
+        "correct_winner": "Correct Winner",
+        "total_goals": "Total Goals"
+      },
+      "invite_code_fallback": "ZEN-WORLD-CUP",
+      "pool_name_fallback": "My World Cup Pool"
+    },
+    "editor": {
+      "title": "Elite Prediction",
+      "penalty_winner": "Penalty Winner",
+      "locked_title": "Prediction Locked",
+      "penalty_instruction": "Select the penalty shootout winner.",
+      "local_changes_only": "Local changes only.",
+      "save_button": "Save Prediction",
+      "locked_button": "Locked"
+    },
+    "winner": {
+      "champion_label": "WORLD CHAMPION 2026",
+      "prediction_text": "THE ELITE PREDICTOR HAS DETERMINED THAT {name} WILL LIFT THE CUP AT ESTADIO AZTECA.",
+      "certified_badge": "Certified Prediction",
+      "share_button": "Share Prediction"
+    }
+  },
+  "ai_modal": {
+    "loading_title": "Booting Inference Engine",
+    "loading_subtitle": "Calibrating Dixon-Coles + XGBoost layers...",
+    "error_title": "System Error 0x404",
+    "error_subtitle": "The connection to the hybrid engine was interrupted. Please retry.",
+    "terminal_title": "AI Analysis Terminal",
+    "terminal_version": "v4.5 Stable",
+    "status_processing": "Target ID: 0x{id} — Status: Processing",
+    "tab_overview": "Overview",
+    "tab_probs": "Prob Matrix",
+    "tab_insights": "AI Insights",
+    "confidence_score": "Confidence Score",
+    "expected_value": "Expected Value",
+    "system_reliability": "System Reliability v4",
+    "value_detected": "Value Detected",
+    "market_efficient": "Market Efficient",
+    "adjusted_value": "Adjusted",
+    "fixture_label": "Fixture:",
+    "command_center": "Command Center v4.5 — Secure Link",
+    "narrative_title": "Intelligence Narrative",
+    "encrypted_insights": "Encrypted Insights",
+    "encrypted_desc": "Detailed explanations are reserved for Elite analysts.",
+    "upgrade_button": "Upgrade Clearance",
+    "poisson_title": "Exact Score Matrix (Poisson)",
+    "poisson_note": "* Probabilities calculated via Poisson distribution (Dixon-Coles).",
+    "poisson_matrix_restricted": "Score matrix available only in advanced analysis.",
+    "restricted_title": "Access Restricted",
+    "restricted_insights": "SHAP insights and model explainability require Elite access level.",
+    "unlock_intel": "Unlock Intel",
+    "outcomes": {
+      "home": "Home",
+      "draw": "Draw",
+      "away": "Away"
+    },
+    "factors_title": "Determining Factors",
+    "risk_note_title": "Risk Note",
+    "ensemble_distribution": "Ensemble Distribution",
+    "xgboost_desc": "The XGBoost model adjusts the statistical base according to the current match context.",
+    "high_impact": "High Impact",
+    "feature_labels": {
+      "momentum_home": "Home Momentum",
+      "momentum_away": "Away Momentum",
+      "h2h_advantage": "Historical Advantage",
+      "injury_impact_home": "Injury Impact (H)",
+      "injury_impact_away": "Injury Impact (A)",
+      "weather_rain_factor": "Weather Factor",
+      "is_derby": "Derby Intensity",
+      "poisson_home_win": "Statistical Base (H)",
+      "poisson_away_win": "Statistical Base (A)",
+      "poisson_draw": "Statistical Base (X)"
+    }
+  },
+  "match_detail": {
+    "error_sync": "RESOURCE_SYNC_ERROR",
+    "error_sync_desc": "We could not retrieve the information from the data stream. Please retry the connection.",
+    "tabs": {
+      "overview": "ALPHA_SUMMARY",
+      "history": "H2H_HISTORY",
+      "timeline": "CHRONOS_FLOW"
+    },
+    "sync_model": "SYNC_MODEL_NODE: {version}",
+    "defensive_security": "DEFENSIVE_SECURITY",
+    "conceded_stat": "{team} HAS CONCEDED {percentage}% OF THEIR GOALS IN THE LAST 15'.",
+    "responsible_gaming": "RESPONSIBLE_GAMING",
+    "protocol_oz": "PROTOCOL_OZ_{version}",
+    "data_verification": "PROTOCOL_DATA_VERIFICATION",
+    "verification_desc": "THE PRESENTED DATA ARE PROCESSED VIA <elite>SYNCHRONIZED_FEED_ALPHA</elite>. STATISTICAL PROBABILITY IS A SUPPORT TOOL, NOT A GUARANTEE. <highlight>OPERATE_RESPONSIBLY</highlight>.",
+    "verified_data": "VERIFIED_INSTITUTIONAL_DATA"
+  },
+  "notifications": {
+    "title": "NOTIFICATION <br /> <elite>CENTER</elite>",
+    "subtitle": "OPERATIONAL SIGNAL FLOW AND <highlight>ALPHA SYSTEM</highlight> ALERTS. STAY SYNCED WITH THE MARKET.",
+    "signal_center": "SIGNAL_CENTER_{version}",
+    "real_time_stream": "REAL_TIME_ALERTS_STREAM",
+    "mark_all_read": "MARK_ALL_READ",
+    "recent_events": "RECENT_EVENTS_LOG",
+    "filter_priority": "FILTER_BY_PRIORITY",
+    "clean_system": "CLEAN_SYSTEM",
+    "no_signals": "No more pending signals in the current flow",
+    "security_protocol": "ALPHA_ALERTS_PROTOCOL",
+    "security_protocol_desc": "NOTIFICATIONS ARE PROCESSED VIA OZMAR'S <elite>REAL-TIME DATA STREAM</elite>. WE RECOMMEND KEEPING PUSH ALERTS ACTIVE TO CAPTURE VALUE IN VOLATILE MARKETS. <highlight>INSTITUTIONAL_GRADE_DELIVERY</highlight>.",
+    "types": {
+      "success": "SUCCESS",
+      "alert": "ALERT",
+      "info": "INFORMATION"
+    },
+    "priorities": {
+      "high": "HIGH",
+      "critical": "CRITICAL",
+      "medium": "MEDIUM"
+    },
+    "mock": {
+      "prediction_success": "SYNC_PREDICTION_HIT",
+      "prediction_msg": "YOUR POOL FOR THE MATCH {match} HAS BEEN VALIDATED. +5 POINTS ADDED TO YOUR EQUITY.",
+      "new_signal": "NEW_ALPHA_SIGNAL_DETECTED",
+      "new_signal_msg": "A VALUE BET HAS BEEN DETECTED IN {league} ({match}). MODEL CONFIDENCE: {confidence}%.",
+      "closing_imminent": "IMMINENT_POOL_CLOSURE",
+      "closing_msg": "ONLY {hours} HOURS LEFT FOR THE '{name}' POOL CLOSURE. COMPLETE YOUR PICKS TO AVOID PENALTY."
+    },
+    "time": {
+      "ago": "{time} AGO"
+    }
+  },
+  "tracker": {
+    "badge": "Tracker System v3",
+    "audit_badge": "Metric Audit",
+    "title": "QUINIELA <primary>TRACKER</primary>",
+    "subtitle": "Total control of your performance. <elite>Bankroll Management</elite>, ROI analysis and real audit.",
+    "roi_consolidated": "Consolidated ROI",
+    "ia_accuracy": "IA Accuracy",
+    "stats": {
+      "total_picks": "Total Picks",
+      "wins_confirmed": "Confirmed Hits",
+      "net_profit": "Net Profit Units",
+      "audit_level": "Audit Level",
+      "alpha_elite": "Alpha Elite"
+    },
+    "history": {
+      "title": "Slip <primary>History</primary>",
+      "time_filter": "Time Filter:",
+      "last_month_cycle": "Last Monthly Cycle"
+    },
+    "export": {
+      "title": "Export Audit",
+      "desc": "Generate a high-fidelity PDF report to share your results.",
+      "button": "Generate Report"
+    }
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "hero": {
+    "badge": "ALPHA_ENGINE_v5.0 — NEURAL_SPORTS_INTELLIGENCE",
+    "title_line1": "PRECISIÓN_EN",
+    "title_line2": "CADA_MOVIMIENTO",
+    "subtitle": "INFRAESTRUCTURA DE DATOS ALPHA-GRADE PARA EL DOMINIO TOTAL DEL ANÁLISIS DEPORTIVO GLOBAL.",
+    "start_operations": "INICIAR_OPERACIONES",
+    "alpha_precision": "PRECISIÓN_ALPHA",
+    "data_per_second": "DATOS_X_SEGUNDO",
+    "sync_ok": "GLOBAL_TERMINAL_SINCRO_OK",
+    "institutional_est": "EST. 2024 — OZMAR_SPORT_INSTITUTIONAL"
+  },
+  "sections": {
+    "no_gambling": {
+      "title": "NO_GAMBLING",
+      "text": "OZMAR SPORT ES UNA PLATAFORMA DE ANÁLISIS ESTADÍSTICO Y PREDICCIONES IA. NO ENTREGAMOS PREMIOS NI GESTIONAMOS APUESTAS. INSTITUTIONAL GRADE DATA ONLY."
+    },
+    "technology": {
+      "infrastructure": "PREMIUM_INFRASTRUCTURE",
+      "title": "NUESTRA",
+      "title_highlight": "TECNOLOGÍA",
+      "description": "COMBINAMOS ESTADÍSTICA AVANZADA Y DEEP LEARNING PARA DOMINAR EL ANÁLISIS DEPORTIVO GLOBAL.",
+      "deep_learning": "DEEP LEARNING"
+    },
+    "matches": {
+      "live_stream": "LIVE_ANALYTICS_STREAM",
+      "title": "EVENTOS",
+      "title_highlight": "DESTACADOS",
+      "view_all": "VER_TODOS",
+      "internal": {
+        "badge": "Alpha Engine v4.0",
+        "title": "REAL-TIME",
+        "title_highlight": "PICKS",
+        "description": "Análisis institucional basado en Dixon-Coles xG y marcadores de volatilidad neuronal.",
+        "tabs": {
+          "all": "TODOS LOS MERCADOS",
+          "premier": "PREMIER",
+          "la_liga": "LA LIGA"
+        },
+        "no_data": "NO SE DETECTARON DATOS PARA LA SELECCIÓN ACTUAL",
+        "card": {
+          "pick_label": "PICK RECOMENDADO",
+          "pending": "PENDIENTE",
+          "odds_label": "CUOTA ALPHA",
+          "analysis_ready": "ANÁLISIS LISTO",
+          "sync_ok": "SINCRO EN VIVO",
+          "details": "DETALLES"
+        }
+      }
+    },
+    "world_cup": {
+      "alpha_ready": "MUNDIAL_2026_ALPHA_READY",
+      "title_line1": "WORLD",
+      "title_line2": "CUP",
+      "description": "ACCESO ANTICIPADO A LA INFRAESTRUCTURA DE QUINIELAS PRIVADAS Y PROYECCIONES IA PARA EL MÁXIMO EVENTO GLOBAL.",
+      "enter_vault": "ENTRAR_A_LA_BÓVEDA",
+      "description_highlight": "QUINIELAS PRIVADAS"
+    },
+    "features": {
+      "title": "TECNOLOGÍA DE VANGUARDIA",
+      "items": {
+        "dixon": {
+          "title": "Dixon-Coles Engine",
+          "description": "Algoritmos estadísticos avanzados que modelan la fuerza ofensiva y defensiva de cada equipo.",
+          "badge": "CORE ENGINE"
+        },
+        "xg": {
+          "title": "Análisis de xG Pro",
+          "description": "Goles esperados basados en la calidad de las ocasiones, no solo en la suerte del marcador.",
+          "badge": "PREMIUM DATA"
+        },
+        "ev": {
+          "title": "+EV Alpha Strategy",
+          "description": "Identificamos cuotas mal puestas comparando nuestra probabilidad interna vs el mercado.",
+          "badge": "PRO SIGNALS"
+        },
+        "sync": {
+          "title": "Neural Sync Feed",
+          "description": "Conexión directa con APIs de ultra-baja latencia para eventos en milisegundos.",
+          "badge": "HIGH VELOCITY"
+        },
+        "bot": {
+          "title": "AI Telegram Bot",
+          "description": "Recibe notificaciones inmediatas cuando la IA detecta una oportunidad de alto valor.",
+          "badge": "REAL-TIME BOT"
+        },
+        "portfolio": {
+          "title": "Alpha Portfolio",
+          "description": "Gestión automatizada de bankroll para asegurar la sostenibilidad de tus inversiones.",
+          "badge": "RISK MGMT"
+        }
+      }
+    },
+    "services": {
+      "portfolio": "ALPHA_SERVICE_PORTFOLIO",
+      "title": "SERVICIOS",
+      "title_highlight": "ÉLITE",
+      "badge": "SOLUCIONES ALPHA v4.0",
+      "uptime": "SYSTEM UPTIME",
+      "sync_status": "99.98% REAL-TIME SYNC",
+      "request_access": "SOLICITAR ACCESO",
+      "active_system": "SISTEMA ACTIVO",
+      "protocol": "ENCRYPTION PROTOCOL",
+      "nodes": "GLOBAL NODES",
+      "locations": "12 EDGE LOCATIONS ACTIVE",
+      "tagline": "OZMAR SPORT • INFRAESTRUCTURA DE ALTO RENDIMIENTO",
+      "items": {
+        "predictions": {
+          "title": "PREDICCIONES IA",
+          "description": "Algoritmos de Dixon-Coles procesando más de 50,000 puntos de datos por partido.",
+          "features": ["XG REAL-TIME", "PROBABILIDAD DE VALOR", "OPTIMIZADOR DE CUOTAS"]
+        },
+        "quinielas": {
+          "title": "QUINIELAS PRO",
+          "description": "Crea y gestiona torneos privados con liquidación automática y estadísticas avanzadas.",
+          "features": ["TORNEOS PRIVADOS", "ESTADÍSTICAS EN VIVO", "SISTEMA DE PUNTOS IA"]
+        },
+        "bankroll": {
+          "title": "GESTIÓN DE BANKROLL",
+          "description": "Herramientas institucionales para el control de riesgo y maximización de beneficios.",
+          "features": ["CRITERIO DE KELLY", "CONTROL DE DRAWDOWN", "REPORTES MENSUALES"]
+        }
+      }
+    },
+    "standings": {
+      "title": "POSICIONES_GLOBALES",
+      "title_main": "LIVE",
+      "title_main_highlight": "TABLES",
+      "update_frequency": "SISTEMA_DE_ACTUALIZACIÓN_FRECUENCIA_ALTA",
+      "table": {
+        "rank": "#",
+        "team": "EQUIPO",
+        "played": "PJ",
+        "win": "V",
+        "draw": "E",
+        "lose": "D",
+        "points": "PTS"
+      },
+      "sidebar": {
+        "top_scorers": "MÁXIMOS GOLEADORES",
+        "zone_markers": "MARCADORES DE ZONA",
+        "champions": "Champions League",
+        "europa": "Europa League",
+        "relegation": "Zona de Descenso",
+        "neural_prediction": "El motor neuronal predice una probabilidad del {prob}% de que {team} mantenga el título basado en proyecciones de volatilidad."
+      }
+    },
+    "pricing": {
+      "alpha_level": "ALPHA_LEVEL_ACCESS",
+      "title": "PLANES",
+      "title_highlight": "ÉLITE",
+      "description": "ELIGE TU NIVEL DE INTEGRACIÓN CON EL SISTEMA ALPHA.",
+      "badge": "SEGURIDAD ALPHA v4.0",
+      "title_pricing": "PLANES DE ALTO RENDIMIENTO",
+      "subtitle": "Invierte en inteligencia algorítmica, no en el azar.",
+      "most_popular": "MÁS SOLICITADO",
+      "per_month": "/mes",
+      "footer_info": "SISTEMA DE PAGO CIFRADO • GARANTÍA DE SATISFACCIÓN ALPHA • 256-BIT SSL",
+      "plans": {
+        "free": {
+          "name": "FREE",
+          "description": "Para entusiastas que empiezan a explorar el motor Alpha.",
+          "cta": "REGÍSTRATE GRATIS",
+          "features": [
+            "Predicciones 1X2 diarias",
+            "Marcadores en tiempo real",
+            "Acceso al canal público",
+            "Auditoría básica"
+          ]
+        },
+        "pro": {
+          "name": "PRO",
+          "description": "El estándar de oro para apostadores serios.",
+          "cta": "EMPEZAR PLAN PRO",
+          "features": [
+            "Value Bets (+EV) en directo",
+            "Análisis Dixon-Coles completo",
+            "Alertas Neural Sync Telegram",
+            "Top Picks de alta confianza",
+            "Sin anuncios"
+          ]
+        },
+        "expert": {
+          "name": "EXPERT",
+          "description": "Inversión deportiva de alto nivel y baja latencia.",
+          "cta": "SOLICITAR ACCESO",
+          "features": [
+            "Todo lo del Plan Pro",
+            "Deep AI Analysis detallado",
+            "API Access (Read-only)",
+            "Historial completo CSV",
+            "Soporte prioritario 24/7"
+          ]
+        }
+      }
+    },
+    "proof": {
+      "badge": "AUDITORÍA INMUTABLE v4.0",
+      "title": "TRANSPARENCIA",
+      "title_highlight": "AL LÍMITE ALGORÍTMICO",
+      "description": "Cada predicción se registra en tiempo real. No borramos datos, no manipulamos historiales. Nuestra ventaja competitiva es la precisión estadística verificable.",
+      "roi_label": "ROI ACUMULADO (30D)",
+      "winrate_label": "WIN RATE 1X2",
+      "projected_label": "PROYECTADO 30D",
+      "on_chain_label": "VERIFICADO ON-CHAIN",
+      "verification_hash": "HASH DE VERIFICACIÓN",
+      "real_time_feed": "REAL-TIME DATA FEED",
+      "engine_evolution": "ALPHA ENGINE EVOLUTION",
+      "status_synced": "STATUS: SINCRO",
+      "status_live": "EN VIVO",
+      "encryption_active": "ENCRYPTION ACTIVE",
+      "verified_network": "RED VERIFICADA",
+      "source": "FUENTE: BASE DE DATOS OZMAR ALPHA • AUDITADO: {date}"
+    },
+    "ads": {
+      "alt": "Anuncio patrocinado",
+      "badge": "CONTENIDO PROMOCIONADO",
+      "partnership": "PARTNERSHIP ALPHA v4.0",
+      "access_button": "ACCEDER AL MOTOR PARTNER",
+      "slot_id": "SLOT ID",
+      "encryption": "ENCRIPTACIÓN",
+      "verified_network": "OZMAR SPORT • RED DE PUBLICIDAD DE SOCIOS VERIFICADA"
+    },
+    "register": {
+      "badge": "AUTENTICACIÓN DE NIVEL ÉLITE",
+      "title": "ÚNETE A LA",
+      "title_highlight": "RED",
+      "subtitle": "Acceso Beta + Validación de Motor Neuronal v4.0",
+      "fields": {
+        "full_name": "Nombre Completo",
+        "full_name_placeholder": "NOMBRE DEL OPERADOR",
+        "username": "Usuario",
+        "username_placeholder": "USUARIO_01",
+        "email": "Email de Acceso",
+        "email_placeholder": "OPERADOR@ELITE.SYSTEM",
+        "password": "Clave Secreta",
+        "confirm_password": "Confirmar Clave",
+        "password_placeholder": "********"
+      },
+      "submit": "INICIALIZAR ACCESO",
+      "submitting": "SINCRONIZANDO...",
+      "success_title": "ACCESO CONCEDIDO",
+      "success_subtitle": "Inicializando entorno de terminal predictiva...",
+      "already_deployed": "¿YA ESTÁS DESPLEGADO?",
+      "establish_session": "ESTABLECER SESIÓN",
+      "validation": {
+        "name_short": "El nombre es demasiado corto",
+        "username_short": "El usuario debe tener al menos 3 caracteres",
+        "email_invalid": "Email inválido",
+        "password_short": "La contraseña debe tener al menos 8 caracteres",
+        "passwords_mismatch": "Las contraseñas no coinciden",
+        "register_error": "Error al registrar usuario. Inténtalo de nuevo."
+      }
+    }
+  },
+  "home": {
+    "no_gambling": {
+      "title": "NO_APUESTAS",
+      "description": "OZMAR SPORT ES UNA PLATAFORMA DE ANÁLISIS ESTADÍSTICO Y PREDICCIONES IA. NO ENTREGAMOS PREMIOS NI GESTIONAMOS APUESTAS. SOLO DATOS DE GRADO INSTITUCIONAL."
+    },
+    "technology": {
+      "badge": "INFRAESTRUCTURA_PREMIUM",
+      "title": "NUESTRA",
+      "title_highlight": "TECNOLOGÍA",
+      "description": "COMBINAMOS ESTADÍSTICA AVANZADA Y DEEP LEARNING PARA DOMINAR EL ANÁLISIS DEPORTIVO GLOBAL.",
+      "deep_learning": "DEEP LEARNING"
+    },
+    "matches": {
+      "badge": "FLUJO_DE_ANÁLISIS_EN_VIVO",
+      "title": "EVENTOS",
+      "title_highlight": "DESTACADOS",
+      "view_all": "VER_TODOS"
+    },
+    "world_cup": {
+      "badge": "MUNDIAL_2026_ALPHA_LISTO",
+      "title_1": "WORLD",
+      "title_2": "CUP",
+      "description": "ACCESO ANTICIPADO A LA INFRAESTRUCTURA DE QUINIELAS PRIVADAS Y PROYECCIONES IA PARA EL MÁXIMO EVENTO GLOBAL.",
+      "cta": "ENTRAR_A_LA_BÓVEDA"
+    },
+    "services": {
+      "badge": "PORTAFOLIO_DE_SERVICIOS_ALPHA",
+      "title": "SERVICIOS",
+      "title_highlight": "ÉLITE"
+    },
+    "standings": {
+      "title": "POSICIONES_GLOBALES",
+      "badge": "SISTEMA_DE_ACTUALIZACIÓN_FRECUENCIA_ALTA"
+    },
+    "pricing": {
+      "badge": "ACCESO_NIVEL_ALPHA",
+      "title": "PLANES",
+      "title_highlight": "ÉLITE",
+      "description": "ELIGE TU NIVEL DE INTEGRACIÓN CON EL SISTEMA ALPHA."
+    }
+  },
+  "footer": {
+    "service_nodes": "NODOS_DE_SERVICIO",
+    "technical_support": "SOPORTE_TÉCNICO",
+    "legal_protocol": "PROTOCOLO_LEGAL",
+    "terms": "TÉRMINOS_Y_CONDICIONES",
+    "privacy": "POLÍTICA_DE_PRIVACIDAD",
+    "compliance": "CUMPLIMIENTO_AES-256",
+    "description": "Ozmar Sport es tu mejor fuente de recursos para estadísticas como goles, Más de 2.5/Menos de 2.5, Descanso/Final, estadísticas en directo y mucho más. Si tienes alguna pregunta o feedback, no dudes en contactarnos.",
+    "categories": {
+      "stats": "Estadísticas",
+      "more": "Más",
+      "follow": "Síguenos"
+    },
+    "links": {
+      "over_under": "Más de / Menos de Goles",
+      "btts": "Estadísticas BTTS",
+      "corners": "Estadísticas de Córners",
+      "correct_score": "Marcador Correcto",
+      "yesterday": "Resultados de Ayer",
+      "tomorrow": "Partidos de Mañana",
+      "api": "API de Datos IA (JSON)",
+      "predictions": "Predicciones",
+      "contact": "Contáctanos",
+      "about": "Sobre Nosotros",
+      "help": "Ayuda",
+      "privacy_policy": "Política de Privacidad",
+      "world_cup": "MUNDIAL_2026_ELITE",
+      "predictions_ia": "PREDICCIONES_ALPHA_IA",
+      "bankroll_strategy": "ESTRATEGIA_DE_BANKROLL",
+      "value_bets": "TERMINAL_VALUE_BETS"
+    },
+    "data_provider": "Datos proporcionados por",
+    "copyright": "© {year} OZMAR SPORT DEPORTES. ANÁLISIS DE GRADO INSTITUCIONAL. TODOS LOS DERECHOS RESERVADOS.",
+    "powered_by": "IMPULSADO POR DIXON-COLES_v5.0"
+  },
+  "news_slider": {
+    "system_sync": "SINCRONIZACIÓN DE SISTEMA ACTIVA",
+    "engine_version": "MOTOR v4.0",
+    "latency": "LATENCIA: 0.4ms",
+    "item1": {
+      "title": "ALGORITMO ALPHA v5.0 LIVE",
+      "excerpt": "NUESTRA RED NEURONAL HA SIDO ACTUALIZADA CON LOS ÚLTIMOS DATOS DE LA PREMIER LEAGUE. PRECISIÓN AUMENTADA EN UN 12.5% PARA EL TIER ELITE.",
+      "cta": "INICIAR ANÁLISIS",
+      "badge": "ACTUALIZACIÓN_SISTEMA"
+    },
+    "item2": {
+      "title": "PROYECCIÓN MUNDIAL 2026",
+      "excerpt": "INICIAMOS LA FASE DE PRUEBAS PARA EL SIMULADOR DE GRUPOS DEL MUNDIAL. SÉ PARTE DEL GRUPO DE ACCESO ANTICIPADO ALPHA.",
+      "cta": "EXPLORAR BÓVEDA",
+      "badge": "CAMINO_A_2026"
+    }
+  }
+}

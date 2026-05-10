@@ -31,7 +31,7 @@ export default function InsightsClient({ initialMetrics, initialChartData, user 
     if (chartData && chartData.length > 0) {
       try {
         // Usamos ruta relativa exacta para evitar fallos de resolución de Webpack
-        const worker = new Worker(new URL('../../../../../lib/workers/analytics.worker.ts', import.meta.url));
+        const worker = new Worker(new URL('../../../../lib/workers/analytics.worker.ts', import.meta.url));
         
         worker.onmessage = (e) => {
           setRiskMetrics(e.data);
@@ -76,8 +76,8 @@ export default function InsightsClient({ initialMetrics, initialChartData, user 
   const stats = [
     { label: t('win_rate'), value: `${metrics?.win_rate ?? 0}%`, icon: <Target size={14}/>, trend: '+2.4%' },
     { label: t('roi'), value: `+${metrics?.roi ?? 0}%`, icon: <TrendingUp size={14}/>, trend: '+1.8%' },
-    { label: 'Sharpe Ratio', value: riskMetrics.sharpe.toString(), icon: <BarChart3 size={14}/>, trend: 'Optimal' },
-    { label: 'Max Drawdown', value: `-${riskMetrics.maxDrawdown}u`, icon: <AlertCircle size={14}/>, trend: 'Controlled' },
+    { label: t('sharpe_ratio'), value: riskMetrics.sharpe.toString(), icon: <BarChart3 size={14}/>, trend: 'Optimal' },
+    { label: t('max_drawdown'), value: `-${riskMetrics.maxDrawdown}u`, icon: <AlertCircle size={14}/>, trend: 'Controlled' },
   ];
 
   return (
@@ -86,10 +86,10 @@ export default function InsightsClient({ initialMetrics, initialChartData, user 
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-[#1D9E75] flex items-center justify-center text-slate-950 font-black italic text-2xl font-bebas">
+              <div className="w-12 h-12 bg-primary flex items-center justify-center text-slate-950 font-black italic text-2xl font-bebas">
                 AI
               </div>
-              <h1 className="text-5xl font-black text-white italic tracking-tighter uppercase font-bebas">
+              <h1 className="text-5xl font-black text-slate-100 italic tracking-tighter uppercase font-bebas">
                 {t('page_title')}
               </h1>
            </div>
@@ -107,8 +107,8 @@ export default function InsightsClient({ initialMetrics, initialChartData, user 
                onClick={() => setPeriod(p)}
                className={`rounded-none text-[10px] font-black uppercase tracking-widest px-4 h-9 ${
                  period === p 
-                    ? 'bg-[#1D9E75] text-slate-950 hover:bg-[#1D9E75]' 
-                    : 'text-slate-500 hover:text-white'
+                    ? 'bg-primary text-slate-950 hover:bg-primary' 
+                    : 'text-slate-500 hover:text-slate-100'
                }`}
              >
                {t(`periods.${p}`)}
@@ -125,11 +125,11 @@ export default function InsightsClient({ initialMetrics, initialChartData, user 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.1 }}
-              className="bg-slate-900/50 p-6 border border-slate-900 relative group overflow-hidden"
+              className="bg-slate-900/50 p-6 border border-border relative group overflow-hidden"
             >
               <div className="flex justify-between items-start mb-4">
                  <span className="text-slate-500 text-[10px] font-black uppercase tracking-[0.2em]">{stat.label}</span>
-                 <div className="text-[#1D9E75] opacity-50 group-hover:opacity-100 transition-opacity">
+                 <div className="text-primary opacity-50 group-hover:opacity-100 transition-opacity">
                     {stat.icon}
                  </div>
               </div>
@@ -147,8 +147,8 @@ export default function InsightsClient({ initialMetrics, initialChartData, user 
       {/* 🟢 Insights Section */}
       <section>
          <h3 className="text-xs font-black text-slate-500 uppercase tracking-[0.3em] mb-6 flex items-center gap-2">
-            <div className="w-1.5 h-1.5 bg-[#1D9E75] rounded-full"/>
-            AI Smart Insights
+            <div className="w-1.5 h-1.5 bg-primary rounded-full"/>
+            {t('ai_smart_insights')}
          </h3>
          <InsightCards userMetrics={metrics} />
       </section>
@@ -157,8 +157,8 @@ export default function InsightsClient({ initialMetrics, initialChartData, user 
       <section>
          <div className="flex items-center justify-between mb-6">
             <h3 className="text-xs font-black text-slate-500 uppercase tracking-[0.3em] flex items-center gap-2">
-                <div className="w-1.5 h-1.5 bg-[#1D9E75] rounded-full"/>
-                Análisis de Tendencia
+                <div className="w-1.5 h-1.5 bg-primary rounded-full"/>
+                {t('trend_analysis')}
             </h3>
          </div>
 
@@ -175,12 +175,12 @@ export default function InsightsClient({ initialMetrics, initialChartData, user 
       <section className="grid lg:grid-cols-2 gap-8">
           <div className="bg-slate-900/30 p-8 border border-slate-900 border-dashed flex flex-col items-center justify-center min-h-[300px]">
              <Calendar className="text-slate-800 mb-4" size={40} />
-             <span className="text-[10px] font-black text-slate-700 uppercase tracking-widest">Calendario de Actividad (Próximamente)</span>
+             <span className="text-[10px] font-black text-slate-700 uppercase tracking-widest">{t('activity_calendar_coming_soon')}</span>
           </div>
 
           <div className="bg-slate-900/30 p-8 border border-slate-900 border-dashed flex flex-col items-center justify-center min-h-[300px]">
              <BarChart3 className="text-slate-800 mb-4" size={40} />
-             <span className="text-[10px] font-black text-slate-700 uppercase tracking-widest">Atribución de Factores (Próximamente)</span>
+             <span className="text-[10px] font-black text-slate-700 uppercase tracking-widest">{t('factor_attribution_coming_soon')}</span>
           </div>
       </section>
     </div>

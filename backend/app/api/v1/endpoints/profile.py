@@ -8,30 +8,36 @@ from app.services.profile_service import get_user_metrics, get_roi_history, gene
 from app.schemas.profile import UserProfileResponse, ROIDataPoint
 from fastapi.responses import Response
 from datetime import datetime
+from app.schemas.responses import ApiResponse
 
 router = APIRouter()
 
-@router.get("/profile", response_model=UserProfileResponse)
+@router.get("/profile", response_model=ApiResponse[UserProfileResponse])
 async def get_profile(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db)
 ):
     """Obtiene el perfil extendido con métricas de rendimiento."""
+    # Cargamos bankroll settings explícitamente para evitar problemas async con relaciones
+    from app.models.bankroll import UserBankrollSettings
+    br_res = await db.execute(select(UserBankrollSettings).where(UserBankrollSettings.user_id == current_user.id))
+    br_settings = br_res.scalar_one_or_none()
+    
     metrics = await get_user_metrics(db, current_user.id)
-    return UserProfileResponse(
+    return ApiResponse(data=UserProfileResponse(
         user_id=str(current_user.id),
         email=current_user.email,
         display_name=f"{current_user.first_name or ''} {current_user.last_name or ''}".strip() or current_user.username,
         bankroll_settings={
             "unit": "u", 
             "currency": "Units",
-            "total": float(current_user.bankroll_settings.total_bankroll) if current_user.bankroll_settings else 100.0
+            "total": float(br_settings.total_bankroll) if br_settings else 100.0
         },
         metrics=metrics,
         created_at=current_user.created_at.isoformat()
-    )
+    ))
 
-@router.get("/roi-history", response_model=list[ROIDataPoint])
+@router.get("/roi-history", response_model=ApiResponse[list[ROIDataPoint]])
 async def get_roi_history_api(
     period: str = Query("30d", regex="^(7d|30d|90d|1y)$"),
     current_user: User = Depends(get_current_user),
@@ -39,7 +45,8 @@ async def get_roi_history_api(
 ):
     """Historial de ROI para gráficos."""
     days_map = {"7d": 7, "30d": 30, "90d": 90, "1y": 365}
-    return await get_roi_history(db, current_user.id, days_map[period])
+    history = await get_roi_history(db, current_user.id, days_map[period])
+    return ApiResponse(data=history)
 
 @router.get("/picks/export")
 async def export_picks_csv_api(

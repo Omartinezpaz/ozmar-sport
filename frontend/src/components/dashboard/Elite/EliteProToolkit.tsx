@@ -1,18 +1,22 @@
 import { Clock, Swords, Users } from 'lucide-react';
 import { EliteToolLink } from '@/components/dashboard/Elite/EliteToolLink';
+import { useT, useLocale } from '@/hooks/useTranslations';
 
 export function EliteProToolkit() {
+  const t = useT('dashboard');
+  const { getLocalizedPath } = useLocale();
+
   return (
     <div className="space-y-10">
       <div className="flex items-center justify-between px-2">
-        <h3 className="elite-label opacity-40 uppercase tracking-[0.4em]">Herramientas Elite</h3>
-        <div className="h-px flex-1 ml-6 bg-slate-950/10 dark:bg-white/5" />
+        <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-muted-foreground">{t('toolkit.title')}</h3>
+        <div className="h-px flex-1 ml-6 bg-border" />
       </div>
       <div className="grid grid-cols-1 gap-6">
         {[
-          { href: "/dashboard/analytics/h2h", icon: Swords, title: "Analizador H2H", sub: "Comparativa Profunda" },
-          { href: "/dashboard/analytics", icon: Clock, title: "Modelo de Timing", sub: "Motor de Momentum" },
-          { href: "/dashboard/analytics/players", icon: Users, title: "Impacto Jugadores", sub: "Análisis de Bajas" },
+          { href: getLocalizedPath("/dashboard/analytics/h2h"), icon: Swords, title: t('toolkit.h2h.title'), sub: t('toolkit.h2h.sub') },
+          { href: getLocalizedPath("/dashboard/analytics"), icon: Clock, title: t('toolkit.timing.title'), sub: t('toolkit.timing.sub') },
+          { href: getLocalizedPath("/dashboard/analytics/players"), icon: Users, title: t('toolkit.impact.title'), sub: t('toolkit.impact.sub') },
         ].map((tool, idx) => (
           <EliteToolLink key={idx} {...tool} index={idx} />
         ))}

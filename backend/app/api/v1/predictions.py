@@ -197,8 +197,9 @@ async def get_match_prediction(
         raise HTTPException(status_code=404, detail="Partido no encontrado")
 
     # 2. Generar predicción del motor
-    pred = get_ensemble_prediction(
-        match_id=str(match_id), 
+    pred = await get_ensemble_prediction(
+        db=db,
+        match_id=match_id, 
         user_tier=getattr(current_user, 'tier', 'free')
     )
     

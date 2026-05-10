@@ -1,0 +1,312 @@
+{
+  "sidebar": {
+    "title": "OZMAR <elite>ADMIN</elite>",
+    "unit": "CENTRAL_CONTROL_UNIT",
+    "menu": {
+      "dashboard": "Control Central",
+      "audit": "Auditoría",
+      "cms": "Contenido",
+      "financial": "Finanzas",
+      "users": "Usuarios",
+      "system": "Sistema",
+      "notifications": "Notificaciones"
+    },
+    "public_site": "Sitio Público",
+    "logout": "Cerrar Sesión"
+  },
+  "layout": {
+    "loading": "Verificando_Sistema...",
+    "title": "OZMAR <span class=\"text-primary italic\">ADMIN</span>"
+  },
+  "header": {
+    "active_session": "SESIÓN_ACTIVA"
+  },
+  "cms": {
+    "form": {
+      "section_slug_label": "Slug de Sección",
+      "section_slug_placeholder": "ej. legal-notice",
+      "title_label": "Título",
+      "content_label": "Contenido (Markdown)",
+      "is_active_label": "Publicado",
+      "submit_button": "Guardar Cambios",
+      "success_message": "Contenido actualizado correctamente",
+      "error_message": "Error al actualizar el contenido"
+    },
+    "header": {
+      "subtitle": "Arquitectura de Contenido",
+      "title": "GESTIÓN <span class=\"text-primary italic\">VISUAL</span>",
+      "add_button": "Nuevo Bloque Dinámico",
+      "cancel_button": "Cancelar Creación"
+    },
+    "tabs": {
+      "blocks": "Bloques Activos",
+      "ads": "Publicidad",
+      "theme": "Apariencia"
+    },
+    "blocks": {
+      "configure_title": "Configurar Nuevo Bloque",
+      "empty": "No hay bloques dinámicos configurados",
+      "untitled": "Bloque sin título",
+      "status_active": "Activo",
+      "status_paused": "Pausado",
+      "configure_button": "Configurar",
+      "close_editor": "Cerrar Editor"
+    },
+    "theme": {
+      "title": "Identidad Visual",
+      "description": "Módulo de gestión de tokens, tipografía y paletas cromáticas en tiempo real.",
+      "restricted": "Acceso Restringido · Nivel Elite"
+    },
+    "toasts": {
+      "created": "Bloque creado correctamente",
+      "updated": "Cambios guardados",
+      "deleted": "Bloque desactivado",
+      "ad_updated": "Imagen de anuncio actualizada"
+    }
+  },
+  "notifications": {
+    "header": {
+      "subtitle": "Operaciones Masivas",
+      "title": "COMANDO <span class=\"text-primary italic\">VIP</span>",
+      "audience_estimated": "Audiencia Estimada",
+      "users": "USUARIOS"
+    },
+    "tabs": {
+      "broadcast": "Canal de Broadcast",
+      "audience": "Gestión de Audiencia"
+    },
+    "broadcast": {
+      "title": "Redactar Alerta Técnica",
+      "channel_label": "Canal de Despliegue",
+      "segmentation_label": "Segmentación de Audiencia",
+      "roles_target": "Roles Objetivo",
+      "telegram_filter": "Filtro Telegram",
+      "telegram_active_only": "Solo con Bot Activo",
+      "content_label": "Contenido del Protocolo (Markdown)",
+      "safe_mode": "Modo Escritura Seguro",
+      "deploy_button": "DESPLEGAR ALERTA",
+      "preview": {
+        "title": "Vista Previa en Terminal",
+        "bot_name": "OzmarSportsBot",
+        "verified": "Verificado",
+        "placeholder": "Redacta un mensaje para visualizar la interfaz final del suscriptor...",
+        "action_button": "Ejecutar Acción Vinculada"
+      }
+    },
+    "history": {
+      "title": "Historial",
+      "empty": "No hay envíos registrados",
+      "task": {
+        "progress": "Progreso",
+        "sent": "Enviados"
+      }
+    },
+    "audience": {
+      "title": "Suscriptores Activos",
+      "subtitle": "Base de datos de usuarios vinculados al bot de Telegram",
+      "total_linked": "Total Vinculados"
+    },
+    "confirm": {
+      "title": "Confirmar Despliegue",
+      "description": "Estás a punto de enviar una notificación masiva a <span class=\"text-primary font-bold\">{count} usuarios</span>. Esta acción no se puede deshacer y llegará instantáneamente a los dispositivos vinculados.",
+      "protocol": "Protocolo",
+      "preview_message": "Vista Previa del Mensaje",
+      "abort": "ABORTAR MISION",
+      "confirm": "CONFIRMAR Y DESPLEGAR"
+    },
+    "toasts": {
+      "empty_message": "El mensaje no puede estar vacío",
+      "success": "Envío masivo iniciado correctamente",
+      "error": "Error al iniciar el envío masivo"
+    }
+  },
+  "dashboard": {
+    "system_status": "Estado del Sistema",
+    "status_optimal": "Optimo",
+    "title": "CONTROL <span class=\"text-primary italic\">CENTRAL</span>",
+    "sync": "Sincronización",
+    "real_time_active": "Tiempo Real Activo",
+    "kpi": {
+      "total_users": "Usuarios Totales",
+      "active_quinielas": "Quinielas Activas",
+      "matches_today": "Partidos Hoy",
+      "telegram_links": "Vínculos Telegram"
+    },
+    "metrics": {
+      "title": "Métricas de Actividad",
+      "subtitle": "Últimas 24 Horas",
+      "placeholder": "Visualización de flujo en desarrollo"
+    },
+    "services": {
+      "title": "Salud de Servicios",
+      "items": {
+        "database": "Base de Datos",
+        "api_sync": "Sincronización API",
+        "compute_nodes": "Nodos de Cómputo",
+        "ai_engine": "IA Dixon-Coles"
+      },
+      "status_online": "Online"
+    }
+  },
+  "users": {
+    "header": {
+      "subtitle": "Control de Acceso",
+      "title": "GESTIÓN DE <span class=\"text-primary italic\">COMUNIDAD</span>",
+      "description": "Base de datos central de analistas verificados. Gestión de privilegios y flujos de suscripción alpha.",
+      "export_button": "Exportar Base de Datos"
+    },
+    "stats": {
+      "total_analysts": "Total Analistas",
+      "system_admins": "Admins Sistema",
+      "pro_members": "Miembros Pro",
+      "new_24h": "Nuevos (24h)"
+    },
+    "search": {
+      "placeholder": "Buscar analista por identidad o email...",
+      "active_sync": "Sincronización Activa"
+    },
+    "table": {
+      "title": "Inventario de Analistas",
+      "headers": {
+        "identity": "Identidad",
+        "contact": "Contacto",
+        "privileges": "Privilegios",
+        "plan": "Plan",
+        "actions": "Acciones"
+      },
+      "roles": {
+        "standard": "Standard",
+        "pro": "Pro Member",
+        "admin": "System Admin"
+      },
+      "encryption_status": "Cifrado Alpha OK",
+      "plan_label": "Elite Analyst"
+    },
+    "toasts": {
+      "role_updated": "Rol actualizado correctamente",
+      "role_error": "Error al actualizar el rol",
+      "export_success": "Exportación completada",
+      "export_error": "Error en exportación"
+    }
+  },
+  "audit": {
+    "header": {
+      "subtitle": "Inteligencia_Auditable",
+      "title": "PROOFS <span class=\"text-primary italic\">& TRACKS</span>",
+      "refresh": "Refrescar Auditoría",
+      "syncing": "Sincronizando..."
+    },
+    "kpis": {
+      "accuracy": {
+        "title": "Accuracy Global",
+        "desc": "Benchmark: >55% Real"
+      },
+      "brier": {
+        "title": "Brier Score",
+        "desc": "Ideal: <0.20 Error"
+      },
+      "calibration": {
+        "title": "Calibration",
+        "desc": "Confianza vs Real"
+      },
+      "pnl": {
+        "title": "Profit per Unit",
+        "desc": "ROI por selección"
+      }
+    },
+    "trends": {
+      "optimal": "Optimal",
+      "risk": "Risk"
+    },
+    "charts": {
+      "accuracy_evolution": "Evolución de Precisión",
+      "brier_vs_calibration": "Brier vs Calibración",
+      "benchmark": "BENCHMARK",
+      "brier": "Brier",
+      "calibration": "Calibración"
+    },
+    "outliers": {
+      "title": "Detección de Anomalías",
+      "subtitle": "Predicciones con desviación crítica",
+      "empty": "No hay anomalías detectadas en el ciclo actual",
+      "headers": {
+        "match": "Partido",
+        "pick": "Pick",
+        "real": "Real",
+        "brier": "Brier",
+        "calibration": "Calibration"
+      }
+    }
+  },
+  "financial": {
+    "loading": {
+      "title": "BOOTING_FINANCIAL_CORE",
+      "subtitle": "Sincronizando flujos transaccionales..."
+    },
+    "error": {
+      "data_link": "Error Crítico · Data Link Failure",
+      "sync_failure": "Fallo de Sincronización",
+      "retry": "Reintentar Conexión Alpha"
+    },
+    "header": {
+      "subtitle": "Inteligencia de Negocios",
+      "title": "REPORTE <span class=\"text-primary italic\">FINANCIERO</span>",
+      "description": "MONITOREO DE MRR, CONVERSIÓN Y MÉTRICAS DE CRECIMIENTO EN TIEMPO REAL. PROTOCOLO DE AUDITORÍA ALPHA ACTIVO.",
+      "daily": "Diario",
+      "semanal": "Semanal"
+    },
+    "kpis": {
+      "mrr": "MRR Estimado (USD)",
+      "premium": "Usuarios Premium",
+      "conversion": "Tasa de Conversión",
+      "total_users": "Total Usuarios"
+    },
+    "growth": {
+      "title": "Flujo de Adquisición",
+      "subtitle": "Nuevos usuarios vs conversiones pagas",
+      "total_users": "Total_Users",
+      "premium_conv": "Premium_Conv"
+    },
+    "status": {
+      "title": "Status: Operational",
+      "sync": "Backend_Sync",
+      "optimal": "Optimal",
+      "db_load": "Database_Load",
+      "low": "Low",
+      "cache": "Cache_Hit_Rate",
+      "high": "High",
+      "generated_at": "Sistema generado en: "
+    },
+    "funnel": {
+      "title": "Eficiencia del Embudo",
+      "global_cr": "Global_CR",
+      "target": "Target: 15%",
+      "recommendation": "La tasa de conversión actual se mantiene estable. Se recomienda activar campañas de retención para el cohorte Pro."
+    }
+  },
+  "system": {
+    "header": {
+      "subtitle": "Infraestructura Crítica",
+      "title": "NÚCLEO DEL <span class=\"text-primary italic\">SISTEMA</span>",
+      "global_status": "Estado Global",
+      "synchronized": "Sincronizado"
+    },
+    "queues": {
+      "title": "Colas de Trabajo",
+      "tasks": "Tareas"
+    },
+    "workers": {
+      "title": "Workers Activos"
+    },
+    "control": {
+      "title": "Control Manual",
+      "sync_scores": "Forzar Sincronización Marcadores",
+      "process_quinielas": "Procesar Quinielas Pendientes"
+    },
+    "logs": {
+      "title": "Registro de Operaciones",
+      "live": "Live Logs",
+      "waiting": "Esperando eventos..."
+    }
+  }
+}

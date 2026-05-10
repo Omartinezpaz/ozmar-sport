@@ -2,6 +2,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import { Sparkles, AlertTriangle, CheckCircle2, ChevronRight } from 'lucide-react';
 import { PredictionNarrative } from '@/types/predictions';
 
@@ -11,6 +12,8 @@ interface AINarrativeProps {
 }
 
 export const AINarrative = ({ narrative, isLoading }: AINarrativeProps) => {
+  const t = useTranslations('dashboard.ai_modal');
+
   if (isLoading) {
     return (
       <div className="space-y-4 animate-pulse">
@@ -48,7 +51,7 @@ export const AINarrative = ({ narrative, isLoading }: AINarrativeProps) => {
       <div className="grid grid-cols-1 gap-3">
         <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest flex items-center gap-2">
           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-          Factores Determinantes
+          {t('factors_title')}
         </p>
         <div className="flex flex-wrap gap-2">
           {narrative.key_factors.map((factor, i) => (
@@ -68,7 +71,7 @@ export const AINarrative = ({ narrative, isLoading }: AINarrativeProps) => {
       <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-500/5 border border-amber-500/10">
         <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
         <div>
-          <p className="text-[10px] font-bold text-amber-500 uppercase tracking-wider mb-1">Nota de Riesgo</p>
+          <p className="text-[10px] font-bold text-amber-500 uppercase tracking-wider mb-1">{t('risk_note_title')}</p>
           <p className="text-xs text-amber-500/70">{narrative.risk_warning}</p>
         </div>
       </div>

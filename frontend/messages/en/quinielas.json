@@ -7,5 +7,32 @@
   "leaderboard": "General leaderboard",
   "rules": "Game rules",
   "prizes": "Prizes",
-  "deadline": "Closes in: {time}"
+  "deadline": "Closes in: {time}",
+  "mundial2026": {
+    "title": "World Cup 2026",
+    "description": "Manage scores and organize your bets",
+    "signup_cta": "Enter the Vault",
+    "groups_title": "Active Groups",
+    "leaderboard_title": "Top Analysts",
+    "predict_button": "Register Scores"
+  },
+  "dashboard": {
+    "v4_system": "SYSTEM_POOLS_v4",
+    "operations_pool": "OPERATIONS_POOL",
+    "my_quinielas_header": "MY <italic>POOLS</italic>",
+    "my_quinielas_desc": "HISTORY OF PARTICIPATIONS, POINTS AND <elite>ELITE POSITIONING</elite>. REAL-TIME TRACKING.",
+    "calendar": "CALENDAR",
+    "no_entries_title": "YOU HAVEN'T ENTERED THE GAME YET",
+    "no_entries_desc": "POOLS OPEN EVERY MATCHDAY. SECURE YOUR SPOT IN THE NEXT PRIZE VAULT.",
+    "request_alerts": "REQUEST ALERTS",
+    "game_rules_alt": "GAME_RULES",
+    "global_quinielas": "GLOBAL <primary>POOLS</primary>",
+    "global_quinielas_desc": "OPEN POOLS FOR THE ENTIRE OZMAR COMMUNITY",
+    "active_pools_badge": "ACTIVE_POOLS",
+    "status_open": "OPEN",
+    "week_label": "WEEK_{week}",
+    "matches_count_label": "{count}_STRATEGIC_MATCHES",
+    "prize_pool_label": "ACCUMULATED_JACKPOT",
+    "honor_level": "HONOR_LEVEL"
+  }
 }

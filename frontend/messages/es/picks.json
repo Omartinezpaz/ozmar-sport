@@ -1,8 +1,18 @@
 {
-  "title": "Predicciones IA",
-  "subtitle": "Señales +EV verificadas con análisis xG y Kelly Criterion",
+  "title": "Picks <elite>Elite</elite> <br /> Neural Stake",
+  "subtitle": "Señales <highlight>+EV verificadas</highlight> con análisis xG y Kelly Criterion",
+  "sync_net": "Sincronizar Red",
   "free_limit": "Tienes {used}/{limit} picks disponibles hoy",
   "upgrade_cta": "Desbloquea picks ilimitados",
+  "tabs": {
+    "featured": "Destacados",
+    "pro_signals": "Señales Pro",
+    "full_strategy": "Estrategia Completa"
+  },
+  "metrics": {
+    "avg_winrate": "Winrate Promedio",
+    "roi_target": "Objetivo ROI"
+  },
   "confidence": {
     "alta": "Alta confianza",
     "media": "Confianza media",
@@ -10,5 +20,20 @@
   },
   "ev_label": "Valor esperado",
   "odds_label": "Cuota",
-  "view_analysis": "Ver análisis completo"
+  "view_analysis": "Ver análisis completo",
+  "cta": {
+    "badge": "Acceso VIP",
+    "title": "Domina el Juego",
+    "subtitle": "Únete a la <highlight>élite</highlight> de los inversores deportivos con nuestra IA.",
+    "button": "Empieza Ahora"
+  },
+  "empty": {
+    "title": "Sin Picks Disponibles",
+    "subtitle": "Vuelve más tarde para nuevas señales"
+  },
+  "engine_version": "NEURAL_STAKE_v5.0",
+  "algo_modeling": "MODELADO_ALGORÍTMICO",
+  "avg_winrate_val": "74.8%",
+  "roi_target_val": "+12.4%"
 }
+

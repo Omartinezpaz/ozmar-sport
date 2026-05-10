@@ -1,25 +1,19 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { authApi } from "@/lib/api";
-import { User } from "@/lib/types";
+import { User, RegisterData } from "@/lib/types";
 import Cookies from "js-cookie";
 
 interface AuthState {
   user: User | null;
   token: string | null;
   isLoading: boolean;
+  isHydrated: boolean;
+  setHydrated: () => void;
   login: (email: string, password: string) => Promise<void>;
   register: (data: RegisterData) => Promise<void>;
   logout: () => void;
   refreshUser: () => Promise<void>;
-}
-
-export interface RegisterData {
-  email: string;
-  username: string;
-  password: string;
-  first_name?: string;
-  last_name?: string;
 }
 
 export const useAuthStore = create<AuthState>()(
@@ -28,6 +22,9 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       token: null,
       isLoading: false,
+      isHydrated: false,
+
+      setHydrated: () => set({ isHydrated: true }),
       
       login: async (email: string, password: string) => {
         set({ isLoading: true });
@@ -110,6 +107,12 @@ export const useAuthStore = create<AuthState>()(
         }
       },
     }),
-    { name: "auth-storage", partialize: (state) => ({ token: state.token }) }
+    { 
+      name: "auth-storage", 
+      partialize: (state) => ({ token: state.token }),
+      onRehydrateStorage: () => (state) => {
+        state?.setHydrated();
+      }
+    }
   )
 );

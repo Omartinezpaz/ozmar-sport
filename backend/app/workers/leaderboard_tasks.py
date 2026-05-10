@@ -1,6 +1,6 @@
 import asyncio
 import logging
-from app.workers.celery_app import celery_app
+from celery import shared_task
 from app.database import async_session_maker
 from app.models.user import User
 from app.models.leaderboard import LeaderboardSnapshot, UserBadge
@@ -8,7 +8,7 @@ from sqlalchemy import select, func, desc
 
 logger = logging.getLogger(__name__)
 
-@celery_app.task(name="app.workers.leaderboard_tasks.refresh_global_stats")
+@shared_task(name="app.workers.leaderboard_tasks.refresh_global_stats")
 def refresh_global_stats():
     """
     Tarea periódica para calcular puntos, ROI y actualizar el ranking global.
@@ -23,7 +23,7 @@ def refresh_global_stats():
     asyncio.run(_run())
     return True
 
-@celery_app.task(name="app.workers.leaderboard_tasks.check_for_badges")
+@shared_task(name="app.workers.leaderboard_tasks.check_for_badges")
 def check_for_badges(user_id: int):
     """Verifica si un usuario merece nuevos badges tras liquidar un pick/quiniela."""
     async def _run():

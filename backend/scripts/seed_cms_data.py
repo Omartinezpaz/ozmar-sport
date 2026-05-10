@@ -7,7 +7,7 @@ from app.models.admin_content import AdminContentBlock, AdSlot
 
 async def seed_cms():
     async with async_session_maker() as session:
-        print("🌱 Seeding CMS data...")
+        print("Seeding CMS data...")
         
         # 1. Hero Slider
         hero_slider = AdminContentBlock(
@@ -98,7 +98,7 @@ async def seed_cms():
         session.add(top_ad)
         
         await session.commit()
-        print("✅ CMS data seeded successfully.")
+        print("CMS data seeded successfully.")
 
 if __name__ == "__main__":
     asyncio.run(seed_cms())

@@ -19,18 +19,19 @@ async def test_prediction(match_id: int):
     async with async_session_maker() as session:
         service = PredictionService()
         
-        # 1. Probar el motor híbrido directamente
+        # 1. Probar el motor hbrido directamente
+        from app.ai.features import FeatureEngineer
+        engineer = FeatureEngineer(session)
+        features = await engineer.build_match_features(match_id)
+        logger.info(f"📋 Features para match {match_id}: {features.to_dict()}")
+        
         engine = HybridEngine()
         logger.info("🧠 Motor Híbrido cargado.")
         
-        # Necesitamos probs de Poisson (mockeadas en poisson_engine por ahora)
-        from app.ml.poisson_engine import get_dixon_coles_probs
-        poisson_probs = get_dixon_coles_probs(str(match_id))
-        logger.info(f"📊 Probs Poisson: {poisson_probs}")
-        
-        # Obtener predicción XGBoost
-        xg_probs = engine.get_xgboost_prediction(str(match_id), poisson_probs)
-        logger.info(f"🤖 Probs XGBoost: {xg_probs}")
+        # Generar prediccin ensemble
+        prediction_res = await engine.get_ensemble_prediction(session, features, user_tier='elite')
+        logger.info(f"📊 Resultado Ensemble: {prediction_res.outcome} (Confianza: {prediction_res.confidence})")
+        logger.info(f"📈 Probabilidades: {prediction_res.probs}")
         
         # Probar el servicio completo (incluyendo narrativa con fallback)
         try:
@@ -48,9 +49,27 @@ async def test_prediction(match_id: int):
         except Exception as e:
             logger.error(f"❌ Error durante la predicción del servicio: {e}")
 
-if __name__ == "__main__":
-    match_id = 32 # El que encontramos en la DB
+async def get_valid_match_id():
+    from app.models.match import Match
+    from sqlalchemy import select
+    async with async_session_maker() as session:
+        stmt = select(Match.id).limit(1)
+        result = await session.execute(stmt)
+        return result.scalar()
+
+async def main():
+    target_match_id = None
     if len(sys.argv) > 1:
-        match_id = int(sys.argv[1])
+        target_match_id = int(sys.argv[1])
+    else:
+        logger.info("🔍 Buscando un match_id válido en la base de datos...")
+        target_match_id = await get_valid_match_id()
     
-    asyncio.run(test_prediction(match_id))
+    if target_match_id is None:
+        logger.error("❌ No se encontraron partidos en la base de datos.")
+        return
+
+    await test_prediction(target_match_id)
+
+if __name__ == "__main__":
+    asyncio.run(main())

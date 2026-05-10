@@ -44,3 +44,16 @@ export const useCompetitionMatches = (compId: number | undefined) => {
     enabled: !!compId,
   });
 };
+export const useMatches = (type: 'today' | 'live' = 'today') => {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ['matches', type],
+    queryFn: () => type === 'today' ? matchesApi.getToday() : matchesApi.getLive(),
+    refetchInterval: type === 'today' ? 60 * 1000 : 30 * 1000,
+  });
+
+  return {
+    matches: data,
+    isLoading,
+    error
+  };
+};

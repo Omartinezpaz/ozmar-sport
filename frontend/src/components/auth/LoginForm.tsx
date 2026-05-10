@@ -12,15 +12,35 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { AlertCircle, Loader2, Key, Mail, Eye, EyeOff, ArrowRight } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { useT } from "@/hooks/useTranslations";
 
-const loginSchema = z.object({
-  email: z.string().email("Email inválido"),
-  password: z.string().min(1, "La contraseña es requerida")
-});
+const getApiErrorMessage = (error: unknown, fallback: string, t: any): string => {
+  if (typeof error !== "object" || error === null) {
+    return fallback;
+  }
 
-type LoginValues = z.infer<typeof loginSchema>;
+  const maybeResponse = (error as { response?: { status?: number; data?: { detail?: unknown } } }).response;
+  if (maybeResponse?.status === 401) {
+    return t('login_form.error_auth');
+  }
+
+  const detail = maybeResponse?.data?.detail;
+  if (typeof detail === "string") {
+    return detail;
+  }
+
+  if (Array.isArray(detail) && detail.length > 0) {
+    const first = detail[0];
+    if (typeof first === "object" && first !== null && "msg" in first && typeof first.msg === "string") {
+      return first.msg;
+    }
+  }
+
+  return fallback;
+};
 
 export function LoginForm() {
+  const t = useT('auth');
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
   const login = useAuthStore((state) => state.login);
@@ -28,6 +48,13 @@ export function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect") || "/dashboard";
+
+  const loginSchema = z.object({
+    email: z.string().email(t('register_form.validation.email_invalid')),
+    password: z.string().min(1, t('register_form.validation.password_required'))
+  });
+
+  type LoginValues = z.infer<typeof loginSchema>;
 
   const {
     register: registerField,
@@ -42,24 +69,20 @@ export function LoginForm() {
     try {
       await login(values.email, values.password);
       router.push(redirect);
-    } catch (err: any) {
-      if (err?.response?.status === 401) {
-        setError("Credenciales incorrectas. Revisa tu email y contraseña.");
-      } else {
-        setError(err?.response?.data?.detail || "Ocurrió un error al iniciar sesión.");
-      }
+    } catch (err: unknown) {
+      setError(getApiErrorMessage(err, t('login_form.error_generic'), t));
     }
   };
 
   return (
-    <Card className="w-full max-w-md border-white/5 bg-background/40 backdrop-blur-2xl shadow-2xl rounded-[2.5rem] overflow-hidden">
+    <Card className="w-full max-w-md border-border bg-background/40 backdrop-blur-2xl shadow-2xl rounded-[2.5rem] overflow-hidden">
       <CardHeader className="space-y-2 pb-8 pt-10 text-center">
         <div className="mx-auto w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-2">
             <Key className="w-6 h-6 text-primary" />
         </div>
-        <CardTitle className="text-3xl font-black tracking-tighter uppercase">Iniciar Sesión</CardTitle>
+        <CardTitle className="text-3xl font-black tracking-tighter uppercase">{t('login_form.title')}</CardTitle>
         <CardDescription className="text-muted-foreground font-medium">
-          Bienvenido de nuevo a la central de inteligencia.
+          {t('login_form.description')}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6 pb-10">
@@ -72,13 +95,13 @@ export function LoginForm() {
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="email">Correo Electrónico</Label>
+            <Label htmlFor="email">{t('email')}</Label>
             <div className="relative">
                 <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
                     id="email"
                     type="email"
-                    placeholder="tu@email.com"
+                    placeholder={t('login_form.email_placeholder')}
                     className="pl-12"
                     {...registerField("email")}
                     disabled={isLoading}
@@ -89,9 +112,9 @@ export function LoginForm() {
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-                <Label htmlFor="password">Contraseña</Label>
+                <Label htmlFor="password">{t('password')}</Label>
                 <Link href="/forgot-password" title="Próximamente" className="text-[10px] font-black text-primary/60 hover:text-primary uppercase tracking-widest transition-colors">
-                    ¿Olvidaste tu contraseña?
+                    {t('forgot_password')}
                 </Link>
             </div>
             <div className="relative">
@@ -99,7 +122,7 @@ export function LoginForm() {
                 <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
-                    placeholder="••••••••"
+                    placeholder={t('login_form.password_placeholder')}
                     className="pl-12 pr-12"
                     {...registerField("password")}
                     disabled={isLoading}
@@ -120,11 +143,11 @@ export function LoginForm() {
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                  AUTENTICANDO...
+                  {t('login_form.submitting')}
                 </>
               ) : (
                 <>
-                  ENTRAR AL SISTEMA
+                  {t('login_form.submit_button')}
                   <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </>
               )}
@@ -132,11 +155,11 @@ export function LoginForm() {
           </div>
         </form>
 
-        <div className="text-center pt-4 border-t border-white/5">
+        <div className="text-center pt-4 border-t border-border">
           <p className="text-sm text-muted-foreground font-medium">
-            ¿Aún no tienes cuenta?{" "}
+            {t('login_form.no_account_prompt')}{" "}
             <Link href="/register" className="text-primary font-black hover:underline underline-offset-4">
-              Regístrate Gratis
+              {t('login_form.register_link')}
             </Link>
           </p>
         </div>

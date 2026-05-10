@@ -2,6 +2,7 @@
 import json
 import logging
 import httpx
+import psutil
 from typing import Dict
 from engine.config import ai_config
 
@@ -12,6 +13,8 @@ class LLMAnalyzer:
         self.base_url = ai_config.OLLAMA_HOST
         self.model = ai_config.OLLAMA_MODEL
         self.timeout = 60.0
+        self.MEM_THRESHOLD = 80.0
+        self.CPU_THRESHOLD = 75.0
 
     async def analyze(self, match_context: Dict, predictions: Dict) -> str:
         """Genera análisis narrativo profesional basado en datos duros."""
@@ -26,6 +29,14 @@ Estructura de respuesta (máx 3 párrafos):
 2. Justificación de la predicción basada en métricas.
 3. Riesgo/Valor de apuesta sugerido.
 """
+        # Protección de Recursos
+        mem = psutil.virtual_memory().percent
+        cpu = psutil.cpu_percent(interval=0.1)
+        
+        if mem > self.MEM_THRESHOLD or cpu > self.CPU_THRESHOLD:
+            logger.warning(f"⚠️ Saltando LLM en AI Engine: RAM {mem}% | CPU {cpu}%")
+            return "Análisis IA omitido por alta carga del sistema. Revisa estadísticas numéricas."
+
         try:
             async with httpx.AsyncClient(timeout=self.timeout) as client:
                 response = await client.post(

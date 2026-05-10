@@ -5,6 +5,7 @@ import { ThemeProvider } from "next-themes";
 import { useState } from "react";
 
 import { SessionManager } from "./SessionManager";
+import { FloatingQuiniela } from "./predictions/FloatingQuiniela";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient({
@@ -22,6 +23,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
         <SessionManager>
           {children}
+          <FloatingQuiniela />
         </SessionManager>
       </ThemeProvider>
     </QueryClientProvider>

@@ -1,8 +1,18 @@
 {
-  "title": "AI Picks",
-  "subtitle": "+EV signals verified with xG analysis and Kelly Criterion",
+  "title": "Picks <elite>Elite</elite> <br /> Neural Stake",
+  "subtitle": "Signals <highlight>+EV verified</highlight> with xG analysis and Kelly Criterion",
+  "sync_net": "Sync Network",
   "free_limit": "You have {used}/{limit} picks available today",
   "upgrade_cta": "Unlock unlimited picks",
+  "tabs": {
+    "featured": "Featured",
+    "pro_signals": "Pro Signals",
+    "full_strategy": "Full Strategy"
+  },
+  "metrics": {
+    "avg_winrate": "Avg Winrate",
+    "roi_target": "ROI Target"
+  },
   "confidence": {
     "alta": "High confidence",
     "media": "Medium confidence", 
@@ -10,5 +20,20 @@
   },
   "ev_label": "Expected value",
   "odds_label": "Odds",
-  "view_analysis": "View full analysis"
+  "view_analysis": "View full analysis",
+  "cta": {
+    "badge": "VIP Access",
+    "title": "Master the Game",
+    "subtitle": "Join the <highlight>elite</highlight> of sports investors with our AI.",
+    "button": "Get Started"
+  },
+  "empty": {
+    "title": "No Picks Available",
+    "subtitle": "Check back later for new signals"
+  },
+  "engine_version": "NEURAL_STAKE_v5.0",
+  "algo_modeling": "ALGORITHMIC_MODELING",
+  "avg_winrate_val": "74.8%",
+  "roi_target_val": "+12.4%"
 }
+

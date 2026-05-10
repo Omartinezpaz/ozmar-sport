@@ -1,17 +1,16 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { LucideIcon, ArrowUpRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useRevealAnimation } from '@/components/ui/PageTransition';
+import { useHydration } from '@/hooks/useHydration';
+import { useT } from '@/hooks/useTranslations';
 
 interface EliteStatsCardProps {
   title: string;
   value: string;
   icon: LucideIcon;
-  color: string;
-  bg: string;
   trend?: 'up' | 'down' | 'neutral';
   index?: number;
 }
@@ -20,62 +19,54 @@ export function EliteStatsCard({
   title, 
   value, 
   icon: Icon, 
-  color, 
-  bg, 
   trend,
-  index = 0 
+  index = 0
 }: EliteStatsCardProps) {
+  const t = useT('dashboard');
   const reveal = useRevealAnimation(index * 0.1);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydration();
 
   return (
     <motion.div 
       {...reveal}
-      className="elite-card-brutalist group !p-6 flex flex-col justify-between min-h-[160px] relative overflow-hidden"
+      whileHover={{ y: -4 }}
+      className="flex flex-col justify-between min-h-[200px] bg-card p-8 border border-border shadow-sm rounded-2xl hover:shadow-xl transition-all duration-300 group relative overflow-hidden"
     >
-      {/* Telemetry Background */}
-      <div className="absolute inset-0 elite-scanline opacity-10 pointer-events-none" />
-      <div className="absolute -top-4 -right-4 opacity-[0.05] group-hover:opacity-[0.15] transition-opacity group-hover:rotate-12 duration-500 pointer-events-none">
-        <Icon size={120} />
+      {/* Background Decorative Element */}
+      <div className="absolute -top-12 -right-12 opacity-[0.02] group-hover:opacity-[0.05] transition-opacity group-hover:rotate-12 duration-700 pointer-events-none text-primary">
+        <Icon size={180} />
       </div>
       
       <div className="relative z-10 flex items-start justify-between">
-        <div className={cn(
-          "w-12 h-12 flex items-center justify-center border-2 border-slate-950 dark:border-slate-800 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)] group-hover:shadow-none transition-all", 
-          bg
-        )}>
-          <Icon className={cn(color, "group-hover:scale-110 transition-transform")} size={22} />
+        <div className="w-14 h-14 flex items-center justify-center rounded-xl bg-muted border border-border group-hover:bg-primary/10 group-hover:border-primary/20 transition-all duration-500">
+          <Icon className="text-muted-foreground group-hover:text-primary group-hover:scale-110 transition-all duration-500" size={28} />
         </div>
         
-        <div className="flex flex-col items-end gap-2">
-          <div className="text-[8px] font-mono font-black text-muted-foreground/40 uppercase tracking-[0.2em]">
-            NODE_0x{mounted ? Math.random().toString(16).substring(2, 6).toUpperCase() : '----'}
-          </div>
-          {trend === 'up' && (
-            <div className="bg-emerald-500/10 text-emerald-500 px-2 py-1 border border-emerald-500/20 elite-heading text-[9px] flex items-center gap-1 shadow-[2px_2px_0px_0px_rgba(16,185,129,0.2)]">
-              +SISTEMA <ArrowUpRight size={10} />
+        {trend && (
+          <div className="flex flex-col items-end gap-2">
+            <div className={cn(
+              "px-3 py-1.5 rounded-lg border font-black font-bebas text-xs flex items-center gap-2",
+              trend === 'up' ? "bg-primary/10 text-primary border-primary/20" : "bg-red-50 text-red-600 border-red-100"
+            )}>
+              {trend === 'up' ? '+' : '-'}{Math.abs(12.4).toFixed(1)}% {trend === 'up' ? <ArrowUpRight size={14} /> : null}
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
-      <div className="relative z-10 mt-8 flex items-end justify-between">
-        <div>
-          <p className="elite-label mb-1 text-[9px] opacity-60 tracking-[0.2em]">{title}</p>
-          <h3 className="text-4xl elite-heading leading-none group-hover:text-primary transition-colors">{value}</h3>
-        </div>
-        <div className="text-right">
-          <div className="flex items-center gap-1.5 justify-end mb-1">
-            <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
-            <span className="text-[8px] font-mono text-primary/70 font-black tracking-widest">SYNC</span>
-          </div>
-          <span className="text-[9px] font-mono text-muted-foreground/40">{mounted ? (Math.random() * 10 + 5).toFixed(1) : '--.-'}ms</span>
+      <div className="relative z-10 mt-10">
+        <p className="text-[10px] font-black uppercase tracking-[0.4em] mb-2 text-muted-foreground">{title}</p>
+        <div className="flex items-end justify-between gap-4">
+           <h3 className="text-5xl font-black font-bebas leading-none tracking-tight text-foreground group-hover:text-primary transition-colors duration-500">{value}</h3>
+            <div className="flex items-center gap-2 px-3 py-1.5 border border-border bg-muted rounded-full">
+              <div className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse shadow-[0_0_8px_rgba(29,158,117,0.5)]" />
+              <span className="text-[8px] font-black uppercase tracking-widest text-muted-foreground">{t('stats_card.live_data')}</span>
+           </div>
         </div>
       </div>
+      
+      {/* Tactical Corner Accent */}
+      <div className="absolute bottom-0 right-0 w-12 h-12 bg-gradient-to-br from-transparent to-primary/[0.03] pointer-events-none" />
     </motion.div>
   );
 }

@@ -13,6 +13,25 @@ const fillRegistrationForm = async (page: Page, userData: {
 test.describe('🎯 Landing Page - Flujo de Conversión', () => {
   
   test.beforeEach(async ({ page }) => {
+    // Mock de estadísticas para el Hero
+    await page.route('**/api/v1/stats/track-record/public', async route => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          data: {
+            total_predictions: 150,
+            win_rate: 68.5,
+            roi: 12.4,
+            current_streak: 5,
+            recent_records: [
+              { id: 1, team_home: 'Arsenal', team_away: 'Chelsea', pick: '1', result: 'win', status: 'settled' }
+            ]
+          }
+        })
+      });
+    });
+
     await page.goto('/');
   });
 

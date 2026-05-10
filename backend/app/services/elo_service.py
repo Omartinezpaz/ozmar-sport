@@ -41,6 +41,10 @@ class EloService:
             logger.error(f"❌ No se pudieron cargar los equipos para el cálculo ELO del partido {match.id}")
             return
 
+        if match.score_home is None or match.score_away is None:
+            logger.warning(f"⚠️ No se puede calcular ELO para el partido {match.id}: Score es None ({match.score_home}-{match.score_away})")
+            return
+
         # 1. Determinar resultado real (S)
         # S = 1 (Victoria), 0.5 (Empate), 0 (Derrota)
         if match.score_home > match.score_away:

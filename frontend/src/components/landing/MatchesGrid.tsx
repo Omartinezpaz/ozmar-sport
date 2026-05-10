@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Trophy, Clock, Zap } from "lucide-react";
+import { Trophy } from "lucide-react";
+import { MatchCard } from "./MatchCard";
+import { motion, AnimatePresence } from "framer-motion";
+
+import { useTranslations } from "next-intl";
 
 interface Match {
   id: number;
@@ -15,10 +17,16 @@ interface Match {
   status: string;
   minute: number | null;
   scheduled_at: string;
-  competition: { name: string, emoji?: string, code: string };
+  competition: { name: string, emoji?: string, code: string, slug?: string };
   home_xg?: number;
   away_xg?: number;
-  prediction?: { pick: string, confidence: string, odds: number };
+  prediction?: { 
+    pick: string; 
+    confidence: string; 
+    market_odds_home: number; 
+    ev_value: number; 
+    is_value_bet: boolean;
+  };
 }
 
 export const MatchesGrid: React.FC = () => {
@@ -26,6 +34,7 @@ export const MatchesGrid: React.FC = () => {
   const [filter, setFilter] = useState("all");
   const [loading, setLoading] = useState(true);
   const [mounted, setMounted] = useState(false);
+  const t = useTranslations('landing.sections.matches.internal');
 
   useEffect(() => {
     setMounted(true);
@@ -35,7 +44,6 @@ export const MatchesGrid: React.FC = () => {
         const response = await fetch("/api/v1/matches/today");
         if (response.ok) {
           const json = await response.json();
-          // Filtrar partidos con competiciones desconocidas o incompletas
           const validMatches = json.data?.filter((m: any) => 
             m.competition && 
             m.competition.id !== 0
@@ -61,114 +69,62 @@ export const MatchesGrid: React.FC = () => {
 
   const filteredMatches = filter === "all" 
     ? matches 
-    : matches.filter(m => m.competition?.slug?.includes(filter) || m.competition?.name?.toLowerCase().includes(filter.replace('-', ' ')));
+    : matches.filter(m => (m.competition as any)?.slug?.includes(filter) || m.competition?.name?.toLowerCase().includes(filter.replace('-', ' ')));
 
   return (
-    <section className="py-24 bg-slate-50">
-      <div className="container max-w-[1400px] mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
-          <div className="space-y-2">
-            <h2 className="text-6xl font-black font-bebas text-slate-950 leading-none">RESULTADOS DEL DÍA</h2>
-            <p className="text-slate-500 font-barlow tracking-widest font-bold uppercase text-xs">
-              Seguimiento en tiempo real · Métricas Dixon-Coles xG
+    <section id="picks" className="py-32 overflow-x-hidden relative bg-slate-950">
+      {/* 🚀 Gamer Elite Tactical Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:60px_60px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+
+      <div className="container max-w-[1500px] mx-auto px-8 relative z-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-12 mb-24">
+          <div className="space-y-8">
+            <div className="inline-flex items-center gap-4 px-4 py-1.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
+              <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_12px_rgba(16,185,129,0.6)]" />
+              <span className="text-[10px] font-black text-emerald-500 uppercase tracking-[0.4em]">{t('badge')}</span>
+            </div>
+            <h2 className="text-7xl md:text-9xl font-black font-display text-white leading-[0.8] uppercase tracking-tighter">
+              {t('title')} <span className="text-emerald-500 italic">{t('title_highlight')}</span>
+            </h2>
+            <p className="text-slate-500 font-display font-black uppercase tracking-tight text-2xl lg:text-3xl max-w-2xl leading-none">
+              {t('description')}
             </p>
           </div>
           
-          <Tabs defaultValue="all" className="w-auto" onValueChange={setFilter}>
-            <TabsList className="bg-white border border-slate-200">
-              <TabsTrigger value="all">TODOS</TabsTrigger>
-              <TabsTrigger value="premier-league">PREMIER</TabsTrigger>
-              <TabsTrigger value="la-liga">LA LIGA</TabsTrigger>
-              <TabsTrigger value="champions-league">CHAMPIONS</TabsTrigger>
-            </TabsList>
-          </Tabs>
+          <div className="w-full lg:w-auto">
+            <Tabs defaultValue="all" className="w-full" onValueChange={setFilter}>
+              <TabsList className="bg-slate-900/80 p-2 border border-white/5 rounded-2xl h-20 backdrop-blur-2xl shadow-2xl">
+                <TabsTrigger value="all" className="rounded-xl px-12 data-[state=active]:bg-emerald-500 data-[state=active]:text-slate-950 text-slate-500 transition-all uppercase text-[12px] font-black tracking-[0.2em] h-full">{t('tabs.all')}</TabsTrigger>
+                <TabsTrigger value="premier-league" className="rounded-xl px-12 data-[state=active]:bg-emerald-500 data-[state=active]:text-slate-950 text-slate-500 transition-all uppercase text-[12px] font-black tracking-[0.2em] h-full">{t('tabs.premier')}</TabsTrigger>
+                <TabsTrigger value="la-liga" className="rounded-xl px-12 data-[state=active]:bg-emerald-500 data-[state=active]:text-slate-950 text-slate-500 transition-all uppercase text-[12px] font-black tracking-[0.2em] h-full">{t('tabs.la_liga')}</TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </div>
         </div>
 
         {loading ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3].map(i => <div key={i} className="h-48 bg-slate-200 animate-pulse rounded-3xl" />)}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+            {[1, 2, 3, 4, 5, 6].map(i => (
+              <div key={i} className="h-[400px] bg-slate-900/40 rounded-[2.5rem] border border-white/5 animate-pulse" />
+            ))}
           </div>
         ) : filteredMatches.length === 0 ? (
-          <div className="text-center py-20 bg-white border border-dashed border-slate-300 rounded-[2rem]">
-            <Trophy className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-            <p className="text-slate-400 font-bold uppercase tracking-widest text-sm">No hay partidos programados para esta liga hoy</p>
-          </div>
+          <motion.div 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }}
+            className="text-center py-48 bg-slate-900/20 backdrop-blur-sm border border-dashed border-white/10 rounded-[4rem]"
+          >
+            <Trophy className="w-24 h-24 text-slate-800 mx-auto mb-8 opacity-20" />
+            <p className="text-slate-500 font-display font-black uppercase tracking-[0.5em] text-xl">{t('no_data')}</p>
+          </motion.div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredMatches.map((match) => (
-              <Card key={match.id} className="group overflow-hidden border-slate-200 hover:border-[#1D9E75] transition-all hover:shadow-xl rounded-[2rem]">
-                <div className="bg-slate-950 p-4 flex justify-between items-center">
-                  <span className="text-[10px] font-black text-slate-400 tracking-widest uppercase flex items-center gap-2">
-                    {match.competition.emoji || "⚽"} {match.competition.name?.includes("Unknown") ? "OZMAR SPORTS ENGINE" : match.competition.name}
-                  </span>
-                  {match.status === "live" ? (
-                    <Badge className="bg-red-600 hover:bg-red-600 animate-pulse text-[9px] px-2 py-0">LIVE {match.minute}&apos;</Badge>
-                  ) : match.status === "finished" ? (
-                    <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Finalizado</span>
-                  ) : (
-                    <span className="text-[9px] font-bold text-[#1D9E75] uppercase tracking-widest flex items-center gap-1">
-                      <Clock className="w-3 h-3" /> {mounted ? new Date(match.scheduled_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "--:--"}
-                    </span>
-                  )}
-                </div>
-                
-                <div className="p-8">
-                  <div className="flex items-center justify-between mb-8">
-                    <div className="flex-1 flex flex-col items-center gap-2">
-                      <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-3xl">
-                        {match.home_team.emoji || "⚽"}
-                      </div>
-                      <span className="text-sm font-black text-slate-950 uppercase text-center font-bebas tracking-wide">
-                        {match.home_team.name}
-                      </span>
-                    </div>
 
-                    <div className="px-6 flex flex-col items-center justify-center">
-                      <div className="text-5xl font-black font-bebas text-slate-950 mb-1">
-                        {match.score_home ?? "-"} : {match.score_away ?? "-"}
-                      </div>
-                      <div className="text-[10px] font-bold text-slate-300 tracking-[0.3em]">VS</div>
-                    </div>
-
-                    <div className="flex-1 flex flex-col items-center gap-2">
-                      <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-3xl">
-                        {match.away_team.emoji || "⚽"}
-                      </div>
-                      <span className="text-sm font-black text-slate-950 uppercase text-center font-bebas tracking-wide">
-                        {match.away_team.name}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4 pb-6 border-b border-slate-100">
-                    <div className="text-center">
-                       <div className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">xG Home</div>
-                       <div className="text-lg font-black font-bebas text-slate-950">
-                         {Number((match as any).home_xg || (match as any).prediction?.predicted_score_home || 0).toFixed(2)}
-                       </div>
-                    </div>
-                    <div className="text-center">
-                       <div className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1">xG Away</div>
-                       <div className="text-lg font-black font-bebas text-slate-950">
-                         {Number((match as any).away_xg || (match as any).prediction?.predicted_score_away || 0).toFixed(2)}
-                       </div>
-                    </div>
-                  </div>
-
-                  {match.prediction && (
-                    <div className="mt-6">
-                      <div className="flex items-center justify-between bg-[#1D9E75]/10 p-3 rounded-2xl border border-[#1D9E75]/20 group-hover:bg-[#1D9E75] group-hover:text-white transition-colors">
-                        <div className="flex items-center gap-3">
-                           <Zap className="w-4 h-4 text-[#1D9E75] group-hover:text-white" />
-                           <span className="text-xs font-black uppercase tracking-widest">{match.prediction.pick}</span>
-                        </div>
-                        <span className="font-bebas text-xl font-black">@{match.prediction.odds}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </Card>
-            ))}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <AnimatePresence mode="popLayout">
+              {filteredMatches.map((match) => (
+                <MatchCard key={match.id} match={match} />
+              ))}
+            </AnimatePresence>
           </div>
         )}
       </div>
@@ -190,7 +146,13 @@ const getMockMatches = (): Match[] => {
       competition: { name: "Premier League", emoji: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", code: "premier-league" },
       home_xg: 2.15,
       away_xg: 0.85,
-      prediction: { pick: "Local", confidence: "Alta", odds: 1.85 }
+      prediction: { 
+        pick: "Local", 
+        confidence: "Alta", 
+        market_odds_home: 1.85,
+        ev_value: 5.4,
+        is_value_bet: true
+      }
     },
     {
       id: 2,
@@ -204,7 +166,13 @@ const getMockMatches = (): Match[] => {
       competition: { name: "La Liga", emoji: "🇪🇸", code: "la-liga" },
       home_xg: 1.95,
       away_xg: 1.12,
-      prediction: { pick: "Ambos Marcan", confidence: "Media", odds: 1.65 }
+      prediction: { 
+        pick: "Ambos Marcan", 
+        confidence: "Media", 
+        market_odds_home: 1.65,
+        ev_value: 2.1,
+        is_value_bet: false
+      }
     },
     {
       id: 3,
@@ -218,7 +186,13 @@ const getMockMatches = (): Match[] => {
       competition: { name: "Bundesliga", emoji: "🇩🇪", code: "bundesliga" },
       home_xg: 2.85,
       away_xg: 0.45,
-      prediction: { pick: "Local -1.5", confidence: "Alta", odds: 2.10 }
+      prediction: { 
+        pick: "Local -1.5", 
+        confidence: "Alta", 
+        market_odds_home: 2.10,
+        ev_value: 8.2,
+        is_value_bet: true
+      }
     }
   ];
 };

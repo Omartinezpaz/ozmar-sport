@@ -3,37 +3,38 @@
 import { Sidebar } from "@/components/dashboard/Sidebar";
 import { Header } from "@/components/dashboard/Header";
 import { RotatingAdBanner } from "@/components/ads/RotatingAdBanner";
-import { useAuthStore } from "@/store/useAuthStore";
+import { useAuthStore } from "@/hooks/useAuth";
 import Mounted from "@/components/Mounted";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { useState } from "react";
+
+import { Footer } from "@/components/common/Footer";
 
 export default function DashboardLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode;
-}) {
-  const { user } = useAuthStore();
+}>) {
+  const user = useAuthStore((state) => state.user);
   const userPlan = user?.current_plan;
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-background text-foreground relative selection:bg-primary/20 font-barlow">
-      {/* Global Dashboard Background — Elite Dynamic Style */}
+    <div className="min-h-screen bg-white text-slate-700 relative font-barlow selection:bg-primary/20">
+      {/* Vivid Background System */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--primary-rgb,29,158,117)_0.03_1px,transparent_1px),linear-gradient(to_bottom,var(--primary-rgb,29,158,117)_0.03_1px,transparent_1px)] bg-[size:64px_64px]" 
-             style={{ opacity: 0.2 }} />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(var(--primary-rgb,29,158,117),0.05),transparent_60%)]" />
-        <div className="absolute -top-24 -right-24 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-background to-transparent" />
+        <div className="absolute inset-0 bg-slate-50 opacity-40" />
+        <div className="absolute -top-24 -right-24 w-[600px] h-[600px] bg-primary/[0.03] rounded-full blur-[120px]" />
       </div>
       
       <div className="relative z-10">
         <Mounted>
-          <Sidebar />
-          <Header />
+          <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+          <Header onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
           
-          <main className="lg:ml-64 pt-6 px-4 lg:px-8 pb-24 lg:pb-16 min-h-[calc(100vh-6rem)]">
+          <main className="lg:ml-[280px] pt-6 px-4 lg:px-12 pb-24 lg:pb-16 min-h-[calc(100vh-8rem)]">
             {/* 📢 Ad Position 1: Dashboard Top Banner */}
-            <div className="max-w-7xl mx-auto w-full mb-6">
+            <div className="max-w-[1600px] mx-auto w-full mb-8 relative z-20">
               <RotatingAdBanner 
                 slotName="dashboard_top" 
                 variant="horizontal"
@@ -44,14 +45,13 @@ export default function DashboardLayout({
               />
             </div>
 
-            <div className="max-w-7xl mx-auto w-full animate-fade-in">
+            <div className="max-w-[1600px] mx-auto w-full animate-fade-in relative z-10">
               <ErrorBoundary>
                 {children}
               </ErrorBoundary>
             </div>
 
-            {/* 📢 Ad Position 2: Dashboard Bottom Banner */}
-            <div className="max-w-7xl mx-auto w-full mt-10">
+            <div className="max-w-[1600px] mx-auto w-full mt-16 relative z-10">
               <RotatingAdBanner 
                 slotName="dashboard_bottom" 
                 variant="inline"
@@ -61,6 +61,10 @@ export default function DashboardLayout({
               />
             </div>
           </main>
+
+          <div className="lg:ml-[280px]">
+             <Footer />
+          </div>
         </Mounted>
       </div>
     </div>

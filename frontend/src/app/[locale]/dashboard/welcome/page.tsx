@@ -4,11 +4,14 @@ import { useAuthStore } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, MessageSquare, Trophy, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
+import { useT, useLocale } from "@/hooks/useTranslations";
 import { useEffect, useState } from "react";
 import confetti from "canvas-confetti";
 
 export default function WelcomePage() {
+  const t = useT('dashboard');
   const user = useAuthStore((state) => state.user);
+  const { getLocalizedPath } = useLocale();
   const [step, setStep] = useState(1);
 
   useEffect(() => {
@@ -35,9 +38,13 @@ export default function WelcomePage() {
             <Sparkles className="w-10 h-10 text-primary" />
           </div>
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase">
-            ¡BIENVENIDO A <br /> LA <span className="text-primary italic">ÉLITE</span>, {user?.username?.toUpperCase()}!
+            {t.rich('welcome.title', {
+              br: () => <br />,
+              elite: (chunks) => <span className="text-primary italic">{chunks}</span>,
+              username: user?.username?.toUpperCase() || t('default_username')
+            })}
           </h1>
-          <p className="text-muted-foreground text-lg font-medium">Estás a 3 pasos de revolucionar tu forma de analizar el fútbol.</p>
+          <p className="text-muted-foreground text-lg font-medium">{t('welcome.subtitle')}</p>
         </div>
 
         <div className="grid gap-6">
@@ -46,12 +53,12 @@ export default function WelcomePage() {
             <div className="flex items-center gap-4">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-black ${step === 1 ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>1</div>
               <div className="text-left">
-                <h3 className="font-black tracking-tight uppercase">Vincular Telegram</h3>
-                <p className="text-sm text-muted-foreground">Recibe alertas +EV y análisis en tiempo real.</p>
+                <h3 className="font-black tracking-tight uppercase">{t('welcome.step_1.title')}</h3>
+                <p className="text-sm text-muted-foreground">{t('welcome.step_1.sub')}</p>
               </div>
               {step === 1 && (
                 <Button size="sm" className="ml-auto rounded-full font-black border-2" variant="outline" asChild>
-                   <Link href="/dashboard/settings/telegram">CONFIGURAR</Link>
+                   <Link href={getLocalizedPath("/dashboard/settings/telegram")}>{t('welcome.step_1.button')}</Link>
                 </Button>
               )}
             </div>
@@ -62,12 +69,12 @@ export default function WelcomePage() {
             <div className="flex items-center gap-4">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-black ${step === 2 ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>2</div>
               <div className="text-left">
-                <h3 className="font-black tracking-tight uppercase">Explorar Predicciones</h3>
-                <p className="text-sm text-muted-foreground">Mira los picks de la IA para los partidos de hoy.</p>
+                <h3 className="font-black tracking-tight uppercase">{t('welcome.step_2.title')}</h3>
+                <p className="text-sm text-muted-foreground">{t('welcome.step_2.sub')}</p>
               </div>
               {step === 2 && (
                 <Button size="sm" className="ml-auto rounded-full font-black border-2" variant="outline" asChild>
-                   <Link href="/dashboard/predictions">VER HOY</Link>
+                   <Link href={getLocalizedPath("/dashboard/predictions")}>{t('welcome.step_2.button')}</Link>
                 </Button>
               )}
             </div>
@@ -78,12 +85,12 @@ export default function WelcomePage() {
             <div className="flex items-center gap-4">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center font-black ${step === 3 ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"}`}>3</div>
               <div className="text-left">
-                <h3 className="font-black tracking-tight uppercase">Activar Plan Pro</h3>
-                <p className="text-sm text-muted-foreground">Desbloquea el análisis profundo y el xG ilimitado.</p>
+                <h3 className="font-black tracking-tight uppercase">{t('welcome.step_3.title')}</h3>
+                <p className="text-sm text-muted-foreground">{t('welcome.step_3.sub')}</p>
               </div>
               {step === 3 && (
                 <Button size="sm" className="ml-auto rounded-full font-black border-2" variant="outline" asChild>
-                   <Link href="/dashboard/billing">MEJORAR</Link>
+                   <Link href={getLocalizedPath("/dashboard/billing")}>{t('welcome.step_3.button')}</Link>
                 </Button>
               )}
             </div>
@@ -92,8 +99,8 @@ export default function WelcomePage() {
 
         <div className="pt-8">
            <Button size="lg" className="h-16 px-12 rounded-full font-black text-xl shadow-2xl shadow-primary/20 group" asChild>
-                <Link href="/dashboard">
-                    IR AL DASHBOARD
+                <Link href={getLocalizedPath("/dashboard")}>
+                    {t('welcome.button_dashboard')}
                     <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-1 transition-transform" />
                 </Link>
            </Button>

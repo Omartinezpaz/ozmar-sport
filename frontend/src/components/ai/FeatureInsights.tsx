@@ -2,6 +2,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useTranslations } from 'next-intl';
 import { PredictionExplainability } from '@/types/predictions';
 
 interface FeatureInsightsProps {
@@ -9,37 +10,24 @@ interface FeatureInsightsProps {
 }
 
 export const FeatureInsights = ({ explainability }: FeatureInsightsProps) => {
+  const t = useTranslations('dashboard.ai_modal');
   const { top_features, poisson_weight, xgboost_weight } = explainability;
-
-  // Mock de labels legibles para las features
-  const featureLabels: Record<string, string> = {
-    'momentum_home': 'Impulso Local',
-    'momentum_away': 'Impulso Visitante',
-    'h2h_advantage': 'Ventaja Histórica',
-    'injury_impact_home': 'Impacto de Bajas (L)',
-    'injury_impact_away': 'Impacto de Bajas (V)',
-    'weather_rain_factor': 'Factor Climático',
-    'is_derby': 'Intensidad Derby',
-    'poisson_home_win': 'Base Estadística (L)',
-    'poisson_away_win': 'Base Estadística (V)',
-    'poisson_draw': 'Base Estadística (X)'
-  };
 
   return (
     <div className="space-y-6">
       <div>
         <h4 className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-4">
-          Factores Determinantes (SHAP)
+          {t('factors_title')} (SHAP)
         </h4>
         <div className="space-y-3">
           {top_features.map((feature, index) => (
             <div key={feature} className="space-y-1.5">
               <div className="flex justify-between text-[11px]">
                 <span className="text-slate-300 font-medium">
-                  {featureLabels[feature] || feature}
+                  {t(`feature_labels.${feature}` as any)}
                 </span>
                 <span className="text-emerald-400 font-mono">
-                  High Impact
+                  {t('high_impact')}
                 </span>
               </div>
               <div className="h-1.5 bg-white/5 rounded-full overflow-hidden">
@@ -57,7 +45,7 @@ export const FeatureInsights = ({ explainability }: FeatureInsightsProps) => {
 
       <div className="pt-6 border-t border-white/5">
         <h4 className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-4">
-          Distribución del Ensemble
+          {t('ensemble_distribution')}
         </h4>
         <div className="flex gap-3">
           <div className="flex-1 p-3 bg-white/5 border border-white/10 rounded-2xl">
@@ -76,7 +64,7 @@ export const FeatureInsights = ({ explainability }: FeatureInsightsProps) => {
           </div>
         </div>
         <p className="text-[9px] text-slate-500 mt-3 text-center italic">
-          El modelo XGBoost ajusta la base estadística según el contexto actual del partido.
+          {t('xgboost_desc')}
         </p>
       </div>
     </div>

@@ -2,55 +2,59 @@
 
 import { useState } from 'react';
 import { Check, Star, Zap, ShieldCheck } from 'lucide-react';
-
-const PLANS = [
-  { 
-    id: 'pro', 
-    name: 'Pro', 
-    price: '$19', 
-    period: '/mes', 
-    priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_PRO, 
-    description: 'Perfecto para apostadores que quieren una ventaja competitiva.',
-    features: [
-      'Picks +EV ilimitados', 
-      'Alertas en tiempo real (Web)', 
-      'Historial auditado completo',
-      'Modelos Dixon-Coles xG',
-      'Soporte por email'
-    ],
-    color: 'emerald'
-  },
-  { 
-    id: 'elite', 
-    name: 'Elite VIP', 
-    price: '$39', 
-    period: '/mes', 
-    priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ELITE, 
-    description: 'Para profesionales que buscan diversificar y maximizar el ROI.',
-    features: [
-      'Todo lo del plan Pro', 
-      'Gestión de Stake (Kelly)', 
-      'Alertas Telegram Prioritarias', 
-      'Consultas 1:1 con analistas',
-      'Soporte 24/7 prioritario'
-    ], 
-    highlighted: true,
-    color: 'blue'
-  }
-];
+import { useTranslations } from 'next-intl';
 
 export default function UpgradePage() {
+  const t = useTranslations('dashboard.upgrade');
+  const tb = useTranslations('dashboard.billing');
   const [loading, setLoading] = useState<string | null>(null);
+
+  const PLANS = [
+    { 
+      id: 'pro', 
+      name: tb('plans.pro.name'), 
+      price: '$19', 
+      period: tb('plans.pro.period'), 
+      priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_PRO, 
+      description: tb('plans.pro.description'),
+      features: [
+        tb('plans.pro.features.0'),
+        tb('plans.pro.features.1'),
+        tb('plans.pro.features.2'),
+        tb('plans.pro.features.3'),
+        tb('plans.pro.features.4'),
+      ],
+      color: 'emerald'
+    },
+    { 
+      id: 'elite', 
+      name: tb('plans.elite.name'), 
+      price: '$39', 
+      period: tb('plans.elite.period'), 
+      priceId: process.env.NEXT_PUBLIC_STRIPE_PRICE_ELITE, 
+      description: tb('plans.elite.description'),
+      features: [
+        tb('plans.elite.features.0'),
+        tb('plans.elite.features.1'),
+        tb('plans.elite.features.2'),
+        tb('plans.elite.features.3'),
+        tb('plans.elite.features.4'),
+        tb('plans.elite.features.5'),
+      ], 
+      highlighted: true,
+      color: 'blue'
+    }
+  ];
 
   const handleSubscribe = async (priceId: string) => {
     if (!priceId) {
-      alert('Configuración de Stripe incompleta (Price ID faltante)');
+      alert(t('error_stripe'));
       return;
     }
 
     setLoading(priceId);
     try {
-      const res = await fetch('http://localhost:8000/api/v1/billing/create-checkout-session', {
+      const res = await fetch('/api/v1/billing/create-checkout-session', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -58,12 +62,12 @@ export default function UpgradePage() {
         body: JSON.stringify({ price_id: priceId })
       });
 
-      if (!res.ok) throw new Error('Error al conectar con la pasarela de pagos');
+      if (!res.ok) throw new Error(t('error_gateway'));
       
       const { url } = await res.json();
       window.location.href = url;
     } catch (err: any) {
-      alert(`⚠️ ${err.message || 'No se pudo iniciar el proceso de pago.'}`);
+      alert(`⚠️ ${err.message || t('error_payment')}`);
     } finally {
       setLoading(null);
     }
@@ -72,12 +76,14 @@ export default function UpgradePage() {
   return (
     <div className="font-barlow py-10 px-4">
       <div className="text-center mb-16">
-        <h2 className="text-sm font-black text-[#1D9E75] uppercase tracking-[0.4em] mb-4">Suscripciones Elite</h2>
+        <h2 className="text-sm font-black text-[#1D9E75] uppercase tracking-[0.4em] mb-4">{t('badge')}</h2>
         <h1 className="text-6xl md:text-7xl font-black font-bebas text-white leading-[0.8] tracking-tighter uppercase mb-6">
-           ESCALA TU ESTRATEGIA <br /><span className="text-[#1D9E75]">AL SIGUIENTE NIVEL</span>
+           {t.rich('title', {
+             accent: (chunks) => <span className="text-[#1D9E75]">{chunks}</span>
+           })}
         </h1>
         <p className="text-slate-400 max-w-2xl mx-auto text-lg font-medium leading-relaxed">
-          Sin contratos, sin permanencia. Cancela en cualquier momento con un solo clic.
+          {t('subtitle')}
         </p>
       </div>
 
@@ -94,7 +100,7 @@ export default function UpgradePage() {
           >
             {plan.highlighted && (
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-[#1D9E75] text-slate-950 text-[10px] font-black uppercase tracking-widest px-6 py-2 rounded-full">
-                Recomendado para Profesionales
+                {t('recommended')}
               </div>
             )}
 
@@ -137,7 +143,7 @@ export default function UpgradePage() {
                 disabled:opacity-50 disabled:cursor-not-allowed
               `}
             >
-              {loading === plan.priceId ? 'PROCESANDO...' : 'COMENZAR AHORA →'}
+              {loading === plan.priceId ? t('processing') : t('start_now')}
             </button>
           </div>
         ))}
@@ -145,9 +151,10 @@ export default function UpgradePage() {
 
       <div className="mt-16 flex flex-col items-center gap-6">
         <div className="flex items-center gap-3 text-slate-600 text-[10px] font-black uppercase tracking-[0.3em]">
-          <ShieldCheck size={16} /> Pagos seguros y encriptados via Stripe · SSL Ready
+          <ShieldCheck size={16} /> {t('secure_footer')}
         </div>
       </div>
     </div>
   );
 }
+

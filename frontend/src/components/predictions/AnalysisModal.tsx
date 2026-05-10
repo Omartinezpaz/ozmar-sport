@@ -26,12 +26,13 @@ import {
   Radio,
   Box
 } from 'lucide-react';
-import { PredictionAnalysis } from '@/types/prediction-analysis';
+import { PredictionAnalysis } from '@/lib/types';
 import { XGTimelineChart } from '@/components/charts/XGTimelineChart';
 import { PoissonMatrix } from '@/components/charts/PoissonMatrix';
 import { Skeleton } from '@/components/ui/skeleton';
-import { cn } from '@/lib/utils';
+import { cn, isPremiumUser } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useAuth } from '@/hooks/useAuth';
 
 interface AnalysisModalProps {
   isOpen: boolean;
@@ -40,7 +41,6 @@ interface AnalysisModalProps {
   analysis?: PredictionAnalysis;
   isLoading: boolean;
   teams?: { home: string, away: string };
-  userPlan?: string;
 }
 
 export const AnalysisModal = ({ 
@@ -49,10 +49,10 @@ export const AnalysisModal = ({
   predictionId, 
   analysis, 
   isLoading,
-  teams,
-  userPlan
+  teams
 }: AnalysisModalProps) => {
-  const isPremium = userPlan === 'pro' || userPlan === 'elite' || userPlan === 'premium';
+  const { user } = useAuth();
+  const isPremium = user ? isPremiumUser(user) : false;
   const [activeTab, setActiveTab] = useState('summary');
   const [mounted, setMounted] = useState(false);
 

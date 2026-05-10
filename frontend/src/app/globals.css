@@ -1,145 +1,317 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@400;700&family=JetBrains+Mono&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Tokens ──────────────────────────────────────────────────────────────── */
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 161 68% 37%; /* #1D9E75 */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 161 68% 37% / 0.1;
-    --accent-foreground: 161 68% 37%;
-    --destructive: 0 84% 60%;
+    /* Superficies */
+    --background:          0 0% 100%;
+    --foreground:          222 47% 11%;
+    --card:                0 0% 100%;
+    --card-foreground:     222 47% 11%;
+    --popover:             0 0% 100%;
+    --popover-foreground:  222 47% 11%;
+
+    /* Brand */
+    --primary:             161 69% 37%;   /* Verde Ozmar */
+    --primary-foreground:  210 40% 98%;
+
+    /* Secundarios */
+    --secondary:           210 40% 96%;
+    --secondary-foreground:222 47% 11%;
+    --muted:               210 40% 96%;
+    --muted-foreground:    215 16% 47%;
+    --accent:              161 69% 37% / 0.1;
+    --accent-foreground:   161 69% 37%;
+
+    /* Semánticos */
+    --destructive:         0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 161 68% 37%;
-    --radius: 0.75rem;
+
+    /* Sistema */
+    --border:  214 32% 91%;
+    --input:   214 32% 91%;
+    --ring:    161 69% 37%;
+    --radius:  0.75rem;
+
+    /* Tipografía */
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-heading: 'Barlow', sans-serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
   }
-  .theme {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
-  }
+
+  /*
+   * Dark Mode (Zen Elite / Brutalist)
+   */
   .dark {
-    --background: 222 47% 4%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 6%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 5%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 161 70% 50%; /* Bright Neon Emerald for Dark Mode */
-    --primary-foreground: 222 47% 11%;
-    --secondary: 222 47% 12%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 222 47% 12%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 161 70% 50% / 0.1;
-    --accent-foreground: 161 70% 50%;
-    --destructive: 0 62% 30%;
+    --background:          224 71% 2%;  /* Deeper Slate-950 */
+    --foreground:          210 40% 98%;
+    --card:                224 71% 4%;
+    --card-foreground:     210 40% 98%;
+    --popover:             224 71% 4%;
+    --popover-foreground:  210 40% 98%;
+    --primary:             161 69% 45%; /* Slightly brighter Emerald */
+    --primary-foreground:  210 40% 98%;
+    --secondary:           217 32% 12%;
+    --secondary-foreground:210 40% 98%;
+    --muted:               217 32% 12%;
+    --muted-foreground:    215 20% 65%;
+    --accent:              161 69% 45% / 0.15;
+    --accent-foreground:   161 69% 45%;
+    --destructive:         0 84% 60%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217 32% 17%;
-    --input: 217 32% 17%;
-    --ring: 161 70% 50%;
+    --border:              215 28% 12%;
+    --input:               215 28% 12%;
+    --ring:                161 69% 45%;
   }
+}
+
+/* ─── Reset y base ────────────────────────────────────────────────────────── */
+
+@layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-  }
+
   html {
-    @apply font-sans;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+    @apply bg-background text-foreground antialiased overflow-x-hidden scrollbar-hide transition-colors duration-300;
   }
 }
+
+/* ─── Escala tipográfica ──────────────────────────────────────────────────── */
 
 @layer base {
-  * { @apply border-white/5; }
-  body { 
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+  .text-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    @apply uppercase;
+  }
+
+  .text-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    @apply uppercase;
+  }
+
+  .text-stat {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    @apply text-primary tracking-tight;
   }
 }
 
-/* Glassmorphism utilities */
-.glass {
-  @apply bg-card/80 backdrop-blur-md border border-white/10;
-}
+/* ─── Componentes ─────────────────────────────────────────────────────────── */
 
-.glass-hover {
-  @apply hover:bg-card/90 hover:border-white/20 transition-all duration-200;
-}
-
-/* Live indicator animation */
-.live-dot {
-  @apply w-2 h-2 bg-red-500 rounded-full animate-pulse;
-  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
-}
-
-/* Elite Design System */
 @layer components {
+
+  /* Glassmorphism */
+  .glass {
+    @apply bg-card/80 backdrop-blur-md border border-white/10;
+  }
+  .glass-hover {
+    @apply hover:bg-card/90 hover:border-white/20 transition-all duration-200;
+  }
+
+  /* Live indicator */
+  .live-dot {
+    @apply w-2 h-2 bg-red-500 rounded-full animate-pulse;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  }
+
+  /* Base de cards */
+  .card-base {
+    @apply bg-card border border-border relative overflow-hidden transition-all duration-500;
+  }
+
   .elite-card {
-    @apply bg-card border border-border p-8 shadow-sm transition-all duration-300 group relative overflow-hidden;
-    @apply hover:border-slate-950 dark:hover:border-primary/50;
+    @apply card-base p-8 hover:border-primary/50;
   }
 
   .elite-card-brutalist {
-    @apply bg-card border-2 border-slate-950 dark:border-slate-800 p-8 shadow-[8px_8px_0px_0px_rgba(29,158,117,1)] 
-           transition-all duration-300 hover:shadow-none hover:translate-x-1 hover:translate-y-1 relative overflow-hidden;
+    @apply bg-card border-2 border-slate-800 p-8 relative overflow-hidden
+           shadow-[8px_8px_0px_0px_rgba(16,185,129,1)]
+           transition-all duration-300
+           hover:shadow-none hover:translate-x-1 hover:translate-y-1;
   }
 
+  .elite-card-dark {
+    @apply card-base p-10 rounded-3xl bg-white border-border shadow-sm;
+  }
+
+  /* Alias de migración — eliminar cuando todos los usos estén actualizados */
+  .elite-card-pristine   { @apply elite-card-dark; }
+  .elite-button-pristine { @apply elite-button-primary; }
+
+  /* Tipografía de sistema */
   .elite-label {
-    @apply text-[10px] text-muted-foreground font-bold uppercase tracking-[0.3em];
+    @apply text-[10px] text-foreground font-bold uppercase tracking-[0.3em];
   }
 
   .elite-heading {
-    @apply font-black uppercase tracking-tight;
-    font-family: 'Bebas Neue', var(--font-bebas), sans-serif;
+    font-family: var(--font-display);
+    @apply font-black uppercase tracking-tight text-foreground;
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  /* Botones */
+  .elite-button-primary {
+    font-family: var(--font-display);
+    @apply relative px-10 py-6 bg-primary text-white rounded-2xl
+           font-black text-xl uppercase tracking-[0.2em]
+           transition-all duration-300
+           hover:bg-blue-600 hover:scale-[1.02]
+           shadow-lg shadow-primary/20;
   }
 
   .elite-button-brutalist {
-    @apply relative px-8 py-5 bg-slate-950 text-white overflow-hidden shadow-[8px_8px_0px_rgba(29,158,117,0.1)] 
-           hover:shadow-none transition-all active:translate-x-1 active:translate-y-1 font-black text-2xl uppercase tracking-wider;
-    font-family: 'Bebas Neue', var(--font-bebas), sans-serif;
+    font-family: var(--font-display);
+    @apply relative px-8 py-5 bg-slate-950 text-white overflow-hidden
+           font-black text-2xl uppercase tracking-wider
+           shadow-[8px_8px_0px_rgba(29,158,117,0.1)]
+           hover:shadow-none
+           transition-all
+           active:translate-x-1 active:translate-y-1;
   }
 
+  /* Fill de botón brutalist — usar con grupo padre */
   .elite-button-brutalist-bg {
-    @apply absolute inset-0 bg-primary translate-y-[101%] group-hover:translate-y-0 transition-transform duration-300;
+    @apply absolute inset-0 bg-primary translate-y-[101%] transition-transform duration-300;
+  }
+  .group:hover .elite-button-brutalist-bg {
+    @apply translate-y-0;
   }
 
+  /* Efectos decorativos */
   .elite-radar-bg {
-    background-image: 
-      radial-gradient(circle at 2px 2px, rgba(29, 158, 117, 0.05) 1px, transparent 0);
-    background-size: 24px 24px;
+    background-image: radial-gradient(
+      circle at 2px 2px,
+      rgba(99, 102, 241, 0.1) 1px,
+      transparent 0
+    );
+    background-size: 40px 40px;
   }
 
   .elite-scanline {
     @apply absolute inset-0 w-full h-[1px] bg-primary/20 pointer-events-none;
     animation: scanline 8s linear infinite;
   }
+
+  /* Transición de hidratación */
+  .animate-fade-in-once {
+    animation: fade-in-once 0.3s ease-out forwards;
+  }
+
+  /* Marquee de texto horizontal */
+  .animate-marquee {
+    display: inline-block;
+    white-space: nowrap;
+    animation: marquee 40s linear infinite;
+  }
+
+  /* Gamer Elite Utilities */
+  .gamer-grid {
+    background-image: 
+      linear-gradient(to right, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16, 185, 129, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .glow-emerald {
+    box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.3);
+  }
+
+  .glow-emerald-strong {
+    box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.5);
+  }
+
+  .text-glow-emerald {
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+  }
+}
+
+/* ─── Utilidades ──────────────────────────────────────────────────────────── */
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Scroll horizontal táctil (bracket/torneos) */
+  .wc-bracket-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    touch-action: pan-x pan-y;
+    overscroll-behavior: contain;
+  }
+  .wc-bracket-scroll > div {
+    scroll-snap-align: center;
+    min-width: max-content;
+  }
+
+  /* Premium Scrollbars */
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  .scrollbar-track-transparent::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thumb-primary\/20::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.2);
+    border-radius: 10px;
+  }
+  .hover\:scrollbar-thumb-primary\/40:hover::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.4);
+  }
+
+  /* Tap targets mínimos en móvil */
+  @media (max-width: 640px) {
+    .wc-node,
+    .wc-row { min-height: 44px; }
+
+    /* Evita zoom en iOS al hacer foco en inputs numéricos */
+    input[type="number"] { font-size: 16px !important; }
+  }
+}
+
+/* ─── Keyframes ───────────────────────────────────────────────────────────── */
+
+@keyframes fade-in-once {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
 
 @keyframes scanline {
-  0% { top: 0; }
-  100% { top: 100%; }
+  from { top: 0; }
+  to   { top: 100%; }
 }
 
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-marquee {
-  display: inline-block;
-  white-space: nowrap;
-  animation: marquee 30s linear infinite;
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }

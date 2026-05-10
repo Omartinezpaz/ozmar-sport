@@ -29,7 +29,7 @@ async def create_elite_user():
             db.add(user)
         
         await db.commit()
-        print("✅ Elite user 'omartinezpaz' ready.")
+        print("[SUCCESS] Elite user 'omartinezpaz' ready.")
 
 if __name__ == "__main__":
     asyncio.run(create_elite_user())

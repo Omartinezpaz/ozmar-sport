@@ -5,11 +5,12 @@ test.describe('🔐 Autenticación y Navegación Base', () => {
   test('✅ El flujo de login funciona correctamente', async ({ page }) => {
     await page.goto('/login');
     
-    // Rellenar formulario (usando IDs únicos definidos anteriormente)
-    await page.fill('#loginUser', 'admin_test');
-    await page.fill('#loginPass', 'Admin123!');
+    // Rellenar formulario (usando IDs reales del componente)
+    await page.fill('#email', 'test@example.com');
+    await page.fill('#password', 'Password123!');
     
     // Interceptar llamada API y mockear respuesta exitosa
+    // Usamos el path exacto para evitar colisiones
     await page.route('**/api/v1/auth/login', async route => {
       await route.fulfill({
         status: 200,
@@ -18,7 +19,20 @@ test.describe('🔐 Autenticación y Navegación Base', () => {
       });
     });
 
-    await page.click('button[type="submit"]');
+    await page.route('**/api/v1/auth/me', async route => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ 
+          id: '1', 
+          email: 'test@example.com', 
+          role: 'pro',
+          full_name: 'Test User'
+        })
+      });
+    });
+
+    await page.click('text=ENTRAR AL SISTEMA');
 
     // Verificar redirección al dashboard
     await expect(page).toHaveURL(/\/dashboard/);
@@ -31,11 +45,16 @@ test.describe('🔐 Autenticación y Navegación Base', () => {
     await page.route('**/api/v1/auth/login', async route => {
       await route.fulfill({
         status: 401,
-        body: JSON.stringify({ detail: 'Credenciales inválidas' })
+        contentType: 'application/json',
+        body: JSON.stringify({ detail: 'Credenciales incorrectas' })
       });
     });
 
-    await page.click('button[type="submit"]');
-    await expect(page.locator('.error-message')).toBeVisible();
+    await page.fill('#email', 'wrong@example.com');
+    await page.fill('#password', 'wrongpass');
+    await page.click('text=ENTRAR AL SISTEMA');
+
+    // El componente LoginForm muestra el error en un div con clase text-destructive
+    await expect(page.locator('text=Credenciales incorrectas')).toBeVisible();
   });
 });

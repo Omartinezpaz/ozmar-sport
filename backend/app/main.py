@@ -14,6 +14,9 @@ except ImportError:
     types = None
 import asyncio
 import os
+import httpx
+import logging
+import psutil
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -28,13 +31,14 @@ setup_rate_limiting(app)
 
 print(f"DEBUG: DATABASE_URL={settings.DATABASE_URL}")
 
-# CORS para Next.js
+# CORS para Next.js (Optimizado para Ozmar Elite)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["*"],
 )
 
 # Middleware de Auditoría y Seguridad
@@ -66,13 +70,26 @@ async def health_check(db: AsyncSession = Depends(get_db)):
     """Verifica el estado de salud de la API y sus servicios."""
     status = "ok"
     db_status = "healthy"
+    ollama_status = "unknown"
     
+    # 1. Chequeo de Base de Datos
     try:
-        # Intento de consulta simple
         await db.execute(text("SELECT 1"))
     except Exception as e:
         db_status = f"unhealthy: {str(e)}"
         status = "degraded"
+    
+    # 2. Chequeo de Ollama
+    try:
+        async with httpx.AsyncClient(timeout=2.0) as client:
+            ollama_resp = await client.get(f"{settings.OLLAMA_HOST}/api/tags")
+            if ollama_resp.status_code == 200:
+                ollama_status = "ready"
+            else:
+                ollama_status = f"error_{ollama_resp.status_code}"
+    except Exception:
+        ollama_status = "unreachable"
+        # No degradamos el status global por Ollama, ya que el sistema tiene fallbacks
         
     return {
         "status": status,
@@ -80,7 +97,11 @@ async def health_check(db: AsyncSession = Depends(get_db)):
         "services": {
             "database": db_status,
             "telegram": "active" if settings.TELEGRAM_BOT_TOKEN != "PLACEHOLDER_TOKEN" else "not_configured",
-            "ollama": "ready"  # Placeholder para chequeo real
+            "ollama": ollama_status
+        },
+        "resources": {
+            "cpu_usage": f"{psutil.cpu_percent()}%",
+            "ram_usage": f"{psutil.virtual_memory().percent}%"
         }
     }
 
@@ -105,19 +126,19 @@ async def on_startup():
     """Configuración al iniciar el servidor."""
     # Configurar Webhook si tenemos URL de API y Token
     api_url = settings.API_URL
-    if api_url and settings.TELEGRAM_BOT_TOKEN and settings.TELEGRAM_BOT_TOKEN != "PLACEHOLDER_TOKEN":
+    if api_url and settings.TELEGRAM_BOT_TOKEN and settings.TELEGRAM_BOT_TOKEN != "PLACEHOLDER_TOKEN" and settings.APP_ENV != "development":
         webhook_url = f"{api_url}/telegram/webhook"
         try:
             await bot.set_webhook(webhook_url)
-            print(f"✅ 🤖 Bot Webhook configurado en: {webhook_url}")
+            print(f"[OZMAR] Bot Webhook configurado en: {webhook_url}")
         except Exception as e:
             import logging
-            logging.warning(f"⚠️ Telegram webhook failed to initialize: {e}")
+            logging.warning(f"[WARNING] Telegram webhook failed to initialize: {e}")
             if os.getenv("APP_ENV") == "development":
-                logging.info("💡 Skipping Telegram webhook in development mode.")
+                logging.info("[INFO] Skipping Telegram webhook in development mode.")
             else:
-                logging.error("❌ Critical: Telegram webhook failed in production!")
+                logging.error("[ERROR] Critical: Telegram webhook failed in production!")
     else:
         # En desarrollo podemos usar polling en un hilo separado si se desea, 
         # pero por simplicidad seguiremos con webhook preparado.
-        print("⚠️ Bot Webhook no configurado (falta API_URL o Token válido)")
+        print("[OZMAR] Bot Webhook no configurado (falta API_URL o Token valido)")

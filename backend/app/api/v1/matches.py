@@ -29,3 +29,9 @@ async def get_match_detail(id: int, db: AsyncSession = Depends(get_db)):
     if not match:
         raise HTTPException(status_code=404, detail="Partido no encontrado")
     return ApiResponse(data=match)
+
+@router.get("/competition/{competition_id}", response_model=ApiResponse[List[MatchInList]])
+async def get_competition_matches(competition_id: int, db: AsyncSession = Depends(get_db)):
+    """Lista de partidos para una competición específica."""
+    matches = await match_service.get_matches_by_competition(db, competition_id)
+    return ApiResponse(data=matches)

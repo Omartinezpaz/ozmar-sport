@@ -5,6 +5,9 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
+import { ResilientImage } from "../ui/ResilientImage";
+import { cn } from "@/lib/utils";
+
 interface AdData {
   id: number;
   slot_name: string;
@@ -136,26 +139,27 @@ export const RotatingAdBanner: React.FC<RotatingAdBannerProps> = ({
                   variant === "inline" ? "h-[100px]" :
                   "h-[80px]"
                 }`}>
-                  <img
+                  <ResilientImage
                     src={currentAd.content_url}
                     alt="Publicidad patrocinada"
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    fill
+                    className="transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-slate-950/60 via-transparent to-slate-950/40 group-hover:from-slate-950/30 transition-all duration-500" />
                   <div className="absolute bottom-3 left-4 flex items-center gap-2">
-                    <span className="bg-[#1D9E75] text-white text-[8px] font-black px-2 py-0.5 rounded tracking-[0.2em] uppercase">
+                    <span className="bg-emerald-500 text-slate-950 text-[8px] font-black px-2 py-0.5 rounded tracking-[0.2em] uppercase shadow-[0_0_10px_rgba(16,185,129,0.3)]">
                       PATROCINADO
                     </span>
                   </div>
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="bg-white text-slate-950 px-6 py-2 text-[10px] font-black uppercase tracking-widest shadow-2xl">
+                    <span className="bg-emerald-500 text-slate-950 px-6 py-2 text-[10px] font-black uppercase tracking-widest shadow-2xl shadow-emerald-500/20">
                       VER MÁS
                     </span>
                   </div>
                 </div>
               ) : (
                 <div
-                  className="rounded-2xl overflow-hidden"
+                  className="rounded-2xl overflow-hidden border border-white/5"
                   dangerouslySetInnerHTML={{ __html: currentAd.content_url }}
                 />
               )}
@@ -168,9 +172,10 @@ export const RotatingAdBanner: React.FC<RotatingAdBannerProps> = ({
                   <button
                     key={i}
                     onClick={() => setCurrentIndex(i)}
-                    className={`h-1 rounded-full transition-all duration-500 ${
-                      i === currentIndex ? "w-6 bg-[#1D9E75]" : "w-2 bg-white/20 hover:bg-white/30"
-                    }`}
+                    className={cn(
+                      "h-1 rounded-full transition-all duration-500",
+                      i === currentIndex ? "w-6 bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]" : "w-2 bg-slate-800 hover:bg-slate-700"
+                    )}
                   />
                 ))}
               </div>
@@ -180,7 +185,7 @@ export const RotatingAdBanner: React.FC<RotatingAdBannerProps> = ({
             {dismissible && (
               <button
                 onClick={(e) => { e.preventDefault(); e.stopPropagation(); setDismissed(true); }}
-                className="absolute top-2 right-2 w-6 h-6 bg-slate-950/60 backdrop-blur-sm rounded-full flex items-center justify-center text-white/50 hover:text-white hover:bg-slate-950/80 transition-all z-10"
+                className="absolute top-2 right-2 w-6 h-6 bg-slate-950/60 backdrop-blur-sm rounded-full flex items-center justify-center text-emerald-500/50 hover:text-emerald-500 hover:bg-slate-950/80 transition-all z-10 border border-white/5"
               >
                 <X size={12} />
               </button>
@@ -190,8 +195,8 @@ export const RotatingAdBanner: React.FC<RotatingAdBannerProps> = ({
 
         {/* Tiny legal label */}
         <div className="mt-1 text-right">
-          <span className="text-[7px] font-bold text-slate-600 tracking-[0.3em] uppercase">
-            PUBLICIDAD
+          <span className="text-[7px] font-bold text-slate-700 tracking-[0.3em] uppercase">
+            PUBLICIDAD_TRANSACCIONAL
           </span>
         </div>
       </div>

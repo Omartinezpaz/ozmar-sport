@@ -1,6 +1,6 @@
 import asyncio
 import logging
-from app.workers.celery_app import celery_app
+from celery import shared_task
 from app.services.email_service import (
     send_welcome_email,
     send_quiniela_reminder,
@@ -11,7 +11,7 @@ from app.models.user import User
 
 logger = logging.getLogger(__name__)
 
-@celery_app.task(name="app.workers.email_tasks.send_welcome_task", bind=True, max_retries=3)
+@shared_task(name="app.workers.email_tasks.send_welcome_task", bind=True, max_retries=3)
 def send_welcome_task(self, email: str, name: str):
     """Tarea Celery para enviar email de bienvenida."""
     if not send_welcome_email(email, name):
@@ -19,7 +19,7 @@ def send_welcome_task(self, email: str, name: str):
         raise self.retry(countdown=60)
     return True
 
-@celery_app.task(name="app.workers.email_tasks.send_quiniela_reminders_task")
+@shared_task(name="app.workers.email_tasks.send_quiniela_reminders_task")
 def send_quiniela_reminders_task(quiniela_id: int):
     """
     Busca usuarios segmentados que no han participado y les envía un recordatorio.
@@ -43,13 +43,13 @@ def send_quiniela_reminders_task(quiniela_id: int):
     asyncio.run(_run())
     return True
 
-@celery_app.task(name="app.workers.email_tasks.send_pick_alert_task")
+@shared_task(name="app.workers.email_tasks.send_pick_alert_task")
 def send_pick_alert_task(user_email: str, user_name: str, pick_data: dict):
     """Envía alerta de pick individual."""
     send_pick_alert(user_email, user_name, pick_data)
     return True
 
-@celery_app.task(name="app.workers.email_tasks.send_receipt_task")
+@shared_task(name="app.workers.email_tasks.send_receipt_task")
 def send_receipt_task(email: str, name: str, amount: str, plan: str, date: str, link: str):
     """Tarea Celery para enviar recibo de pago."""
     from app.services.email_service import send_receipt_email

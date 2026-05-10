@@ -33,72 +33,73 @@ export default function QuickBetPanel({ match, prediction }: QuickBetPanelProps)
   ];
 
   return (
-    <div className="space-y-6">
-      <Card className="bg-slate-900 border-white/5 overflow-hidden">
-        <CardHeader className="bg-white/[0.02] border-b border-white/5">
-           <CardTitle className="text-xl font-black font-bebas text-white uppercase tracking-tight flex items-center gap-2">
-             <Target size={20} className="text-[#1D9E75]" /> Quick Bet Builder
-           </CardTitle>
-        </CardHeader>
-        <CardContent className="p-6 space-y-4">
-           <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">Ganador del Partido (1X2)</p>
-           <div className="grid grid-cols-1 gap-3">
+    <div className="space-y-8">
+      <div className="bg-white border border-slate-200 rounded-[2.5rem] overflow-hidden shadow-sm">
+        <div className="bg-slate-50 border-b border-slate-100 px-8 py-6">
+           <h3 className="text-xl font-display font-bold text-slate-900 uppercase tracking-tight flex items-center gap-3">
+             <Target size={22} className="text-primary" /> Quick Bet Builder
+           </h3>
+        </div>
+        <div className="p-8 space-y-6">
+           <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] mb-4 text-center">Ganador del Partido (1X2)</p>
+           <div className="grid grid-cols-1 gap-4">
               {markets.map((m, i) => (
                 <button 
                   key={i}
                   onClick={() => handleAddPick(m.type, m.outcome, m.label, parseFloat(m.odds.toString()))}
-                  className="flex items-center justify-between p-4 bg-white/5 border border-white/5 rounded-2xl hover:border-[#1D9E75] hover:bg-[#1D9E75]/5 transition-all group"
+                  className="flex items-center justify-between p-5 bg-slate-50 border border-slate-100 rounded-2xl hover:border-primary hover:bg-white hover:shadow-xl transition-all duration-300 group"
                 >
-                   <div className="text-left">
-                      <p className="text-white font-black font-bebas text-lg uppercase tracking-tight group-hover:text-[#1D9E75] transition-colors">{m.label}</p>
-                      <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Mercado Principal</p>
+                   <div className="text-left space-y-1">
+                      <p className="text-slate-900 font-display font-black text-xl uppercase tracking-tight group-hover:text-primary transition-colors leading-none">{m.label}</p>
+                      <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest">MERCADO_OZ_ALPHA</p>
                    </div>
-                   <div className="flex items-center gap-4">
-                      <span className="text-2xl font-black font-bebas text-white">@{m.odds}</span>
-                      <div className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center text-slate-500 group-hover:bg-[#1D9E75] group-hover:text-slate-950 transition-all">
-                         <Plus size={20} strokeWidth={3} />
+                   <div className="flex items-center gap-6">
+                      <span className="text-3xl font-display font-black text-slate-900 leading-none">@{m.odds}</span>
+                      <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-slate-300 border border-slate-100 group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-300 shadow-sm">
+                         <Plus size={24} strokeWidth={3} />
                       </div>
                    </div>
                 </button>
               ))}
            </div>
 
-           <div className="pt-6 border-t border-white/5">
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">Mercados Alternativos</p>
-              <div className="grid grid-cols-2 gap-3">
-                 <Button 
-                  variant="outline" 
+           <div className="pt-8 border-t border-slate-100 space-y-6">
+              <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] text-center">Mercados Alternativos IA</p>
+              <div className="grid grid-cols-2 gap-4">
+                 <button 
                   onClick={() => handleAddPick('btts', 'yes', 'Ambos Anotan')}
-                  className="h-14 rounded-2xl border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500/5 font-black font-bebas text-lg uppercase"
+                  className="h-16 rounded-2xl bg-slate-50 border border-slate-100 text-slate-900 font-display font-bold text-lg uppercase hover:bg-white hover:shadow-xl hover:border-primary/20 transition-all duration-300"
                  >
                    BTTS: SÍ
-                 </Button>
-                 <Button 
-                  variant="outline" 
+                 </button>
+                 <button 
                   onClick={() => handleAddPick('over_under', 'over_2.5', 'Más de 2.5 Goles')}
-                  className="h-14 rounded-2xl border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500/5 font-black font-bebas text-lg uppercase"
+                  className="h-16 rounded-2xl bg-slate-50 border border-slate-100 text-slate-900 font-display font-bold text-lg uppercase hover:bg-white hover:shadow-xl hover:border-primary/20 transition-all duration-300"
                  >
                    +2.5 GOLES
-                 </Button>
+                 </button>
               </div>
            </div>
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
-      <Card className="bg-gradient-to-br from-amber-500/20 to-transparent border-amber-500/20">
-         <CardContent className="p-6">
-            <div className="flex items-center gap-3 mb-4">
-               <Zap className="text-amber-500" size={24} fill="currentColor" />
-               <h3 className="text-xl font-black font-bebas text-white uppercase tracking-tight">Valor Detectado</h3>
+      <div className="bg-slate-900 rounded-[2.5rem] p-10 relative overflow-hidden group shadow-2xl shadow-slate-200">
+         <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 -translate-y-1/2 translate-x-1/2 rounded-full blur-[100px]" />
+         <div className="relative z-10 space-y-6">
+            <div className="flex items-center gap-3">
+               <div className="w-12 h-12 bg-amber-500 rounded-2xl flex items-center justify-center text-slate-900 shadow-lg shadow-amber-500/20">
+                  <Zap size={24} fill="currentColor" />
+               </div>
+               <h3 className="text-2xl font-display font-black text-white uppercase tracking-tight">Valor Detectado</h3>
             </div>
-            <p className="text-slate-300 text-xs font-medium leading-relaxed mb-6">
-              Nuestros algoritmos detectan un <span className="text-amber-500 font-bold">+8.4% EV</span> en el mercado de Empate basado en la tendencia de fatiga del visitante.
+            <p className="text-slate-400 text-xs font-bold leading-relaxed uppercase tracking-wider">
+              Nuestros algoritmos detectan un <span className="text-amber-500">+8.4% EV</span> en el mercado de Empate basado en la tendencia de fatiga del visitante.
             </p>
-            <Button className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black font-bebas text-xl h-14 rounded-2xl shadow-xl shadow-amber-500/20">
+            <Button className="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-black font-display text-xl h-16 rounded-2xl shadow-xl shadow-amber-500/40 transition-all hover:-translate-y-1">
                <TrendingUp className="mr-2" /> APOSTAR AL VALOR
             </Button>
-         </CardContent>
-      </Card>
+         </div>
+      </div>
     </div>
   );
 }

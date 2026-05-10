@@ -6,6 +6,7 @@ from sqlalchemy import select
 from app.models.prediction import Prediction
 from app.models.odds import MatchOdds
 from app.models.match import Match
+from app.models.competition import Competition
 
 logger = logging.getLogger(__name__)
 
@@ -26,11 +27,17 @@ class ValueBetCalculator:
         Busca discrepancias entre las probabilidades del modelo y las cuotas de mercado.
         """
         # 1. Obtener predicciones y cuotas de partidos no empezados
+        from sqlalchemy.orm import joinedload
         stmt = (
             select(Match, Prediction, MatchOdds)
+            .options(
+                joinedload(Match.home_team),
+                joinedload(Match.away_team),
+                joinedload(Match.competition).joinedload(Competition.country)
+            )
             .join(Prediction, Prediction.match_id == Match.id)
             .join(MatchOdds, MatchOdds.match_id == Match.id)
-            .where(Match.status == "not_started")
+            .where(Match.status == "scheduled")
             .where(MatchOdds.is_active == True)
         )
         
@@ -65,6 +72,9 @@ class ValueBetCalculator:
             "match_id": match.id,
             "teams": f"{match.home_team.name} vs {match.away_team.name}",
             "competition": match.competition.name if match.competition else "Unknown",
+            "competition_id": match.competition.id if match.competition else None,
+            "competition_type": match.competition.type if match.competition else "league",
+            "country_name": match.competition.country.name if (match.competition and match.competition.country) else "International",
             "scheduled_at": match.scheduled_at,
             "pick": pick,
             "market_odds": odds,

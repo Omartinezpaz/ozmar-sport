@@ -1,6 +1,21 @@
 {
   "page_title": "AI Insights",
   "page_description": "Análisis avanzado y seguimiento de rendimiento para usuarios Ozmar Pro.",
+  "win_rate": "Win Rate",
+  "roi": "ROI",
+  "sharpe_ratio": "Sharpe Ratio",
+  "max_drawdown": "Max Drawdown",
+  "ai_smart_insights": "AI Smart Insights",
+  "trend_analysis": "Análisis de Tendencia",
+  "insights_title": "AI Smart Insights",
+  "activity_calendar_coming_soon": "Calendario de Actividad (Próximamente)",
+  "factor_attribution_coming_soon": "Atribución de Factores (Próximamente)",
+  "insights": {
+    "title": "AI Smart Insights",
+    "fallback": "Análisis en proceso...",
+    "recommendation_label": "Recomendación de la IA",
+    "recommendation_text": "Basado en tu tendencia actual, diversificar en ligas secundarias podría estabilizar tu ROI."
+  },
   "chart_roi_title": "ROI Acumulado",
   "chart_ev_title": "Tendencia de Valor Esperado (EV)",
   "chart_winrate_title": "Precisión de Win Rate",
@@ -22,5 +37,37 @@
     "week": "Últimos 7 Días",
     "month": "Últimos 30 Días",
     "quarter": "Últimos 90 Días"
+  },
+  "metrics": {
+    "badge": "METRIC_STATION_v4.2",
+    "neural_analytics": "NEURAL_ANALYTICS",
+    "title": "CENTRAL_DE_ <elite>MÉTRICAS</elite>",
+    "subtitle": "ANÁLISIS PREDICTIVO DE ALTO RENDIMIENTO BASADO EN <big_data>BIG DATA</big_data> E INTELIGENCIA ARTIFICIAL NEURAL.",
+    "live_sync": "LIVE_DATA_SYNC",
+    "kpis": {
+      "precision": "Precisión Global",
+      "value_bets": "Value Bets Detectadas",
+      "roi": "ROI Promedio",
+      "alerts": "Alertas Activas",
+      "vs_yesterday": "vs ayer",
+      "this_month": "este mes",
+      "last_24h": "Últimas 24 horas",
+      "require_attention": "Requieren atención"
+    },
+    "precision_card": {
+      "winner": "Predicción Ganador",
+      "winner_desc": "Precisión histórica en mercados 1X2 para ligas top europeas.",
+      "over_25": "Goles Over 2.5",
+      "over_25_desc": "Probabilidad de acierto en mercados de alta volatilidad."
+    },
+    "tables": {
+      "possession": "POSESIÓN",
+      "shots": "TIROS A PUERTA",
+      "xg": "EXPECTED GOALS (xG)",
+      "pass_accuracy": "PRECISIÓN PASES",
+      "corners": "CÓRNERS",
+      "top_scorers": "TOP GOLEADORES",
+      "top_assists": "TOP ASISTENTES"
+    }
   }
 }

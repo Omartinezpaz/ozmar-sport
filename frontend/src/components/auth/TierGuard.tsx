@@ -115,7 +115,7 @@ function PaywallCard({
             </p>
           </div>
           <Button asChild size="sm" className="w-full rounded-full font-black tracking-tighter shadow-lg shadow-primary/20">
-            <Link href={upgradeLink}>{t('activate_tier', { tier: requiredTier.toUpperCase() })} <ArrowRight size={14} className="ml-1" /></Link>
+            <Link href={upgradeLink || "#"}>{t('activate_tier', { tier: requiredTier.toUpperCase() })} <ArrowRight size={14} className="ml-1" /></Link>
           </Button>
         </CardContent>
       </Card>
@@ -143,7 +143,7 @@ function PaywallCard({
       </CardContent>
       <CardFooter className="flex flex-col gap-4 pt-4 bg-muted/20">
         <Button asChild className="w-full h-12 rounded-full bg-primary hover:bg-primary/90 text-white font-black tracking-tighter shadow-xl shadow-primary/20">
-          <Link href={upgradeLink}>{t('activate_tier', { tier: requiredTier.toUpperCase() })} →</Link>
+          <Link href={upgradeLink || "#"}>{t('activate_tier', { tier: requiredTier.toUpperCase() })} →</Link>
         </Button>
         <p className="text-[10px] text-muted-foreground text-center font-black uppercase tracking-widest">
           {t('cancel_anytime')}

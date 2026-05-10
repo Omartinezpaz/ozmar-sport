@@ -95,6 +95,7 @@ async def get_recent_tasks(
     tasks = result.scalars().all()
     return ApiResponse(data=tasks)
 
+
 @router.get("/tasks/{task_id}", response_model=ApiResponse)
 async def get_task_status(
     task_id: int,
@@ -107,3 +108,39 @@ async def get_task_status(
     if not task:
         raise HTTPException(status_code=404, detail="Tarea no encontrada")
     return ApiResponse(data=task)
+
+@router.get("/audiences", response_model=ApiResponse)
+async def list_audience(
+    limit: int = 50,
+    offset: int = 0,
+    roles: Optional[List[str]] = None,
+    db: AsyncSession = Depends(get_db),
+    admin: User = Depends(get_current_admin)
+):
+    """Lista los usuarios que tienen vinculado Telegram y sus preferencias."""
+    query = select(User).where(User.telegram_id.is_not(None))
+    
+    if roles:
+        query = query.where(User.role.in_(roles))
+        
+    query = query.order_by(User.created_at.desc()).limit(limit).offset(offset)
+    
+    result = await db.execute(query)
+    users = result.scalars().all()
+    
+    # Formatear respuesta para el panel de admin
+    audience_data = []
+    for u in users:
+        audience_data.append({
+            "id": u.id,
+            "username": u.username,
+            "email": u.email,
+            "telegram_id": u.telegram_id,
+            "role": u.role,
+            "tier": u.tier,
+            "subscription_status": u.subscription_status,
+            "telegram_prefs": u.telegram_prefs,
+            "created_at": u.created_at
+        })
+        
+    return ApiResponse(data=audience_data)

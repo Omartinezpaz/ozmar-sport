@@ -2,7 +2,9 @@
 """
 Configuración centralizada del proyecto usando Pydantic Settings.
 """
+# pyrefly: ignore [missing-import]
 from pydantic_settings import BaseSettings, SettingsConfigDict
+# pyrefly: ignore [missing-import]
 from pydantic import field_validator
 from typing import List, Union, Optional
 import os
@@ -18,7 +20,13 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 8
     
     # CORS
-    CORS_ORIGINS: Union[List[str], str] = ["http://localhost:3000", "http://localhost:8000"]
+    CORS_ORIGINS: Union[List[str], str] = ["http://localhost:3000", "http://localhost:8000", "http://frontend:3000"]
+
+    # SEO Settings
+    SITE_DOMAIN: str = "ozmar.sport"
+    SITE_NAME: str = "Ozmar Sport"
+    SEO_CACHE_TTL: int = 3600  # 1 hora
+    SEO_PING_ENABLED: bool = True  # Cambiar a True en producción
 
     @field_validator("CORS_ORIGINS")
     @classmethod
@@ -50,7 +58,7 @@ class Settings(BaseSettings):
     # AI Engine (Ollama)
     OLLAMA_HOST: str = "http://host.docker.internal:11434"
     AI_MODEL: str = "llama3.2:1b"
-    OLLAMA_TIMEOUT: int = 15
+    OLLAMA_TIMEOUT: int = 120
     OLLAMA_MAX_TOKENS: int = 500
     
     # Narrative Generation
@@ -60,6 +68,7 @@ class Settings(BaseSettings):
 
     # Telegram
     TELEGRAM_BOT_TOKEN: str = ""
+    TELEGRAM_BOT_USERNAME: str = "ozmar_sports_bot"
     ADMIN_IDS: Optional[str] = None
     
     # Stripe (Suscripciones)
@@ -75,7 +84,7 @@ class Settings(BaseSettings):
     
     # URLs Externas
     FRONTEND_URL: str = "http://localhost:3000"
-    API_URL: str = "http://localhost:8000"
+    API_URL: str = "http://localhost:8000/api/v1"
 
     # ML & XGBoost Settings
     ML_MODEL_STORAGE_PATH: str = "./app/ml/models/"
