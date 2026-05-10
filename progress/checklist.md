@@ -308,6 +308,7 @@ _Meta: Motor IA completo, quinielas, análisis premium_
 | 2026-04-24 | freeOnly prop en ads | Premium users = sin publicidad = incentivo de upgrade |
 | 2026-04-26 | @shared_task en Workers | Elimina dependencias circulares y permite escalabilidad |
 | 2026-05-04 | Resource Quotas & OOM Adj | Previene que fallos en LLM/Workers afecten a la DB o al host |
+| 2026-05-10 | Arquitectura Híbrida de Microservicios Modular (v1.1.0) | Documentación de responsabilidades clara para permitir desarrollo en paralelo sin colisiones |
 
 ---
 
